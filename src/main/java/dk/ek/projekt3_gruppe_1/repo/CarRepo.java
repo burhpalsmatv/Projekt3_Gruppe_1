@@ -15,19 +15,17 @@ import java.util.List;
 
 @Repository
 public class CarRepo {
+
     @Autowired
     private DataSource dataSource;
 
-
     public List<Car> getAllCars() {
-
         List<Car> listOfCars = new ArrayList<>();
         String sql = "SELECT * FROM car";
 
         try (Connection con = dataSource.getConnection();
              PreparedStatement statement = con.prepareStatement(sql);
              ResultSet resultSet = statement.executeQuery()) {
-
 
             while (resultSet.next()) {
                 Car car = new Car();
@@ -42,10 +40,67 @@ public class CarRepo {
                 car.setAvailable(resultSet.getBoolean("available"));
 
                 listOfCars.add(car);
-
             }
+
         } catch (SQLException e) {
-            throw new RuntimeException();
+            throw new RuntimeException(e);
+        }
+
+        return listOfCars;
+    }
+
+    public List<Car> getFilteredCars(String filter) {
+
+        List<Car> listOfCars = new ArrayList<>();
+        String filterResult = "";
+
+        if (filter == null) { // Tjek for null før switch case
+            filter = "all";
+        }
+
+        switch (filter) {
+            // Switch case er til at undgå SQL injection, og så vi ikke blir hacket.
+            // Man kan kun vælge mellem 3 muligheder lige nu, og det er i en dropdown (Se skadeogudbedring.html og CarController ("/skadeogudbedring") ) )
+            case "all":
+                filterResult = "";
+                break;
+
+            case "available":
+                filterResult = " WHERE available IS TRUE";
+                break;
+
+            case "unavailable":
+                filterResult = " WHERE available IS FALSE";
+                break;
+
+            default:
+                filterResult = "";
+                break;
+        }
+
+        String sql = "SELECT * FROM car" + filterResult;
+
+        try (Connection con = dataSource.getConnection();
+             PreparedStatement statement = con.prepareStatement(sql);
+             ResultSet resultSet = statement.executeQuery()) {
+
+            while (resultSet.next()) {
+                Car car = new Car();
+                car.setVehicleNo(resultSet.getInt("VehicleNo"));
+                car.setVin(resultSet.getInt("vin"));
+                car.setBrand(resultSet.getString("brand"));
+                car.setModel(resultSet.getString("model"));
+                car.setColor(resultSet.getString("color"));
+                car.setSteelPrice(resultSet.getFloat("steelPrice"));
+                car.setRegistryPrice(resultSet.getInt("registryFee"));
+                car.setCo2Emission(resultSet.getInt("co2Emission"));
+                car.setAvailable(resultSet.getBoolean("available"));
+
+                listOfCars.add(car);
+            }
+
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
         }
 
         return listOfCars;
@@ -55,7 +110,7 @@ public class CarRepo {
         String sql = "DELETE FROM car WHERE vehicleNo = ?";
 
         try (Connection con = dataSource.getConnection();
-            PreparedStatement statement = con.prepareStatement(sql)) {
+             PreparedStatement statement = con.prepareStatement(sql)) {
             statement.setInt(1, vehicleNo);
             statement.executeUpdate();
 
