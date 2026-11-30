@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login</title>
+  <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+
+<body>
+
+<main>
+  <div class="opretAftalePanel">
+
+    <p class="aftaleError" th:if="${aftaleError}" role="alert">
+      Noget er forkert!
+    </p>
+
+
+    <form class="aftaleForm" th:action="@{/createAgreement}" method="post">
+
+      <label for="clientName">clientName:</label>
+      <input id="clientName" name="clientName" type="text" required>
+
+      <label for="vehicleNo">vin:</label>
+      <input id="vehicleNo" name="vehicleNo" type="text" required>
+
+      <label for="loanPeriodEnd">Slut låneperiode:</label>
+      <input type="date" id="loanPeriodEnd" name="loanPeriodEnd">
+
+
+      <button class="Submit" type="submit">Opret aftale</button>
+    </form>
+  </div>
+</main>
+
+</body>
+</html>

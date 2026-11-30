@@ -1,6 +1,7 @@
 package dk.ek.projekt3_gruppe_1.controller;
 
 import dk.ek.projekt3_gruppe_1.model.User;
+import dk.ek.projekt3_gruppe_1.repo.ClientRepo;
 import dk.ek.projekt3_gruppe_1.repo.UserRepo;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
@@ -14,13 +15,18 @@ import java.util.List;
 public class HomeController {
 
     @Autowired
-    UserRepo userRepo;
-
-
-
+    ClientRepo clientRepo;
 
     @GetMapping("/index")
     public String homepage() {
         return "index";
     }
+
+    // TODO: finish
+    @GetMapping("/opretAftale")
+    public String aftale(Model model) {
+        model.addAttribute("clients", clientRepo.getAllClients());
+        return "opretAftale";
+    }
+
 }
