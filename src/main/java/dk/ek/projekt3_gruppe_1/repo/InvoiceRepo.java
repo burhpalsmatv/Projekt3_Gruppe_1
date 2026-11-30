@@ -28,8 +28,8 @@ public class InvoiceRepo {
                 invoice.setInvoiceId(resultSet.getInt("invoiceId"));
                 invoice.setClientId(resultSet.getInt("clientId"));
                 invoice.setVin(resultSet.getInt("vin"));
-                invoice.setLoanPeriodStart(resultSet.getDate("loanPeriodStart"));
-                invoice.setLoanPeriodEnd(resultSet.getDate("loanPeriodEnd"));
+                invoice.setLoanPeriodStart(resultSet.getDate("loanPeriodStart").toLocalDate());
+                invoice.setLoanPeriodEnd(resultSet.getDate("loanPeriodEnd").toLocalDate());
                 invoice.setMileage(resultSet.getFloat("mileage"));
                 invoice.setSum(resultSet.getFloat("sum"));
                 invoice.setPaid(resultSet.getBoolean("isPaid"));
@@ -57,19 +57,19 @@ public class InvoiceRepo {
 
 
     public void saveInvoice(Invoice invoice) {
-        String sql = "INSERT INTO invoice(invoiceId, clientId, vin, loanPeriedStart, loanPeriodStart, loanPeriodEnd, mileage, sum, isPaid)"
-                + "VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?)";
+        String sql = "INSERT INTO invoice(clientId, vehicleNo, vin, loanPeriodStart, loanPeriodEnd, mileage, sum, isPaid)"
+                + "VALUES(?, ?, ?, ?, ?, ?, ?, ?)";
         try(Connection con = dataSource.getConnection();
             PreparedStatement statement = con.prepareStatement(sql)) {
 
-            statement.setInt(1, invoice.getInvoiceId());
-            statement.setInt(2, invoice.getClientId());
+            statement.setInt(1, invoice.getClientId());
+            statement.setInt(2, invoice.getVehicleNo());
             statement.setInt(3, invoice.getVin());
-            statement.setDate(4, (Date) invoice.getLoanPeriodStart());
-            statement.setDate(7, (Date) invoice.getLoanPeriodEnd());
-            statement.setFloat(8, invoice.getMileage());
-            statement.setFloat(9, invoice.getSum());
-            statement.setBoolean(10, invoice.isPaid());
+            statement.setDate(4, Date.valueOf(invoice.getLoanPeriodStart()));
+            statement.setDate(5, Date.valueOf(invoice.getLoanPeriodEnd()));
+            statement.setFloat(6, invoice.getMileage());
+            statement.setFloat(7, invoice.getSum());
+            statement.setBoolean(8, invoice.isPaid());
 
             statement.executeUpdate();
 

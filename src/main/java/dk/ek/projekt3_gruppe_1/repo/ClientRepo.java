@@ -28,7 +28,13 @@ public class ClientRepo {
 
             while (resultSet.next()) {
                 Client client = new Client();
-                //Stuff here
+                client.setClientId(resultSet.getInt("clientId"));
+                client.setMail(resultSet.getString("mail"));
+                client.setFirstName(resultSet.getString("firstName"));
+                client.setLastName(resultSet.getString("lastName"));
+                client.setAddress(resultSet.getString("adress"));
+                client.setPhoneNo(resultSet.getString("phoneNo"));
+                client.setCprNo(resultSet.getString("cprNo"));
 
                 listOfClients.add(client);
             }
@@ -39,4 +45,18 @@ public class ClientRepo {
 
         return listOfClients;
     }
+
+    public boolean doesClientIdExist(int clientId) {
+        String sql = "SELECT clientId FROM client WHERE clientId = ?";
+        try (Connection con = dataSource.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+            ps.setInt(1, clientId);
+            try (ResultSet rs = ps.executeQuery()) {
+                return rs.next();
+            }
+        } catch (SQLException e) {
+            throw new IllegalStateException("Could not find client with clientId: " + clientId + " ", e);
+        }
+    }
+
 }
