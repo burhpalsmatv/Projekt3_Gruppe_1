@@ -1,0 +1,163 @@
+/* COLOUR PALETTE */
+:root {
+    --color-1: #4490BE; /* FOR NORMAL BUTTON COLOUR */
+    --color-2: #7ABFD5; /* FOR WARNINGS OR THINGS TO BE AWARE OF SUCH AS BANNERS */
+    --color-3: #F4B569; /* FOR WARNINGS OR THINGS TO BE AWARE OF SUCH AS BANNERS */
+    --color-4: #101011; /* FOR TEXT AND HEADER BUTTONS + ARROW BUTTONS IF THIS BECOMES IMPORTANT + BANNERS*/
+    --color-5: #FFFFFF; /* FOR BACKGROUND COLOUR */
+}
+
+/* RESPONSIVE SITE -> max width of media query is calculated by doing max-width of .container div - 100 */
+@media only screen and (max-width: 1100px) {
+    .flex {
+        flex-wrap: wrap;
+        display: flex;
+    }
+
+    aside {
+        width: 100%;
+    }
+
+    .navbar ul {
+        flex-wrap: wrap;
+    }
+}
+
+/* CUSTOM FONTS */
+@font-face {
+    font-family: Montserrat;
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url("./font/montserrat-v14-latin-regular.woff") format("woff");
+}
+
+@font-face {
+    font-family: Montserrat;
+    font-style: italic;
+    font-weight: 400;
+    font-display: swap;
+    src: url("./font/montserrat-v14-latin-italic.woff") format("woff");
+}
+
+@font-face {
+    font-family: Montserrat;
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url("./font/montserrat-v14-latin-700.woff") format("woff");
+}
+
+/*body*/
+body {
+    margin: 0;
+    background-color: var(--color-5);
+    background-size: 65px;
+    color: var(--color-4);
+    font-family: Montserrat, sans-serif;
+}
+
+/*container should ALWAYS wrap entire site!!!!! if you want element to be wider, then put element outside of this div*/
+.container {
+    max-width:1200px; /*max width of layout*/
+    margin: 0 auto; /*centers text*/
+}
+
+/* links in .container div */
+.container a {
+    color: var(--color-4);
+    font-weight: bold;
+    text-decoration: none;
+}
+
+/* some very pretty boxes*/
+.boxMedium {
+    border-style: solid;
+    border-width: 2px;
+    border-color: var(--color-4);
+    padding-left:5px;
+    text-align: left;
+    background-color: var(--color-5);
+    height: 275px;
+    width: 350px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    margin-right: 10px;
+    margin-bottom: 15px;
+    margin-top: 5px;
+    border-radius: 5px;
+    flex-direction: column;
+    box-sizing: border-box;
+}
+
+.boxMedium a{
+    text-decoration: none;
+    color: var(--color-4);
+    flex:0 0 350px;
+}
+
+.carBox {
+    background-color: var(--color-5);
+    border: 1px solid var(--color-4);
+    padding: 15px;
+    margin: 0;
+    /*størrelsen på boksen, ændre efter behov*/
+    width: 280px;
+    height: 650px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    align-items: flex-start;
+    border-radius: 10px;
+    flex: 0 0 280px;
+}
+
+.carBox a {
+    color: var(--color-4);
+    font-weight: bold;
+    text-decoration: none;
+
+}
+
+/* PIC INSIDE .carBox div */
+.carBox img {
+    width: 100%;
+    height: 300px;
+    margin-bottom: 15px;
+    border-radius: 4px;
+    object-fit: fill;
+}
+
+.carBox div {
+    width: 100%;
+}
+
+.carBox label {
+    font-weight: bold;
+}
+
+/* very pretty button */
+.button {
+    padding: .75rem 1.5rem;
+    background-color: var(--color-5);
+    transition: filter 0.2s, box-shadow 0.2s;
+    color: var(--color-1);
+    border-radius: 12px;
+    text-transform: uppercase;
+    font-weight: bold;
+    cursor: pointer;
+    display: inline-block;
+    text-decoration: none;
+    border: none;
+    margin: 5px;
+    text-align: center;
+    vertical-align: middle;
+    font-family: Montserrat, sans-serif;
+}
+
+.button:hover {
+    filter: brightness(1.07);
+    box-shadow: 0 0 8px var(--color-1);
+}
