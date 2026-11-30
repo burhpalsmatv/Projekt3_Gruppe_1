@@ -2,9 +2,36 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Title</title>
+    <link rel="stylesheet" th:href="@{style.css}">
+    <title>Header</title>
 </head>
-<body>
 
+<body>
+<nav class="navbar" th:fragment="header">
+    <div class="header">
+        <nav class="navbar">
+            <ul>
+                <li>
+                    <a id="header-logo" th:href="@{/}">
+                        <img th:src="@{../images/stock/logo.svg}" alt="bilabonnement logo">
+                    </a>
+                </li>
+
+                <li th:classappend="${module == 'index' ? 'active' : ''}">
+                    <a th:href="@{/}">Home</a>
+                </li>
+
+                <li th:classappend="${module == 'showCar' ? 'active' : ''}">
+                    <a th:href="@{/showCar}">Vis Biler</a>
+                </li>
+
+                <li th:classappend="${module == 'skadeogudbedring' ? 'active' : ''}">
+                    <a th:href="@{/skadeogudbedring}">Skade og Udbedring</a>
+                </li>
+
+            </ul>
+        </nav>
+    </div>
+</nav>
 </body>
 </html>
