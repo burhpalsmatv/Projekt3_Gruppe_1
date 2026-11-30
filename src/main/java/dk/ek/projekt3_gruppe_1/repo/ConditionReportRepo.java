@@ -16,6 +16,7 @@ import java.util.List;
 
 @Repository
 public class ConditionReportRepo {
+
     @Autowired
     private DataSource dataSource;
 
