@@ -5,7 +5,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 
 import javax.sql.DataSource;
-import javax.xml.transform.Result;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -17,9 +16,9 @@ import java.util.List;
 public class CarRepo {
 
     @Autowired
-    private static DataSource dataSource;
+    private DataSource dataSource;
 
-    public static List<Car> getAllCars() {
+    public List<Car> getAllCars() {
         List<Car> listOfCars = new ArrayList<>();
         String sql = "SELECT * FROM car";
 
