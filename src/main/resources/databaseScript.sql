@@ -46,7 +46,7 @@ CREATE TABLE client
 CREATE TABLE conditionRep
 (
 
-    repId     INT AUTO_INCREMENT PRIMARY KEY,
+    conditionRepId     INT AUTO_INCREMENT PRIMARY KEY,
     clientId  INT NOT NULL,
     userId    INT NOT NULL,
     vehicleNo INT NOT NULL,
