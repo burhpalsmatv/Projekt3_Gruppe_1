@@ -101,6 +101,7 @@ CREATE TABLE damage
 (
 
     damageId INT AUTO_INCREMENT PRIMARY KEY,
+    titel VARCHAR(50),
     price    FLOAT
 
 );
@@ -108,8 +109,10 @@ CREATE TABLE damage
 CREATE TABLE carDamage
 (
 
-    damageId  INT,
-    vehicleNo INT,
+    damageId INT NOT NULL,
+    vehicleNo INT NOT NULL,
+    conditionRepId INT NOT NULL,
+    comment VARCHAR(100),
 
     CONSTRAINT fk_damageId
         FOREIGN KEY (damageId)
@@ -117,7 +120,11 @@ CREATE TABLE carDamage
 
     CONSTRAINT fk_vehicleNo3
         FOREIGN KEY (vehicleNo)
-            REFERENCES car (vehicleNo)
+            REFERENCES car (vehicleNo),
+
+    CONSTRAINT fk_conditionRepId
+        FOREIGN KEY (conditionRepId)
+            REFERENCES conditionRep (conditionRepId)
 
 );
 
@@ -133,3 +140,12 @@ VALUES ('admin', '1234', 'admin');
 
 INSERT INTO client (mail, firstName, lastName, adress, phoneNo, cprNo)
 VALUES ('saul.emma@gmail.com', 'Emma', 'Saul', 'byen 2', '123456789', '00000001');
+
+INSERT INTO damage (titel)
+VALUES
+    ('Lys og lygter'),
+    ('Bremser'),
+    ('Dæk og hjul'),
+    ('Undervogn, styretøj og chassis'),
+    ('Udsyn og ruder'),
+    ('Ukategoriseret skade');
