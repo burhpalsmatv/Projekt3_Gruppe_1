@@ -17,9 +17,9 @@ import java.util.List;
 public class CarRepo {
 
     @Autowired
-    private DataSource dataSource;
+    private static DataSource dataSource;
 
-    public List<Car> getAllCars() {
+    public static List<Car> getAllCars() {
         List<Car> listOfCars = new ArrayList<>();
         String sql = "SELECT * FROM car";
 
