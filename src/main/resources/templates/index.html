@@ -3,11 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <title>Title</title>
+    <link rel="stylesheet" th:href="@{style.css}">
 </head>
 <body>
-<p th:if="${session.userID != null} and ${session.role != null}">
-    TEMP: Logged in as id: <span th:text="${session.userID}"></span> role: <span th:text="${session.role}"></span>
-</p>
+<div class="container">
+    <div class="boxMedium">
+    </div>
+</div>
+
+<!--<p th:if="${session.userID != null} and ${session.role != null}">-->
+<!--    TEMP: Logged in as id: <span th:text="${session.userID}"></span> role: <span th:text="${session.role}"></span>-->
+<!--</p>-->
 
 </body>
 </html>
