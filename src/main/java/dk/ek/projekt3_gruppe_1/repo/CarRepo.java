@@ -17,9 +17,9 @@ import java.util.List;
 public class CarRepo {
 
     @Autowired
-    private DataSource dataSource;
+    private static DataSource dataSource;
 
-    public List<Car> getAllCars() {
+    public static List<Car> getAllCars() {
         List<Car> listOfCars = new ArrayList<>();
         String sql = "SELECT * FROM car";
 
@@ -158,7 +158,7 @@ public class CarRepo {
 
     public void saveCar(Car car) {
         String sql = "INSERT INTO car(vehicleNo, vin, brand, model, color, steelPrice, registryFee, co2Emission, available)"
-                + "VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?";
+                + "VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?)";
 
         try(Connection con = dataSource.getConnection();
             PreparedStatement statement = con.prepareStatement(sql)) {
@@ -182,7 +182,7 @@ public class CarRepo {
 
 
     public void updateCar(Car updatedCar) {
-        String sql = "UPDATE car SET vehicleNo = ?, vin = ?, brand = ?, model = ?, color = ?, steelPrice = ?, registryFee = ?, co2Emission = ?, available = ?";
+        String sql = "UPDATE car SET vin = ?, brand = ?, model = ?, color = ?, steelPrice = ?, registryFee = ?, co2Emission = ?, available = ? WHERE vehicleNo = ?";
 
         try(Connection con = dataSource.getConnection();
             PreparedStatement statement = con.prepareStatement(sql)) {

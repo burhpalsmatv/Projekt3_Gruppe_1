@@ -9,7 +9,6 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
-import java.util.List;
 
 @Controller
 public class LoginController {
@@ -43,4 +42,14 @@ public class LoginController {
         session.setAttribute("role", role);
         return "redirect:/index";
     }
+
+    @PostMapping ("/Logout")
+        public String logout (HttpSession session) {
+        session.invalidate();
+        return "redirect:/login";
+
+        // Vi bruger HttpSession session fordi vi skal have adgang til den bruger, der er logget ind,
+        // så vi kan afslutte session, når personen logger ud.
+    }
+
 }
