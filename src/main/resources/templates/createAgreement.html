@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="da" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Opret lejeaftale</title>
+  <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+
+<body>
+
+
+<main class="agreement-main">
+  <section class="agreement-panel" aria-labelledby="agreement-title">
+    <h1 id="agreement-title">Opret lejeaftale</h1>
+
+    <p class="agreement-error" th:if="${agreementError}" role="alert">
+      Lejeaftalen kunne ikke oprettes.
+    </p>
+    <p class="agreement-success" th:if="${agreementSuccess}" role="alert">
+      Lejeaftalen er blevet oprettet.
+    </p>
+
+    <form class="agreement-form" th:action="@{/createAgreement}" method="post">
+      <div class="form-field">
+        <label for="clientId">Lejer: </label>
+        <select id="clientId" name="clientId" required>
+          <option value="" disabled selected>Vælg en kunde</option>
+          <option th:each="client : ${clients}"
+                  th:value="${client.clientId}"
+                  th:text="${client.firstName + ' ' + client.lastName}">
+            Kundens navn
+          </option>
+        </select>
+      </div>
+
+      <div class="form-field">
+        <label for="vehicleNo">Bil: </label>
+        <select id="vehicleNo" name="vehicleNo" required>
+          <option value="" disabled selected>Vælg en bil</option>
+          <option th:each="car : ${cars}"
+                  th:value="${car.vehicleNo}"
+                  th:text="${car.vin + ' ' + car.brand + ' ' + car.model + ' ' + car.color}">
+            Bilens info
+          </option>
+        </select>
+      </div>
+
+      <div class="form-field">
+        <label for="loanPeriodEnd">Slut på låneperiode: </label>
+        <input id="loanPeriodEnd" name="loanPeriodEnd" type="date" required>
+      </div>
+
+      <div class="agreement-actions">
+        <a class="agreement-cancel" th:href="@{/index}">Annuller</a>
+        <button class="agreement-submit" type="submit">Opret aftale</button>
+      </div>
+    </form>
+  </section>
+</main>
+
+</body>
+</html>

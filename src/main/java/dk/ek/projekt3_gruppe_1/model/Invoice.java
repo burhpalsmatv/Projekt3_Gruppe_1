@@ -1,19 +1,20 @@
 package dk.ek.projekt3_gruppe_1.model;
 
-import java.util.Date;
+import java.sql.Date;
+import java.time.LocalDate;
 
 public class Invoice {
     private int invoiceId;
     private int clientId;
     private int vehicleNo;
     private int vin;
-    private Date loanPeriodStart;
-    private Date loanPeriodEnd;
+    private LocalDate loanPeriodStart;
+    private LocalDate loanPeriodEnd;
     private float mileage;
     private float sum;
     private boolean isPaid;
 
-    public Invoice(int invoiceId, int clientId, int vehicleNo, int vin, Date loanPeriodStart, Date loanPeriodEnd, float mileage, float sum, boolean isPaid) {
+    public Invoice(int invoiceId, int clientId, int vehicleNo, int vin, LocalDate loanPeriodStart, LocalDate loanPeriodEnd, float mileage, float sum, boolean isPaid) {
         this.invoiceId = invoiceId;
         this.clientId = clientId;
         this.vehicleNo = vehicleNo;
@@ -59,11 +60,11 @@ public class Invoice {
         this.vin = vin;
     }
 
-    public Date getLoanPeriodStart() {
+    public LocalDate getLoanPeriodStart() {
         return loanPeriodStart;
     }
 
-    public void setLoanPeriodStart(Date loanPeriodStart) {
+    public void setLoanPeriodStart(LocalDate loanPeriodStart) {
         this.loanPeriodStart = loanPeriodStart;
     }
 
@@ -91,11 +92,11 @@ public class Invoice {
         isPaid = paid;
     }
 
-    public Date getLoanPeriodEnd() {
+    public LocalDate getLoanPeriodEnd() {
         return loanPeriodEnd;
     }
 
-    public void setLoanPeriodEnd(Date loanPeriodEnd) {
+    public void setLoanPeriodEnd(LocalDate loanPeriodEnd) {
         this.loanPeriodEnd = loanPeriodEnd;
     }
 }
