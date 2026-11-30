@@ -106,6 +106,42 @@ public class CarRepo {
         return listOfCars;
     }
 
+    // This is a midlertidig metode. Delete it when the real one is added
+    public Car getCarByID(int vehicleNo) {
+
+        String sql = "SELECT * FROM car WHERE vehicleNo = ?";
+
+        try (Connection con = dataSource.getConnection();
+             PreparedStatement statement = con.prepareStatement(sql)) {
+
+            statement.setInt(1, vehicleNo);
+
+            ResultSet resultSet = statement.executeQuery();
+
+            if (resultSet.next()) {
+                Car car = new Car();
+
+                car.setVehicleNo(resultSet.getInt("vehicleNo"));
+                car.setVin(resultSet.getInt("vin"));
+                car.setBrand(resultSet.getString("brand"));
+                car.setModel(resultSet.getString("model"));
+                car.setColor(resultSet.getString("color"));
+                car.setSteelPrice(resultSet.getFloat("steelPrice"));
+                car.setRegistryPrice(resultSet.getInt("registryFee"));
+                car.setCo2Emission(resultSet.getInt("co2Emission"));
+                car.setAvailable(resultSet.getBoolean("available"));
+
+                return car;
+            }
+
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+
+        return null;
+    }
+    // This is a midlertidig metode. Delete it when the real one is added
+
     public void deleteCar(int vehicleNo) {
         String sql = "DELETE FROM car WHERE vehicleNo = ?";
 

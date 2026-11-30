@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title></title>
+</head>
+
+<body>
+<h1>Test vis bil</h1>
+
+<div>
+  <div>
+    <label>VIN:</label>
+    <span th:text="${car.vin}">VIN</span>
+  </div>
+  <div>
+    <label>Brand:</label>
+    <span th:text="${car.brand}">CarID</span>
+  </div>
+  <div>
+    <label>Model:</label>
+    <span th:text="${car.model}">Model</span>
+  </div>
+  <div>
+    <label>Farve:</label>
+    <span th:text="${car.color}">Color</span>
+  </div>
+  <div>
+    <label>Ledighedsstatus:</label>
+    <span th:text="${car.available}">available</span>
+  </div>
+</div>
+
+<div>
+  <h2>Registrede skader</h2>
+  <p>Skaderne her</p>
+</div>
+
+</body>
+</html>

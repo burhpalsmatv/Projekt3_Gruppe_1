@@ -31,4 +31,14 @@ public class CarController {
 
         return "skadeogudbedring";
     }
+
+    @GetMapping("/showCar")
+    public String showCar(
+            @RequestParam(required = true) int vehicleNo,
+            Model model) {
+
+        model.addAttribute("car", carRepo.getCarByID(vehicleNo));
+
+        return "showCar";
+    }
 }
