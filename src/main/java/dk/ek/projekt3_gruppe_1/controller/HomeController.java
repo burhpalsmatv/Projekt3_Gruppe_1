@@ -4,6 +4,7 @@ import dk.ek.projekt3_gruppe_1.model.Car;
 import dk.ek.projekt3_gruppe_1.model.Invoice;
 import dk.ek.projekt3_gruppe_1.repo.CarRepo;
 import dk.ek.projekt3_gruppe_1.repo.ClientRepo;
+import dk.ek.projekt3_gruppe_1.repo.DamageRepo;
 import dk.ek.projekt3_gruppe_1.repo.InvoiceRepo;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -22,11 +23,13 @@ public class HomeController {
     private final ClientRepo clientRepo;
     private final CarRepo carRepo;
     private final InvoiceRepo invoiceRepo;
+    private final DamageRepo damageRepo;
 
-    public HomeController(ClientRepo clientRepo, CarRepo carRepo, InvoiceRepo invoiceRepo) {
+    public HomeController(ClientRepo clientRepo, CarRepo carRepo, InvoiceRepo invoiceRepo, DamageRepo damageRepo) {
         this.clientRepo = clientRepo;
         this.carRepo = carRepo;
         this.invoiceRepo = invoiceRepo;
+        this.damageRepo = damageRepo;
     }
 
     @GetMapping("/index")
@@ -34,7 +37,6 @@ public class HomeController {
         return "index";
     }
 
-    // TODO: finish
     @GetMapping("/createAgreement")
     public String aftale(Model model,
                          @RequestParam(name = "agreementError", defaultValue = "false") boolean agreementError,
@@ -57,6 +59,7 @@ public class HomeController {
         if (!clientRepo.doesClientIdExist(clientId)){
             return "redirect:/createAgreement?agreementError=true";
         } else {
+            //TODO: Dette kan være i service
             Car car = carRepo.getCarByID(vehicleNo);
 
             Invoice invoice = new Invoice();
@@ -69,6 +72,13 @@ public class HomeController {
             return "redirect:/createAgreement?agreementSuccess=true";
         }
 
+    }
+
+    @GetMapping("/showDamageTypes")
+    public String showDamageTypes (Model model){
+        model.addAttribute("listOfDamages", damageRepo.getAllDamages());
+
+        return "showDamageTypes";
     }
 
 }

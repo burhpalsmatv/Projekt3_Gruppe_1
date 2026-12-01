@@ -12,13 +12,13 @@
         <nav class="navbar">
             <ul>
                 <li>
-                    <a id="header-logo" th:href="@{/}">
+                    <a id="header-logo" th:href="@{/index}">
                         <img th:src="@{../images/stock/logo.svg}" alt="bilabonnement logo">
                     </a>
                 </li>
 
                 <li th:classappend="${module == 'index' ? 'active' : ''}">
-                    <a th:href="@{/}">Home</a>
+                    <a th:href="@{/index}">Home</a>
                 </li>
 
                 <li th:classappend="${module == 'showCar' ? 'active' : ''}">
@@ -27,6 +27,18 @@
 
                 <li th:classappend="${module == 'skadeogudbedring' ? 'active' : ''}">
                     <a th:href="@{/skadeogudbedring}">Skade og Udbedring</a>
+                </li>
+
+                <li th:classappend="${module == 'createAgreement' ? 'active' : ''}">
+                    <a th:if="${session.userID != null} and ${session.role == 'admin'}" th:href="@{/createAgreement}">Ny aftale</a>
+                </li>
+
+                <li th:classappend="${module == 'showDamageTypes' ? 'active' : ''}">
+                    <a th:if="${session.userID != null} and ${session.role == 'admin'}" th:href="@{/showDamageTypes}">Vis skader</a>
+                </li>
+
+                <li th:classappend="${module == 'Logout' ? 'active' : ''}">
+                    <a th:if="${session.userID != null}" th:href="@{/logout}">Log ud</a>
                 </li>
 
             </ul>

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <link rel="stylesheet" th:href="@{style.css}">
+</head>
+
+<body>
+<div class="container">
+</div>
+<div class="container">
+    <header class="header">
+        <div th:replace="~{fragments/header :: header}">Header</div>
+    </header>
+
+    <div class="flex">
+        <main>
+            <p>Denne sides findes ikke. Klik <a th:href="@{index}">her</a> for at gå tilbage to forsiden</p>
+        </main>
+    </div>
+</div>
+</body>
+</html>

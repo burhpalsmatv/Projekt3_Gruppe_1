@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="da" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Skade typer</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+
+<body>
+
+<div class="container">
+    <header class="header">
+        <div th:replace="~{fragments/header :: header}">Header</div>
+    </header>
+    <main class="damageTypes-main" th:if="${session.userID != null} and ${session.role == 'admin'}">
+        <ul id="listOfDamageTypes" class="listOfDamageTypes">
+            <li th:if="${#lists.isEmpty(listOfDamages)}">Listen med skader er tom</li>
+            <li th:each="damage : ${listOfDamages}"
+                th:text="|${damage.damageId} - ${damage.title} - ${damage.price}|">
+                ID - Damage — 00.00
+            </li>
+        </ul>
+    </main>
+</div>
+</body>
+</html>
