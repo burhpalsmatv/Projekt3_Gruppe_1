@@ -249,3 +249,105 @@ main {
     filter: brightness(1.07);
     box-shadow: 0 0 8px var(--color-1);
 }
+
+
+/* TILSYNSRAPPORTER */
+
+/* Styrer sidens samlede bredde og placering */
+.report-container {
+    max-width: 1100px;
+    margin: 30px auto;
+    padding: 20px;
+}
+
+/* Centrerer sidens overskrift */
+.report-container h1 {
+    text-align: center;
+}
+
+/* Styling af de forskellige sektioner på siden */
+.report-section {
+    border: 1px solid #cccccc;
+    border-radius: 10px;
+    padding: 25px;
+    margin-bottom: 25px;
+}
+
+/* Baggrund og afstand omkring bil- og rapportoplysninger */
+.report-car-info,
+.report-details {
+    background-color: #f5f5f5;
+    padding: 20px;
+    margin-top: 20px;
+    border-radius: 8px;
+}
+
+/* FORMULARER */
+
+/* Styling af tekst over inputfelter */
+.report-section label {
+    display: block;
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+/* Styling af inputfelter og dropdown-menu */
+.report-section input,
+.report-section select {
+    width: 100%;
+    max-width: 400px;
+    padding: 10px;
+    margin-top: 5px;
+    border: 1px solid #cccccc;
+    border-radius: 5px;
+    box-sizing: border-box;
+    font-family: Montserrat, sans-serif;
+}
+
+/* TABELLER */
+
+/* Sørger for at tabellen fylder hele bredden */
+.report-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+/* Styling af celler og overskrifter i tabellen */
+.report-table th,
+.report-table td {
+    border: 1px solid #cccccc;
+    padding: 12px;
+    text-align: left;
+}
+
+/* Styling af tabellens overskrifter */
+.report-table th {
+    background-color: var(--color-1);
+    color: var(--color-5);
+}
+
+/* KNAP */
+
+/* Styling af knappen til at gemme tilsynsrapporten */
+.report-button {
+    padding: 12px 20px;
+    margin-top: 20px;
+    background-color: var(--color-1);
+    color: var(--color-5);
+    border: none;
+    border-radius: 8px;
+    font-family: Montserrat, sans-serif;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* BESKEDER */
+
+/* Styling af beskeder, når der ikke findes data */
+.report-no-data {
+    margin-top: 15px;
+    padding: 12px;
+    background-color: #f5f5f5;
+    border-left: 4px solid var(--color-2);
+}
