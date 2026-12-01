@@ -31,7 +31,7 @@ public class DamageRepo {
             while (resultSet.next()) {
                 Damage damage = new Damage();
                 damage.setDamageId(resultSet.getInt("damageId"));
-                damage.setTitle(resultSet.getString("titel"));
+                damage.setTitel(resultSet.getString("titel"));
                 damage.setPrice(resultSet.getDouble("price"));
 
                 listOfDamages.add(damage);
@@ -43,4 +43,67 @@ public class DamageRepo {
 
         return listOfDamages;
     }
+
+    public Damage getDamageById(int damageId) {
+        String sql = "SELECT * FROM damage WHERE damageId = ?";
+
+        try (Connection con = dataSource.getConnection();
+             PreparedStatement statement = con.prepareStatement(sql)) {
+
+            statement.setInt(1, damageId);
+
+            ResultSet resultSet = statement.executeQuery();
+
+            if (resultSet.next()) {
+                Damage damage = new Damage();
+
+                damage.setDamageId(resultSet.getInt("damageId"));
+                damage.setTitel(resultSet.getString("titel"));
+                damage.setPrice(resultSet.getDouble("price"));
+
+                return damage;
+            }
+
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+
+        return null;
+    }
+
+    public void updateDamageType(int damageId, String titel, double price) {
+
+        String sql1 = "SELECT titel, price FROM damage WHERE damageId = ? FOR UPDATE";
+        String sql2 = "UPDATE damage SET titel = ?, price = ? WHERE damageId = ?";
+
+        try (Connection con = dataSource.getConnection()) {
+            try {
+                con.setAutoCommit(false);
+                PreparedStatement ps1 = con.prepareStatement(sql1);
+
+                ps1.setInt(1, damageId);
+                ResultSet rs = ps1.executeQuery();
+
+                if (!rs.next()) {
+                    throw new SQLException("Damage type not found " + damageId);
+                }
+
+                PreparedStatement ps2 = con.prepareStatement(sql2);
+                ps2.setString(1, titel);
+                ps2.setDouble(2, price);
+                ps2.setInt(3, damageId);
+                if (ps2.executeUpdate() == 0) throw new Exception("Failed to update " + damageId);
+
+                con.commit();
+
+            } catch (Exception e) {
+                con.rollback();
+                e.printStackTrace();
+            }
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+
 }

@@ -2,12 +2,12 @@ package dk.ek.projekt3_gruppe_1.model;
 
 public class Damage {
     private int damageId;
-    private String title;
+    private String titel;
     private double price;
 
-    public Damage(int damageId, String title, double price){
+    public Damage(int damageId, String titel, double price){
         this.damageId = damageId;
-        this.title = title;
+        this.titel = titel;
         this.price = price;
     }
 
@@ -22,12 +22,12 @@ public class Damage {
         this.price = price;
     }
 
-    public String getTitle() {
-        return title;
+    public String getTitel() {
+        return titel;
     }
 
-    public void setTitle(String title) {
-        this.title = title;
+    public void setTitel(String title) {
+        this.titel = title;
     }
 
     public int getDamageId() {

@@ -59,7 +59,7 @@ public class HomeController {
         if (!clientRepo.doesClientIdExist(clientId)){
             return "redirect:/createAgreement?agreementError=true";
         } else {
-            //TODO: Dette kan være i service
+            //TODO: Dette kan være i service?
             Car car = carRepo.getCarByID(vehicleNo);
 
             Invoice invoice = new Invoice();
@@ -72,13 +72,6 @@ public class HomeController {
             return "redirect:/createAgreement?agreementSuccess=true";
         }
 
-    }
-
-    @GetMapping("/showDamageTypes")
-    public String showDamageTypes (Model model){
-        model.addAttribute("listOfDamages", damageRepo.getAllDamages());
-
-        return "showDamageTypes";
     }
 
 }
