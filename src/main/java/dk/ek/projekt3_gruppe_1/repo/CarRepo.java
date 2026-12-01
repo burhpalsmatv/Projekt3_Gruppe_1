@@ -18,37 +18,35 @@ public class CarRepo {
     @Autowired
     private DataSource dataSource;
 
-    public List<Car> getAllCars() {
-        List<Car> listOfCars = new ArrayList<>();
-        String sql = "SELECT * FROM car";
 
-        try (Connection con = dataSource.getConnection();
-             PreparedStatement statement = con.prepareStatement(sql);
-             ResultSet resultSet = statement.executeQuery()) {
+    // Create
+    // Create
+    public void saveCar(Car car) {
+        String sql = "INSERT INTO car(vehicleNo, vin, brand, model, color, steelPrice, registryFee, co2Emission, available)"
+                + "VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?)";
 
-            while (resultSet.next()) {
-                Car car = new Car();
-                car.setVehicleNo(resultSet.getInt("VehicleNo"));
-                car.setVin(resultSet.getInt("vin"));
-                car.setBrand(resultSet.getString("brand"));
-                car.setModel(resultSet.getString("model"));
-                car.setColor(resultSet.getString("color"));
-                car.setSteelPrice(resultSet.getFloat("steelPrice"));
-                car.setRegistryPrice(resultSet.getInt("registryFee"));
-                car.setCo2Emission(resultSet.getInt("co2Emission"));
-                car.setAvailable(resultSet.getBoolean("available"));
+        try(Connection con = dataSource.getConnection();
+            PreparedStatement statement = con.prepareStatement(sql)) {
+            statement.setInt(1, car.getVehicleNo());
+            statement.setInt(2, car.getVin());
+            statement.setString(3, car.getBrand());
+            statement.setString(4, car.getModel());
+            statement.setString(5, car.getColor());
+            statement.setFloat(6, car.getSteelPrice());
+            statement.setFloat(7, car.getRegistryPrice());
+            statement.setFloat(8, car.getCo2Emission());
+            statement.setBoolean(9, car.isAvailable());
 
-                listOfCars.add(car);
-            }
+            statement.executeUpdate();
 
         } catch (SQLException e) {
-            throw new RuntimeException(e);
+            e.printStackTrace();
         }
 
-        return listOfCars;
     }
 
-    public List<Car> getFilteredCars(String filter) {
+    // Read
+    public List<Car> getCars(String filter) {
 
         List<Car> listOfCars = new ArrayList<>();
         String filterResult = "";
@@ -72,7 +70,7 @@ public class CarRepo {
                 filterResult = " WHERE available IS FALSE";
                 break;
 
-            default:
+            default: // Ved ikke hvad gør, intelliJ foreslog.
                 filterResult = "";
                 break;
         }
@@ -141,6 +139,30 @@ public class CarRepo {
     }
     // This is a midlertidig metode. Delete it when the real one is added
 
+    // Update
+    public void updateCar(Car updatedCar) {
+        String sql = "UPDATE car SET vin = ?, brand = ?, model = ?, color = ?, steelPrice = ?, registryFee = ?, co2Emission = ?, available = ? WHERE vehicleNo = ?";
+
+        try(Connection con = dataSource.getConnection();
+            PreparedStatement statement = con.prepareStatement(sql)) {
+            statement.setInt(1, updatedCar.getVin());
+            statement.setString(2, updatedCar.getBrand());
+            statement.setString(3, updatedCar.getModel());
+            statement.setString(4, updatedCar.getColor());
+            statement.setFloat(5, updatedCar.getSteelPrice());
+            statement.setFloat(6, updatedCar.getRegistryPrice());
+            statement.setFloat(7, updatedCar.getCo2Emission());
+            statement.setBoolean(8, updatedCar.isAvailable());
+            statement.setInt(9, updatedCar.getVehicleNo());
+            statement.executeUpdate();
+
+        } catch(SQLException e) {
+            e.printStackTrace();
+        }
+
+    }
+
+    // Delete
     public void deleteCar(int vehicleNo) {
         String sql = "DELETE FROM car WHERE vehicleNo = ?";
 
@@ -150,53 +172,6 @@ public class CarRepo {
             statement.executeUpdate();
 
         } catch (SQLException e) {
-            e.printStackTrace();
-        }
-
-    }
-
-    public void saveCar(Car car) {
-        String sql = "INSERT INTO car(vehicleNo, vin, brand, model, color, steelPrice, registryFee, co2Emission, available)"
-                + "VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?)";
-
-        try(Connection con = dataSource.getConnection();
-            PreparedStatement statement = con.prepareStatement(sql)) {
-            statement.setInt(1, car.getVehicleNo());
-            statement.setInt(2, car.getVin());
-            statement.setString(3, car.getBrand());
-            statement.setString(4, car.getModel());
-            statement.setString(5, car.getColor());
-            statement.setFloat(6, car.getSteelPrice());
-            statement.setFloat(7, car.getRegistryPrice());
-            statement.setFloat(8, car.getCo2Emission());
-            statement.setBoolean(9, car.isAvailable());
-
-            statement.executeUpdate();
-
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
-
-    }
-
-
-    public void updateCar(Car updatedCar) {
-        String sql = "UPDATE car SET vin = ?, brand = ?, model = ?, color = ?, steelPrice = ?, registryFee = ?, co2Emission = ?, available = ? WHERE vehicleNo = ?";
-
-        try(Connection con = dataSource.getConnection();
-            PreparedStatement statement = con.prepareStatement(sql)) {
-            statement.setInt(1, updatedCar.getVehicleNo());
-            statement.setInt(2, updatedCar.getVin());
-            statement.setString(3, updatedCar.getBrand());
-            statement.setString(4, updatedCar.getModel());
-            statement.setString(5, updatedCar.getColor());
-            statement.setFloat(6, updatedCar.getSteelPrice());
-            statement.setFloat(7, updatedCar.getRegistryPrice());
-            statement.setFloat(8, updatedCar.getCo2Emission());
-            statement.setBoolean(9, updatedCar.isAvailable());
-            statement.executeUpdate();
-
-        } catch(SQLException e) {
             e.printStackTrace();
         }
 

@@ -1,8 +1,11 @@
 package dk.ek.projekt3_gruppe_1.service;
 
+import dk.ek.projekt3_gruppe_1.model.Damage;
 import dk.ek.projekt3_gruppe_1.repo.DamageRepo;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+
+import java.util.List;
 
 @Service
 public class DamageService {
@@ -10,11 +13,39 @@ public class DamageService {
     @Autowired
     DamageRepo damageRepo;
 
-    public void editDamage(int damageId, String titel, double price){
-        damageRepo.updateDamageType(damageId, titel, price);
+    // Create
+    public boolean createDamage(Damage damage) {
+        if (0 < damage.getPrice() && damage.getPrice() < 999999) {
+            damageRepo.saveDamage(damage);
+            return true;
+
+        } else {
+            return false;
+        }
     }
 
-    public boolean isValidPrice(double price) {
-        return !(price < 0 || price > 999999);
+
+    // Read
+    public List<Damage> getDamages() {
+        return damageRepo.getDamages();
     }
+
+    public Damage getDamageById(int damageId) {
+        return damageRepo.getDamageById(damageId);
+    }
+
+    // Update
+    public boolean editDamage(int damageId, String titel, double price) {
+
+        // Valigering af pris. Kan ikke være minus eller et super højt tal (999999)
+        // Håndterer pris forskel før den laver edit. Returnerer boolean, så booleanen kan bruges som svar på om validering er rigtig.
+        if (0 < price && price < 999999) {
+            damageRepo.updateDamageType(damageId, titel, price);
+            return true;
+        }
+
+        return false;
+    }
+
+    // Delete
 }

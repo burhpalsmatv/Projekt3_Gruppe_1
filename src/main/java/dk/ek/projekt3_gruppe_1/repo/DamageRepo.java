@@ -19,7 +19,27 @@ public class DamageRepo {
     @Autowired
     private DataSource dataSource;
 
-    public List<Damage> getAllDamages() {
+    // Create
+    public void saveDamage(Damage damage) {
+        String sql = "INSERT INTO damage(titel, price)"
+                + "VALUES(?, ?)";
+
+        try(Connection con = dataSource.getConnection();
+            PreparedStatement statement = con.prepareStatement(sql)) {
+            statement.setString(1, damage.getTitel());
+            statement.setDouble(2, damage.getPrice());
+
+
+            statement.executeUpdate();
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+
+    }
+
+    // Read
+    public List<Damage> getDamages() {
         List<Damage> listOfDamages = new ArrayList<>();
 
         String sql = "SELECT * FROM damage";
@@ -71,6 +91,7 @@ public class DamageRepo {
         return null;
     }
 
+    // Update
     public void updateDamageType(int damageId, String titel, double price) {
 
         String sql1 = "SELECT titel, price FROM damage WHERE damageId = ? FOR UPDATE";
@@ -105,5 +126,7 @@ public class DamageRepo {
             e.printStackTrace();
         }
     }
+
+    // Delete
 
 }

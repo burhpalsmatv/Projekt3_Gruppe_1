@@ -10,4 +10,12 @@ public class CarDamageRepo {
 
     @Autowired
     DataSource dataSource;
+
+    // Create
+
+    // Read
+
+    // Update
+
+    // Delete
 }
