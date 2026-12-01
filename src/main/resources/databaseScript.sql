@@ -101,7 +101,7 @@ CREATE TABLE damage
 (
 
     damageId INT AUTO_INCREMENT PRIMARY KEY,
-    titel VARCHAR(50),
+    titel VARCHAR(100),
     price    FLOAT
 
 );

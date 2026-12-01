@@ -20,6 +20,9 @@ public class ClientRepo {
     @Autowired
     private DataSource dataSource;
 
+    // Create
+
+    // Read
     public List<Client> getAllClients() {
         List<Client> listOfClients = new ArrayList<>();
         String sql = "SELECT * FROM client";
@@ -48,6 +51,36 @@ public class ClientRepo {
         return listOfClients;
     }
 
+    public Client getClient(int clientId) {
+        String sql = "SELECT * FROM client WHERE clientId = ?";
+
+        try (Connection con = dataSource.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+
+            ps.setInt(1, clientId);
+
+            try (ResultSet resultSet = ps.executeQuery()) {
+                if (resultSet.next()) {
+                    Client client = new Client();
+                    client.setClientId(resultSet.getInt("clientId"));
+                    client.setMail(resultSet.getString("mail"));
+                    client.setFirstName(resultSet.getString("firstName"));
+                    client.setLastName(resultSet.getString("lastName"));
+                    client.setAddress(resultSet.getString("adress"));
+                    client.setPhoneNo(resultSet.getString("phoneNo"));
+                    client.setCprNo(resultSet.getString("cprNo"));
+
+                    return client;
+                }
+            }
+
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+
+        return null;
+    }
+
     public boolean doesClientIdExist(int clientId) {
         String sql = "SELECT clientId FROM client WHERE clientId = ?";
         try (Connection con = dataSource.getConnection();
@@ -60,5 +93,9 @@ public class ClientRepo {
             throw new IllegalStateException("Could not find client with clientId: " + clientId + " ", e);
         }
     }
+
+    // Update
+
+    // Delete
 
 }

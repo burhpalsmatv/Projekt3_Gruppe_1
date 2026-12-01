@@ -1,27 +1,39 @@
 package dk.ek.projekt3_gruppe_1.controller;
+import dk.ek.projekt3_gruppe_1.model.Car;
 import dk.ek.projekt3_gruppe_1.model.Damage;
 import dk.ek.projekt3_gruppe_1.repo.DamageRepo;
 import dk.ek.projekt3_gruppe_1.service.DamageService;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
 @Controller
 public class DamageController {
 
-    private final DamageRepo damageRepo;
     private final DamageService damageService;
 
-    public DamageController(DamageRepo damageRepo, DamageService damageService) {
-        this.damageRepo = damageRepo;
+    public DamageController(DamageService damageService) {
         this.damageService = damageService;
     }
 
+    // Create
+    @PostMapping ("/createDamage")
+    public String createDamage(@ModelAttribute Damage damage){
+        if (! (damageService.createDamage(damage)) ) { // Hvis en metode står i if-statement, så bliver den stadig udført ligegyldigt om den er true eller false.
+            return "redirect:/showDamageDetails?error=true";
+        } else {
+            return "redirect:/showDamageTypes";
+        }
+
+    }
+
+    // Read
     @GetMapping("/showDamageTypes")
     public String showDamageTypes (Model model){
-        model.addAttribute("listOfDamages", damageRepo.getAllDamages());
+        model.addAttribute("listOfDamages", damageService.getDamages());
 
         return "showDamageTypes";
     }
@@ -31,25 +43,26 @@ public class DamageController {
                                      Model model,
                                      @RequestParam(name = "error", defaultValue = "false") boolean error){
         model.addAttribute("error", error);
-        Damage damage = damageRepo.getDamageById(damageId);
 
-        model.addAttribute("damage", damage);
+        model.addAttribute("damage", damageService.getDamageById(damageId));
 
         return "ShowDamageDetails";
     }
 
+    // Update
     @PostMapping("/postEditDamage")
-    public String postEditWish(@RequestParam("damageId") int damageId,
+    public String postEditDamage(@RequestParam("damageId") int damageId,
                                @RequestParam("titel") String titel,
                                @RequestParam("price") double price) {
 
-        // Valigering af pris. Kan ikke være minus eller et super højt tal (999999)
-        if (!damageService.isValidPrice(price)){
+        if (! (damageService.editDamage(damageId, titel, price) ) ) { // Hvis en metode står i if-statement, så bliver den stadig udført ligegyldigt om den er true eller false.
             return "redirect:/showDamageDetails?error=true&damageId=" + damageId;
         }
-        damageService.editDamage(damageId, titel, price);
 
-        return "redirect:/showDamageTypes";
+            return "redirect:/showDamageTypes";
+
     }
+
+    // Delete
 
 }

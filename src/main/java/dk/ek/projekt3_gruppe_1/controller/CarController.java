@@ -1,7 +1,7 @@
 package dk.ek.projekt3_gruppe_1.controller;
 
 import dk.ek.projekt3_gruppe_1.model.Car;
-import dk.ek.projekt3_gruppe_1.repo.CarRepo;
+import dk.ek.projekt3_gruppe_1.service.CarService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -14,52 +14,24 @@ import org.springframework.web.bind.annotation.RequestParam;
 public class CarController {
 
     @Autowired
-    private CarRepo carRepo;
+    private CarService carService;
 
-    @GetMapping ("/cars")
-    public String showAllCars(Model model){
-            model.addAttribute("cars", carRepo.getAllCars());
-            return "cars";
-    // Model model bruges til at sende informationer fra controller til HTML siden
-
-    }
-
-
+    // Create
     @PostMapping ("/createCar")
     public String createCar(@ModelAttribute Car car){
-        carRepo.saveCar(car);
+        carService.createCar(car);
         return "redirect:/cars";
     // @ModelAttribute Car car bruges fordi en bil indeholder flere oplysninger
     // som vi gerne vil modtage samlet i ét Car-objekt i stedet for at modtage hver oplysning separat.
     }
 
+    // Read
+    @GetMapping ("/showCars")
+    public String showAllCars(Model model){
+        model.addAttribute("carList", carService.getCars("all"));
+        return "showCars";
+        // Model model bruges til at sende informationer fra controller til HTML siden
 
-    @PostMapping ("/editCar")
-    public String editCar(@ModelAttribute Car car){
-        carRepo.updateCar(car);
-        return "redirect:/cars";
-    }
-
-    @PostMapping ("/deleteCar")
-    public String deleteCar(@RequestParam int vehicleNo) {
-        carRepo.deleteCar(vehicleNo);
-        return "redirect:/cars";
-    }
-
-
-    @GetMapping("/skadeogudbedring")
-    public String showCars(
-            @RequestParam(required = false) String filter,
-            Model model) {
-
-        if (filter == null) {
-            filter = "all";
-        }
-
-        model.addAttribute("carList", carRepo.getFilteredCars(filter));
-        model.addAttribute("filter", filter); // Så den husker hvilket filter den stod på i HTML siden.
-
-        return "skadeogudbedring";
     }
 
     @GetMapping("/showCar")
@@ -67,8 +39,38 @@ public class CarController {
             @RequestParam(required = true) int vehicleNo,
             Model model) {
 
-        model.addAttribute("car", carRepo.getCarByID(vehicleNo));
+        model.addAttribute("car", carService.getCarByID(vehicleNo));
 
         return "showCar";
+    }
+
+    // Update
+    @PostMapping ("/editCar")
+    public String editCar(@ModelAttribute Car car){
+        carService.editCar(car);
+        return "redirect:/cars";
+    }
+
+    // Delete
+    @PostMapping ("/deleteCar")
+    public String deleteCar(@RequestParam int vehicleNo) {
+        carService.deleteCar(vehicleNo);
+        return "redirect:/cars";
+    }
+
+    // Sites
+    @GetMapping("/skadeogudbedring")
+    public String showDamageAndRepairPage(
+            @RequestParam(required = false) String filter,
+            Model model) {
+
+        if (filter == null) {
+            filter = "all";
+        }
+
+        model.addAttribute("carList", carService.getCars(filter));
+        model.addAttribute("filter", filter); // Så den husker hvilket filter den stod på i HTML siden.
+
+        return "skadeogudbedring";
     }
 }

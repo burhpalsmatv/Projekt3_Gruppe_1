@@ -5,33 +5,34 @@ public class Damage {
     private String titel;
     private double price;
 
+    public Damage() {}
+
     public Damage(int damageId, String titel, double price){
         this.damageId = damageId;
         this.titel = titel;
         this.price = price;
     }
 
-    public Damage(){}
-
-
+    // Getters
     public double getPrice() {
-        return price;
-    }
-
-    public void setPrice(double price) {
-        this.price = price;
+        return this.price;
     }
 
     public String getTitel() {
-        return titel;
+        return this.titel;
     }
 
+    public int getDamageId() {
+        return this.damageId;
+    }
+
+    // Setters
     public void setTitel(String title) {
         this.titel = title;
     }
 
-    public int getDamageId() {
-        return damageId;
+    public void setPrice(double price) {
+        this.price = price;
     }
 
     public void setDamageId(int damageId) {
