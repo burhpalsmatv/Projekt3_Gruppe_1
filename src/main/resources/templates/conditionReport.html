@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="da" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Opret tilsynsrapport</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+
+<body>
+
+<div th:replace = "~{header :: header}"></div>
+
+<main>
+
+    <div class = "report-container">
+        <h1> Tilsynsrapporter </h1>
+
+        <!-- OPRETTELSE AF NY RAPPORT -->
+        <div class = "report-section">
+            <h2> Opret ny tilsynsrapport </h2>
+
+            <!-- Vælg bil -->
+            <form method = "get" th:action = "@{/tilsynsrapporter}">
+
+                <label for = "vehicleNo" > Vælg bil: </label>
+
+                <!-- dropdown menu -->
+                <select id = "vehicleNo"
+                        name = "vehicleNo"
+                        onchange = "this.form.submit()">
+
+                    <option value = "" > Vælg en bil </option>
+
+                    <option th:each = "car : ${cars}"
+                            th:value = "${car.vehicleNo}"
+                            th:text = "${car.vehicleNo + ' - ' + car.brand + ' - ' + car.model}"
+                            th:selected = "${selectedCar != null and selectedCar.vehicleNo == car.vehicleNo}">
+                    </option>
+
+                </select>
+
+            </form>
+
+
+            <!-- VISNING AF BILOPLYSNINGER -->
+            <div th:if = "${selectedCar != null}"
+                 class = "report-car-info">
+
+                <h3> Biloplysninger </h3>
+
+                <p>
+                    <strong> Bilnummer: </strong>
+                    <span th:text = "${selectedCar.vehicleNo}" ></span>
+                </p>
+
+                <p>
+                    <strong> Stelnummer: </strong>
+                    <span th:text = "${selectedCar.vin}" ></span>
+                </p>
+
+                <p>
+                    <strong> Mærke: </strong>
+                    <span th:text = "${selectedCar.brand}" ></span>
+                </p>
+
+                <p>
+                    <strong> Farve: </strong>
+                    <span th:text = "${selectedCar.color}" ></span>
+                </p>
+
+
+            <!-- VIS REGISTREREDE SKADER -->
+                <h3> Registrerede skader på bilen </h3>
+
+                <div th:if = "${damages != null and !damages.isEmpty()}">
+
+                    <table class = "report-table">
+                        <thead>
+                        <tr>
+                            <th> Skade ID: </th>
+                            <th> Pris (DKK): </th>
+                        </tr>
+                        </thead>
+
+                        <tbody>
+                        <tr th:each = "damage : ${damages}">
+                            <td th:text = "${damage.id}"></td>
+                            <td th:text = "${damage.price} + ' kr.'"></td>
+                        </tr>
+                        </tbody>
+                    </table>
+
+                </div>
+
+                <p class = "report-no-data"
+                   th:if = "${damages == null or damages.isEmpty()}">
+                    Der er ikke registreret nogen skader på denne bil.
+                </p>
+            </div>
+
+            <!-- GEMME TILSYNSRAPPORT -->
+            <form th:if = "${selectedCar != null}"
+                  th:action = "@{/gemTilsynsrapport}"
+                  method = "post">
+
+                <input type = "hidden"
+                       name = "vehicleNo"
+                       th:value = "${selectedCar.vehicleNo}">
+
+                <input type = "hidden"
+                       name = "vin"
+                       th:value = "${selectedCar.vin}">
+
+                <label for = "clientId"> Kunde ID: </label>
+
+                <input type = "number"
+                       id = "clientId"
+                       name = "clientId"
+                       required>
+
+                <label for = "userId"> Bruger ID: </label>
+
+                <input type = "number"
+                       id = "userId"
+                       name = "userId"
+                       required>
+
+                <button type = "submit" class = "report-button">
+                    Gem tilsynrapport
+                </button>
+
+            </form>
+
+            <p th:if = "${selectedCar == null}"
+               class = "report-no-data">
+                Vælg en bil, for at oprette en tilsynsrapport.
+            </p>
+
+        </div>
+
+        <!-- OVERSIGT OVER EKSISTERENDE TILSYNSRAPPORTER -->
+        <div class = "report-section">
+
+            <h2> Eksisterende tilsynsrapporter </h2>
+
+            <table class = "report-table">
+
+                <thead>
+                <tr>
+                    <th> Rapport ID </th>
+                    <th> Kunde ID </th>
+                    <th> Bruger ID </th>
+                    <th> Bilnummer </th>
+                    <th> Stelnummer </th>
+                    <th> Handling </th>
+                </tr>
+                </thead>
+
+                <tbody>
+                <tr th:each = "report : ${reports}">
+                    <td th:text = "${report.conditionRepId}"></td>
+                    <td th:text = "${report.clientId}"></td>
+                    <td th:text = "${report.userId}"></td>
+                    <td th:text = "${report.vehicleNo}"></td>
+                    <td th:text = "${report.vin}"></td>
+                    <td>
+                        <a th:href = "@{/tilsynsrapport/{id}(id=${report.conditionRepId})}">
+                            Åbn rapport
+                        </a>
+                    </td>
+
+                </tr>
+
+                </tbody>
+
+            </table>
+
+            <p th:if = "${reports == null or reports.isEmpty()}"
+               class = "report-no-data">
+                Der er ikke oprettet nogen tilsynsrapporter endnu.
+            </p>
+
+        </div>
+
+        <!-- VIS EKSISTERENDE TILSYNSRAPPORTER -->
+        <div class = "report-section"
+             th:if = "${selectedReport != null}">
+
+            <h2> Vis tilsynsrapport </h2>
+
+            <div class = "report-details">
+                <p>
+                    <strong> Rapport ID: </strong>
+                    <span th:text = "${selectedReport.conditionRepId}"></span>
+                </p>
+
+                <p>
+                    <strong> Kunde ID: </strong>
+                    <span th:text = "${selectedReport.clientId}"></span>
+                </p>
+
+                <p>
+                    <strong> Bruger ID: </strong>
+                    <span th:text = "${selectedReport.userId}"></span>
+                </p>
+
+                <p>
+                    <strong> Bilnummer: </strong>
+                    <span th:text = "${selectedReport.vehicleNo}"></span>
+                </p>
+
+                <p>
+                    <strong> Stelnummer: </strong>
+                    <span th:text = "${selectedReport.vin}"></span>
+                </p>
+
+            </div>
+        </div>
+
+    </div>
+
+</main>
+
+</body>
+</html>
