@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="https://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Skade detaljer</title>
+    <link rel="stylesheet" href="../static/style.css" th:href="@{style.css}">
+
+</head>
+
+<body>
+
+<div class="container">
+    <header class="header">
+        <div th:replace="~{fragments/header :: header}">Header</div>
+    </header>
+    <main class="damageDetails-main" th:if="${session.userID != null} and ${session.role == 'admin'}">
+        <form th:action="@{/postEditDamage}" method="post">
+
+            <input type="hidden" id="damageId" name="damageId" th:value="${damage.damageId}">
+
+            <label for="titel">Titel:</label>
+            <input type="text" id="titel" name="titel" th:value="${damage.titel}" required>
+
+            <label for="price">Pris:</label>
+            <input min="0" type="number" id="price" name="price" th:value="${damage.price}" required>
+
+            <button class="button" type="submit">Rediger skade</button>
+        </form>
+    </main>
+</div>
+</body>
+</html>
