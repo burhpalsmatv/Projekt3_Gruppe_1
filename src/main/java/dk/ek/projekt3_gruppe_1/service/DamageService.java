@@ -13,4 +13,8 @@ public class DamageService {
     public void editDamage(int damageId, String titel, double price){
         damageRepo.updateDamageType(damageId, titel, price);
     }
+
+    public boolean isValidPrice(double price) {
+        return !(price < 0 || price > 999999);
+    }
 }

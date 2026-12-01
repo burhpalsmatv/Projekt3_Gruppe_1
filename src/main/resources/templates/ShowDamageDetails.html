@@ -15,6 +15,10 @@
         <div th:replace="~{fragments/header :: header}">Header</div>
     </header>
     <main class="damageDetails-main" th:if="${session.userID != null} and ${session.role == 'admin'}">
+        <p class="error" th:if="${error}" role="alert">
+            Hov! Der skete en fejl...
+        </p>
+
         <form th:action="@{/postEditDamage}" method="post">
 
             <input type="hidden" id="damageId" name="damageId" th:value="${damage.damageId}">

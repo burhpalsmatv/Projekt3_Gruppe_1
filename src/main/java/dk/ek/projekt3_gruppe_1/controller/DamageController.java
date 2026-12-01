@@ -27,7 +27,10 @@ public class DamageController {
     }
 
     @GetMapping("/showDamageDetails")
-    public String showDamageDetails (@RequestParam("damageId") int damageId, Model model){
+    public String showDamageDetails (@RequestParam("damageId") int damageId,
+                                     Model model,
+                                     @RequestParam(name = "error", defaultValue = "false") boolean error){
+        model.addAttribute("error", error);
         Damage damage = damageRepo.getDamageById(damageId);
 
         model.addAttribute("damage", damage);
@@ -40,9 +43,10 @@ public class DamageController {
                                @RequestParam("titel") String titel,
                                @RequestParam("price") double price) {
 
-        //TODO: Tilføj validering af pris (skal ikke kunne være minus) her
-        // ved at kalde en metode i service
-
+        // Valigering af pris. Kan ikke være minus eller et super højt tal (999999)
+        if (!damageService.isValidPrice(price)){
+            return "redirect:/showDamageDetails?error=true&damageId=" + damageId;
+        }
         damageService.editDamage(damageId, titel, price);
 
         return "redirect:/showDamageTypes";
