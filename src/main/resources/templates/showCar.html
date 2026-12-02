@@ -3,13 +3,19 @@
 <head>
     <meta charset="UTF-8">
     <title></title>
+  <link rel="stylesheet" th:href="@{style.css}">
 </head>
 
 <body>
-<h1>Test vis bil</h1>
+
+<div class="container">
+<header class="header">
+  <div th:replace="~{fragments/header :: header}">Header</div>
+</header>
 
 <div>
   <div>
+    <br><br><br>
     <label>VIN:</label>
     <span th:text="${car.vin}">VIN</span>
   </div>
@@ -31,10 +37,18 @@
   </div>
 </div>
 
+
+
 <div>
   <h2>Registrede skader</h2>
   <p>Skaderne her</p>
 </div>
 
+<!-- This button reads vehicleNo from url, so if the url gets changed, remember to change this too! -->
+<a class="button" th:href="@{/getCreateConditionReport(vehicleNo=${param.vehicleNo})}">
+  Opret tilstandsrapport
+</a>
+
+</div>
 </body>
 </html>
