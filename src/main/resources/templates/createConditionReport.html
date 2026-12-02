@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Opret tilstandsrapport</title>
+</head>
+<body>
+<div class="form-container">
+    <div class="form-section">
+        <h2>TILSTANDSRAPPORT</h2>
+        <form th:action="@{/postCreateConditionReport}" method="post">
+            <br>
+            <label for="clientId">clientId:</label>
+            <input type="text" id="clientId" name="clientId" placeholder="KundeNummer / clientID">
+            <br>
+            <label for="userId">userId:</label>
+            <input type="text" id="userId" name="userId" placeholder="BrugerID / UserID">
+            <br>
+            <label for="vin">vin</label>
+            <input type="text" id="vin" name="vin" placeholder="VIN">
+
+            <input type="hidden" id="vehicleNo" name="vehicleNo" th:value="${param.vehicleNo}">
+
+            <br> <br>
+            <button class="button" type="submit">Submit</button>
+        </form>
+    </div>
+</div>
+</body>
+</html>
