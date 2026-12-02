@@ -49,12 +49,11 @@ public class ConditionReportController {
     }
 
     @PostMapping("/postCreateConditionReport")
-    public String postCreateConditionReport(@RequestParam("conditionRepId") int conditionRepId, @RequestParam("clientId") int clientId
-            ,@RequestParam("userId") int userId, @RequestParam("vehicleNo") int vehicleNo,@RequestParam("vin") int vin) {
+    public String postCreateConditionReport(@RequestParam("clientId") int clientId ,@RequestParam("userId") int userId, @RequestParam("vehicleNo") int vehicleNo,@RequestParam("vin") int vin) {
 
-        conditionReportService.createConditionReport(conditionRepId, clientId, userId, vehicleNo, vin);
+        conditionReportService.createConditionReport(clientId, userId, vehicleNo, vin);
 
-        return "/redirect:/index";
+        return "redirect:/conditionReport";
     }
 
 }

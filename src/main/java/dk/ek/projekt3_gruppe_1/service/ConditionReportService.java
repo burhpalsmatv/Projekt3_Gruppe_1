@@ -15,8 +15,8 @@ public class ConditionReportService {
 
 
     // Create
-    public void createConditionReport(int conditionRepId, int clientId, int userId, int vehicleNo, int vin) {
-        ConditionReport conditionReport = new ConditionReport(conditionRepId, clientId, userId, vehicleNo, vin);
+    public void createConditionReport(int clientId, int userId, int vehicleNo, int vin) {
+        ConditionReport conditionReport = new ConditionReport(clientId, userId, vehicleNo, vin);
         conditionReportRepo.saveConditionReport(conditionReport);
     }
 
