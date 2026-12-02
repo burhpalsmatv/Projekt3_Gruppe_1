@@ -20,7 +20,6 @@ public class CarRepo {
 
 
     // Create
-    // Create
     public void saveCar(Car car) {
         String sql = "INSERT INTO car(vehicleNo, vin, brand, model, color, steelPrice, registryFee, co2Emission, available)"
                 + "VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?)";

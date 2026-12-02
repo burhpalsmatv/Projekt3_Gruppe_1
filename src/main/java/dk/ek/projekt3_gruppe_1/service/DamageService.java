@@ -23,8 +23,7 @@ public class DamageService {
             return false;
         }
     }
-
-
+    
     // Read
     public List<Damage> getDamages() {
         return damageRepo.getDamages();
@@ -48,4 +47,7 @@ public class DamageService {
     }
 
     // Delete
+    public void deleteDamage(int damageId) {
+        damageRepo.deleteDamage(damageId);
+    }
 }

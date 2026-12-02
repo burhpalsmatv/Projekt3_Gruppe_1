@@ -4,4 +4,12 @@ import org.springframework.stereotype.Service;
 
 @Service
 public class UserService {
+
+    // Create
+
+    // Read
+
+    // Update
+
+    // Delete
 }

@@ -64,5 +64,12 @@ public class DamageController {
     }
 
     // Delete
+    @PostMapping("/deleteDamage")
+    public String deleteDamage(
+            @RequestParam("damageId") int damageId
+    ) {
+        damageService.deleteDamage(damageId);
+        return "redirect:/showDamageTypes";
+    }
 
 }

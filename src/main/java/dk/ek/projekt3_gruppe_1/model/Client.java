@@ -9,6 +9,8 @@ public class Client {
     private String phoneNo;
     private String cprNo;
 
+    public Client(){}
+
     public Client(int clientId, String mail, String firstName, String lastName, String address, String phoneNo, String cprNo) {
         this.clientId = clientId;
         this.mail = mail;
@@ -19,58 +21,58 @@ public class Client {
         this.cprNo = cprNo;
     }
 
-    public Client(){}
-
+    // Getters
     public int getClientId() {
         return clientId;
-    }
-
-    public void setClientId(int clientId) {
-        this.clientId = clientId;
     }
 
     public String getMail() {
         return mail;
     }
 
-    public void setMail(String mail) {
-        this.mail = mail;
-    }
-
     public String getFirstName() {
         return firstName;
-    }
-
-    public void setFirstName(String firstName) {
-        this.firstName = firstName;
     }
 
     public String getLastName() {
         return lastName;
     }
 
-    public void setLastName(String lastName) {
-        this.lastName = lastName;
-    }
-
     public String getAddress() {
         return address;
-    }
-
-    public void setAddress(String address) {
-        this.address = address;
     }
 
     public String getPhoneNo() {
         return phoneNo;
     }
 
-    public void setPhoneNo(String phoneNo) {
-        this.phoneNo = phoneNo;
-    }
-
     public String getCprNo() {
         return cprNo;
+    }
+
+    // Setters
+    public void setClientId(int clientId) {
+        this.clientId = clientId;
+    }
+
+    public void setMail(String mail) {
+        this.mail = mail;
+    }
+
+    public void setFirstName(String firstName) {
+        this.firstName = firstName;
+    }
+
+    public void setLastName(String lastName) {
+        this.lastName = lastName;
+    }
+
+    public void setAddress(String address) {
+        this.address = address;
+    }
+
+    public void setPhoneNo(String phoneNo) {
+        this.phoneNo = phoneNo;
     }
 
     public void setCprNo(String cprNo) {

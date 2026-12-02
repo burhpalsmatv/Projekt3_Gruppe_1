@@ -11,6 +11,8 @@ public class Car {
     private float co2Emission;
     private boolean available;
 
+    public Car(){}
+
     public Car(int vehicleNo, int vin, String brand, String model, String color, float steelPrice, float registryPrice, float co2Emission, boolean available) {
         this.vehicleNo = vehicleNo;
         this.vin = vin;
@@ -23,74 +25,74 @@ public class Car {
         this.available = available;
     }
 
-    public Car(){}
-
+    // Getters
     public int getVehicleNo() {
         return vehicleNo;
-    }
-
-    public void setVehicleNo(int vehicleNo) {
-        this.vehicleNo = vehicleNo;
     }
 
     public int getVin() {
         return vin;
     }
 
-    public void setVin(int vin) {
-        this.vin = vin;
-    }
-
     public String getBrand() {
         return brand;
-    }
-
-    public void setBrand(String brand) {
-        this.brand = brand;
     }
 
     public String getModel() {
         return model;
     }
 
-    public void setModel(String model) {
-        this.model = model;
-    }
-
     public String getColor() {
         return color;
-    }
-
-    public void setColor(String color) {
-        this.color = color;
     }
 
     public float getSteelPrice() {
         return steelPrice;
     }
 
-    public void setSteelPrice(float steelPrice) {
-        this.steelPrice = steelPrice;
-    }
-
     public float getRegistryPrice() {
         return registryPrice;
-    }
-
-    public void setRegistryPrice(float registryPrice) {
-        this.registryPrice = registryPrice;
     }
 
     public float getCo2Emission() {
         return co2Emission;
     }
 
-    public void setCo2Emission(float co2Emission) {
-        this.co2Emission = co2Emission;
-    }
-
     public boolean isAvailable() {
         return available;
+    }
+
+    // Setters
+    public void setVehicleNo(int vehicleNo) {
+        this.vehicleNo = vehicleNo;
+    }
+
+    public void setVin(int vin) {
+        this.vin = vin;
+    }
+
+    public void setBrand(String brand) {
+        this.brand = brand;
+    }
+
+    public void setModel(String model) {
+        this.model = model;
+    }
+
+    public void setColor(String color) {
+        this.color = color;
+    }
+
+    public void setSteelPrice(float steelPrice) {
+        this.steelPrice = steelPrice;
+    }
+
+    public void setRegistryPrice(float registryPrice) {
+        this.registryPrice = registryPrice;
+    }
+
+    public void setCo2Emission(float co2Emission) {
+        this.co2Emission = co2Emission;
     }
 
     public void setAvailable(boolean available) {

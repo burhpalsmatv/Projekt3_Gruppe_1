@@ -23,6 +23,8 @@ public class InvoiceService {
     @Autowired
     ClientService clientService;
 
+    // Hvad er forskel på Invoice og Agreement???
+
     // Create
     public void createInvoice (Invoice invoice) {
         invoiceRepo.saveInvoice(invoice);
@@ -52,8 +54,13 @@ public class InvoiceService {
     }
 
     // Read
+    public void getAllInvoices() {}
+
+    public void getInvoiceById() {}
 
     // Update
+    public void editInvoice() {}
 
     // Delete
+    public void deleteInvoice() {}
 }

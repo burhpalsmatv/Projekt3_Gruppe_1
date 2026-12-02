@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="da" xmlns:th="http://www.thymeleaf.org">
+<html lang="da" xmlns:th="https://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
@@ -9,7 +9,7 @@
 
 <body>
 
-<div th:replace = "~{header :: header}"></div>
+<div th:replace = "~{fragments/header :: header}"></div>
 
 <main>
 
@@ -32,7 +32,7 @@
 
                     <option value = "" > Vælg en bil </option>
 
-                    <option th:each = "car : ${cars}"
+                    <option th:each = "car : ${carList}"
                             th:value = "${car.vehicleNo}"
                             th:text = "${car.vehicleNo + ' - ' + car.brand + ' - ' + car.model}"
                             th:selected = "${selectedCar != null and selectedCar.vehicleNo == car.vehicleNo}">

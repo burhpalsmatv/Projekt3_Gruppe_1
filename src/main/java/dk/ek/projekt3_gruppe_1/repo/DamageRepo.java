@@ -128,5 +128,17 @@ public class DamageRepo {
     }
 
     // Delete
+    public void deleteDamage(int damageId) {
+        String sql = "DELETE FROM damage WHERE damageId = ?";
 
+        try (Connection con = dataSource.getConnection();
+             PreparedStatement statement = con.prepareStatement(sql)) {
+            statement.setInt(1, damageId);
+            statement.executeUpdate();
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+
+    }
 }

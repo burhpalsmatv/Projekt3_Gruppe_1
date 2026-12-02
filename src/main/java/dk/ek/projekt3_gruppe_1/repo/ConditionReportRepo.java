@@ -1,6 +1,7 @@
 package dk.ek.projekt3_gruppe_1.repo;
 
 import dk.ek.projekt3_gruppe_1.model.Car;
+import dk.ek.projekt3_gruppe_1.model.Client;
 import dk.ek.projekt3_gruppe_1.model.ConditionReport;
 import dk.ek.projekt3_gruppe_1.model.Invoice;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -20,9 +21,29 @@ public class ConditionReportRepo {
     @Autowired
     private DataSource dataSource;
 
+    // Create
+    public void saveConditionReport(ConditionReport conditionReport) {
+        String sql = "INSERT INTO conditionRep(clientId, userId, vehicleNo, vin)"
+                + "VALUES(?, ?, ?, ?)";
+
+        try(Connection con = dataSource.getConnection();
+            PreparedStatement statement = con.prepareStatement(sql)) {
+            statement.setInt(1, conditionReport.getClientId());
+            statement.setInt(2, conditionReport.getUserId());
+            statement.setInt(3, conditionReport.getVehicleNo());
+            statement.setInt(4, conditionReport.getVin());
+
+            statement.executeUpdate();
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+
+    // Read
     public List<ConditionReport> getAllConditionReports() {
         List<ConditionReport> listOfConditionReports = new ArrayList<>();
-        String sql = "SELECT * FROM conditionReport";
+        String sql = "SELECT * FROM conditionRep";
 
         try (Connection con = dataSource.getConnection();
              PreparedStatement statement = con.prepareStatement(sql);
@@ -35,6 +56,8 @@ public class ConditionReportRepo {
                 conditionReport.setUserId(resultSet.getInt("userId"));
                 conditionReport.setVehicleNo(resultSet.getInt("vehicleNo"));
                 conditionReport.setVin(resultSet.getInt("vin"));
+
+                listOfConditionReports.add(conditionReport);
             }
         } catch (SQLException e) {
             throw new RuntimeException();
@@ -42,25 +65,37 @@ public class ConditionReportRepo {
         return listOfConditionReports;
     }
 
+    public ConditionReport getConditionReportById(int conditionReportId) {
+        String sql = "SELECT * FROM conditionRep WHERE conditionRepId = ?";
 
-    public void saveConditionReport(ConditionReport conditionReport) {
-        String sql = "INSERT INTO car(conditionRepId, clientId, userId, vehicleNo, vin)"
-                + "VALUES(?, ?, ?, ?, ?)";
+        try (Connection con = dataSource.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql)) {
 
-        try(Connection con = dataSource.getConnection();
-            PreparedStatement statement = con.prepareStatement(sql)) {
-            statement.setInt(1, conditionReport.getConditionRepId());
-            statement.setInt(2, conditionReport.getClientId());
-            statement.setInt(3, conditionReport.getUserId());
-            statement.setInt(4, conditionReport.getVehicleNo());
-            statement.setInt(5, conditionReport.getVin());
+            ps.setInt(1, conditionReportId);
 
-            statement.executeUpdate();
+            try (ResultSet resultSet = ps.executeQuery()) {
+                if (resultSet.next()) {
+                    ConditionReport conditionReport = new ConditionReport();
+
+                    conditionReport.setConditionRepId(resultSet.getInt("conditionRepId"));
+                    conditionReport.setClientId(resultSet.getInt("clientId"));
+                    conditionReport.setUserId(resultSet.getInt("userId"));
+                    conditionReport.setVehicleNo(resultSet.getInt("vehicleNo"));
+                    conditionReport.setVin(resultSet.getInt("vin"));
+
+                    return conditionReport;
+                }
+            }
 
         } catch (SQLException e) {
-            e.printStackTrace();
+            throw new RuntimeException(e);
         }
 
+        return null;
     }
+
+    // Update
+
+    // Delete
 
 }
