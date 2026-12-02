@@ -15,14 +15,15 @@ public class ClientService {
 
 
     // Create
+    public void createClient() {}
 
     // Read
     public List<Client> getAllClients() {
         return clientRepo.getAllClients();
     }
 
-    public Client getClient(int clientId) {
-        return clientRepo.getClient(clientId);
+    public Client getClientById(int clientId) {
+        return clientRepo.getClientById(clientId);
     }
 
     public boolean doesClientIdExist(int clientId) {
@@ -30,6 +31,8 @@ public class ClientService {
     }
 
     // Update
+    public void editClient() {}
 
     // Delete
+    public void deleteClient() {}
 }

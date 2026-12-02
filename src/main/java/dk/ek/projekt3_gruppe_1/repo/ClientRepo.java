@@ -51,7 +51,7 @@ public class ClientRepo {
         return listOfClients;
     }
 
-    public Client getClient(int clientId) {
+    public Client getClientById(int clientId) {
         String sql = "SELECT * FROM client WHERE clientId = ?";
 
         try (Connection con = dataSource.getConnection();

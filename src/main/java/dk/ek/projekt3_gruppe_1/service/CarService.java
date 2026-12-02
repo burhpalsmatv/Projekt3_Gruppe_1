@@ -1,6 +1,7 @@
 package dk.ek.projekt3_gruppe_1.service;
 
 import dk.ek.projekt3_gruppe_1.model.Car;
+import dk.ek.projekt3_gruppe_1.model.Damage;
 import dk.ek.projekt3_gruppe_1.repo.CarRepo;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;

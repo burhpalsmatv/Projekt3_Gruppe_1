@@ -14,6 +14,9 @@ public class UserRepo {
     @Autowired
     private DataSource dataSource;
 
+    // Create
+
+    // Read
     public Integer findUserIdByCredentials(String username, String password) {
         String sql = "SELECT userId FROM user WHERE username = ? AND password = ?";
         try (Connection con = dataSource.getConnection();
@@ -41,4 +44,8 @@ public class UserRepo {
             throw new IllegalStateException("Could not verify login credentials", e);
         }
     }
+
+    // Update
+
+    // Delete
 }

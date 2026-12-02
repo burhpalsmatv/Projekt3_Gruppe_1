@@ -1,5 +1,6 @@
 package dk.ek.projekt3_gruppe_1.controller;
 
+import dk.ek.projekt3_gruppe_1.service.CarService;
 import dk.ek.projekt3_gruppe_1.service.ConditionReportService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
@@ -14,6 +15,28 @@ public class ConditionReportController {
 
     @Autowired
     ConditionReportService conditionReportService;
+
+    @Autowired
+    CarService carService;
+
+    // Hvis Emma ser dem her i Merge conflict, så bare fjern de her metoder og erstat med dine egne
+    @GetMapping ("/conditionReport")
+    public String showConditionReports(Model model) {
+
+        model.addAttribute("reports", conditionReportService.getAllConditionReports());
+        model.addAttribute("carList", carService.getCars("all"));
+        return "conditionReport";
+    }
+
+    @GetMapping ("/showConditionReport")
+    public String showConditionReport(
+            @RequestParam int conditionReportId,
+            Model model
+    ) {
+        model.addAttribute("conditionReport", conditionReportService.getConditionReportById(conditionReportId));
+        return "showConditionReport";
+    }
+    // Hvis Emma ser dem her i Merge conflict, så bare fjern de her metoder og erstat med dine egne
 
 
 }

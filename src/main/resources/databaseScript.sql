@@ -109,14 +109,10 @@ CREATE TABLE damage
 CREATE TABLE carDamage
 (
 
-    damageId INT NOT NULL,
     vehicleNo INT NOT NULL,
     conditionRepId INT NOT NULL,
+    damageId INT NOT NULL,
     comment VARCHAR(100),
-
-    CONSTRAINT fk_damageId
-        FOREIGN KEY (damageId)
-            REFERENCES damage (damageId),
 
     CONSTRAINT fk_vehicleNo3
         FOREIGN KEY (vehicleNo)
@@ -124,7 +120,11 @@ CREATE TABLE carDamage
 
     CONSTRAINT fk_conditionRepId
         FOREIGN KEY (conditionRepId)
-            REFERENCES conditionRep (conditionRepId)
+            REFERENCES conditionRep (conditionRepId),
+
+    CONSTRAINT fk_damageId
+        FOREIGN KEY (damageId)
+            REFERENCES damage (damageId)
 
 );
 

@@ -7,6 +7,8 @@ public class ConditionReport {
     private int vehicleNo;
     private int vin;
 
+    public ConditionReport(){}
+
     public ConditionReport(int conditionRepId, int clientId, int userId, int vehicleNo, int vin) {
         this.conditionRepId = conditionRepId;
         this.clientId = clientId;
@@ -15,42 +17,43 @@ public class ConditionReport {
         this.vin = vin;
     }
 
-    public ConditionReport(){}
 
+    // Getters
     public int getConditionRepId() {
         return conditionRepId;
-    }
-
-    public void setConditionRepId(int conditionRepId) {
-        this.conditionRepId = conditionRepId;
     }
 
     public int getClientId() {
         return clientId;
     }
 
-    public void setClientId(int clientId) {
-        this.clientId = clientId;
-    }
-
     public int getUserId() {
         return userId;
-    }
-
-    public void setUserId(int userId) {
-        this.userId = userId;
     }
 
     public int getVehicleNo() {
         return vehicleNo;
     }
 
-    public void setVehicleNo(int vehicleNo) {
-        this.vehicleNo = vehicleNo;
-    }
-
     public int getVin() {
         return vin;
+    }
+
+    // Setters
+    public void setConditionRepId(int conditionRepId) {
+        this.conditionRepId = conditionRepId;
+    }
+
+    public void setClientId(int clientId) {
+        this.clientId = clientId;
+    }
+
+    public void setUserId(int userId) {
+        this.userId = userId;
+    }
+
+    public void setVehicleNo(int vehicleNo) {
+        this.vehicleNo = vehicleNo;
     }
 
     public void setVin(int vin) {
