@@ -20,6 +20,11 @@ public class ConditionReportService {
         conditionReportRepo.saveConditionReport(conditionReport);
     }
 
+    public void createConditionReportFDM(int clientId, int userId, int vehicleNo, int vin) {
+        ConditionReport conditionReport = new ConditionReport(clientId, userId, vehicleNo, vin, true);
+        conditionReportRepo.saveConditionReport(conditionReport);
+    }
+
     // denne metode bliver brugt. Måske den foroven skal slettes?
     public void createConditionReport (ConditionReport conditionReport) {
         conditionReportRepo.saveConditionReport(conditionReport);
