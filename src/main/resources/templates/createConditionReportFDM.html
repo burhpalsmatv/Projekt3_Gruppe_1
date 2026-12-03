@@ -17,10 +17,15 @@
 
         <h1>Opret Tilsynsrapport - FDM</h1>
 
+        <div>
+            <input type="checkbox" id="conditionReport" name="conditionReport" class="onoffswitch-checkbox" checked="checked" th:onclick="|location.href='@{/getCreateConditionReport(vehicleNo=${vehicleNo})}'|" />
+            <label for="conditionReport">FDM Rapport?</label>
+        </div>
+
         <div class="report-section">
             <h2>Opret en ny tilsynsrapport</h2>
 
-            <form th:action="@{/postCreateConditionReport}" method="post">
+            <form th:action="@{/postCreateConditionReportFDM}" method="post">
                 <label for="clientId"> Kunde ID: </label>
 
                 <select id="clientId" name="clientId">
