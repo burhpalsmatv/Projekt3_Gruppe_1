@@ -60,9 +60,28 @@ public class ConditionReportController {
         return "createConditionReport";
     }
 
+    @GetMapping("/getCreateConditionReportFDM")
+    public String getCreateConditionReportFDM(@RequestParam("vehicleNo") int vehicleNo, Model model) {
+
+        model.addAttribute("vehicleNo", vehicleNo);
+        model.addAttribute("vin", carService.getCarByID(vehicleNo).getVin());
+        model.addAttribute("clientList", clientService.getAllClients());
+
+        return "createConditionReportFDM";
+    }
+
+
     @PostMapping ("/postCreateConditionReport")
     public String postCreateConditionReport (@ModelAttribute ConditionReport conditionReport) {
         conditionReportService.createConditionReport(conditionReport);
+
+        return "redirect:/conditionReport";
+    }
+
+    @PostMapping("/postCreateConditionReportFDM")
+    public String postCreateConditionReportFDM(@RequestParam("clientId") int clientId ,@RequestParam("userId") int userId, @RequestParam("vehicleNo") int vehicleNo,@RequestParam("vin") int vin) {
+
+        conditionReportService.createConditionReport(clientId, userId, vehicleNo, vin);
 
         return "redirect:/conditionReport";
     }
