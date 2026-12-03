@@ -18,8 +18,11 @@ public class ConditionReportService {
     public void createConditionReport (ConditionReport conditionReport) {
         conditionReportRepo.saveConditionReport(conditionReport);
     }
-
-
+  
+    public void createConditionReportFDM(int clientId, int userId, int vehicleNo, int vin) {
+        ConditionReport conditionReport = new ConditionReport(clientId, userId, vehicleNo, vin, true);
+        conditionReportRepo.saveConditionReport(conditionReport);
+    }
 
     // Read
     public List<ConditionReport> getAllConditionReports() {

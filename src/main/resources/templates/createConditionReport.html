@@ -17,6 +17,11 @@
 
         <h1>Opret Tilsynsrapport</h1>
 
+        <div>
+            <input type="checkbox" id="FDM-rapport" name="FDM-rapport" th:onclick="|location.href='@{/getCreateConditionReportFDM(vehicleNo=${vehicleNo})}'|" />
+            <label for="FDM-rapport">FDM Rapport?</label>
+        </div>
+
         <div class="report-section">
             <h2>Opret en ny tilsynsrapport</h2>
 
@@ -36,32 +41,19 @@
                 </select>
             <br>
             <br>
-
-                <label for="userId">Bruger ID:</label>
-                <input type="text"
+                <input type="hidden"
                        id="userId"
                        name="userId"
                        placeholder="Indtast brugerID"
+                       th:value="${session.userID}"
                        required>
             <br>
             <br>
+                <input type="hidden" id="vehicleNo" name="vehicleNo" th:value="${param.vehicleNo}">
 
-                <label for = "vehicleNo" > Bilnummer: </label>
-                <input type="text"
-                       id="vehicleNo"
-                       name="vehicleNo"
-                       placeholder="Indtast bilnummer"
-                       required>
+                <br>
             <br>
-            <br>
-
-                <label for="vin">Stelnummer: </label>
-                <input type="text"
-                       id="vin"
-                       name="vin"
-                       placeholder="Indtast stelnummer"
-                       required>
-            <br>
+                <input type="hidden" id="vin" name="vin" th:value="${vin}">
             <br>
 
                 <form th:action="@{/postCreateConditionReport}" method="post"

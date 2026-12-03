@@ -49,12 +49,8 @@ public class ConditionReportController {
     @GetMapping("/getCreateConditionReport")
     public String getCreateConditionReport(@RequestParam("vehicleNo") int vehicleNo, Model model) {
 
-        // bilen som vælges bliver automatisk knyttet
-        // til den tilsynsrapport,der skal oprettes.
-        ConditionReport conditionReport = new ConditionReport();
-        conditionReport.setVehicleNo(vehicleNo);
-
-        model.addAttribute("conditionReport", conditionReport);
+        model.addAttribute("vehicleNo", vehicleNo);
+        model.addAttribute("vin", carService.getCarByID(vehicleNo).getVin());
         model.addAttribute("clientList", clientService.getAllClients());
 
         return "createConditionReport";
@@ -75,9 +71,28 @@ public class ConditionReportController {
         return "conditionReportDetails";
     }
 
+    @GetMapping("/getCreateConditionReportFDM")
+    public String getCreateConditionReportFDM(@RequestParam("vehicleNo") int vehicleNo, Model model) {
+
+        model.addAttribute("vehicleNo", vehicleNo);
+        model.addAttribute("vin", carService.getCarByID(vehicleNo).getVin());
+        model.addAttribute("clientList", clientService.getAllClients());
+
+        return "redirect:/createConditionReportFDM?vehicleNo=" + vehicleNo;
+    }
+
+
     @PostMapping ("/postCreateConditionReport")
     public String postCreateConditionReport (@ModelAttribute ConditionReport conditionReport) {
         conditionReportService.createConditionReport(conditionReport);
+
+        return "redirect:/conditionReport";
+    }
+
+    @PostMapping("/postCreateConditionReportFDM")
+    public String postCreateConditionReportFDM(@RequestParam("clientId") int clientId ,@RequestParam("userId") int userId, @RequestParam("vehicleNo") int vehicleNo,@RequestParam("vin") int vin) {
+
+        conditionReportService.createConditionReport(clientId, userId, vehicleNo, vin);
 
         return "redirect:/conditionReport";
     }
