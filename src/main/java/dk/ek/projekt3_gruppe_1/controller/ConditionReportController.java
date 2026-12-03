@@ -49,12 +49,8 @@ public class ConditionReportController {
     @GetMapping("/getCreateConditionReport")
     public String getCreateConditionReport(@RequestParam("vehicleNo") int vehicleNo, Model model) {
 
-        // bilen som vælges bliver automatisk knyttet
-        // til den tilsynsrapport,der skal oprettes.
-        ConditionReport conditionReport = new ConditionReport();
-        conditionReport.setVehicleNo(vehicleNo);
-
-        model.addAttribute("conditionReport", conditionReport);
+        model.addAttribute("vehicleNo", vehicleNo);
+        model.addAttribute("vin", carService.getCarByID(vehicleNo).getVin());
         model.addAttribute("clientList", clientService.getAllClients());
 
         return "createConditionReport";
