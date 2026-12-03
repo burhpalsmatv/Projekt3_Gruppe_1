@@ -56,6 +56,21 @@ public class ConditionReportController {
         return "createConditionReport";
     }
 
+    @GetMapping("/conditionReport/{id}")
+    public String getConditionReportById(
+            @RequestParam int conditionReportId,
+            Model model) {
+
+        ConditionReport conditionReport = conditionReportService.getConditionReportById(conditionReportId);
+
+        if (conditionReport == null) {
+            return "redirect:/conditionReport";
+        }
+        model.addAttribute("conditionReport", conditionReport);
+
+        return "conditionReportDetails";
+    }
+
     @GetMapping("/getCreateConditionReportFDM")
     public String getCreateConditionReportFDM(@RequestParam("vehicleNo") int vehicleNo, Model model) {
 
