@@ -8,23 +8,26 @@
 </head>
 
 <body>
+<header class="header">
+    <div th:replace="~{fragments/header :: header}">Header</div>
+</header>
 
-<div class="container">
-    <header class="header">
-        <div th:replace="~{fragments/header :: header}">Header</div>
-    </header>
-    <main class="damageTypes-main" th:if="${session.userID != null} and ${session.role == 'admin'}">
-        <ul id="listOfDamageTypes" class="listOfDamageTypes">
-            <li th:if="${#lists.isEmpty(listOfDamages)}">Listen med skader er tom</li>
+<main>
+    <div class="form-container">
+        <h1>Liste af skader</h1>
+        <div class="form-section" th:if="${session.userID != null} and ${session.role == 'admin'}">
+            <ul id="listOfDamageTypes" class="listOfDamageTypes">
+                <li th:if="${#lists.isEmpty(listOfDamages)}">Listen med skader er tom</li>
 
-            <li th:each="damage : ${listOfDamages}">
-                <a th:href="@{/showDamageDetails(damageId=${damage.damageId})}"
-                   th:text="|${damage.damageId} - ${damage.titel} - ${damage.price} DKK|">
-                    ID - Damage — 00.00
-                </a>
-            </li>
-        </ul>
-    </main>
-</div>
+                <li th:each="damage : ${listOfDamages}">
+                    <a th:href="@{/showDamageDetails(damageId=${damage.damageId})}"
+                       th:text="|${damage.damageId} - ${damage.titel} - ${damage.price} DKK|">
+                        ID - Damage — 00.00
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</main>
 </body>
 </html>

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="https://www.thymeleaf.org">
+<html lang="da" xmlns:th="https://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
@@ -10,28 +10,34 @@
 
 <body>
 
-<div class="container">
-    <header class="header">
-        <div th:replace="~{fragments/header :: header}">Header</div>
-    </header>
-    <main class="damageDetails-main" th:if="${session.userID != null} and ${session.role == 'admin'}">
-        <p class="error" th:if="${error}" role="alert">
-            Hov! Der skete en fejl...
-        </p>
+<header class="header">
+    <div th:replace="~{fragments/header :: header}">Header</div>
+</header>
 
-        <form th:action="@{/postEditDamage}" method="post">
+<main>
+    <div class="form-container">
+        <h1>Rediger skade</h1>
+        <div class="form-section" th:if="${session.userID != null} and ${session.role == 'admin'}">
+            <p class="error" th:if="${error}" role="alert">
+                Hov! Der skete en fejl...
+            </p>
 
-            <input type="hidden" id="damageId" name="damageId" th:value="${damage.damageId}">
+            <form th:action="@{/postEditDamage}" method="post">
 
-            <label for="titel">Titel:</label>
-            <input type="text" id="titel" name="titel" th:value="${damage.titel}" required>
+                <input type="hidden" id="damageId" name="damageId" th:value="${damage.damageId}">
 
-            <label for="price">Pris:</label>
-            <input min="0" type="number" id="price" name="price" th:value="${damage.price}" required>
+                <label for="titel">Titel:</label>
+                <input type="text" id="titel" name="titel" th:value="${damage.titel}" required>
 
-            <button class="button" type="submit">Rediger skade</button>
-        </form>
-    </main>
-</div>
+                <label for="price">Pris:</label>
+                <input min="0" type="number" id="price" name="price" th:value="${damage.price}" required>
+                <br>
+                <button class="cancelbutton" th:href="@{/index}">Annuller</button>
+                <button class="button" type="submit">Gem</button>
+            </form>
+
+        </div>
+    </div>
+</main>
 </body>
 </html>

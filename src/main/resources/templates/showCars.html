@@ -1,43 +1,47 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="https://www.thymeleaf.org">
+<html lang="da" xmlns:th="https://www.thymeleaf.org">
 <head>
-  <meta charset="UTF-8">
-  <title>showCars</title>
-  <link rel="stylesheet" th:href="@{style.css}">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Vis biler</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
 </head>
 
 <body>
 
-<div class="container"> <!-- "Vis biler" -->
-  <header class="header">
+<header class="header">
     <div th:replace="~{fragments/header :: header}">Header</div>
-  </header>
-  <h2>Biler</h2>
-  <div class="square" th:each="car : ${carList}"
-       style="border: 1px solid black; padding: 10px; margin: 10px; width: 200px;"> <!-- Midlertidig CSS -->
-    <a th:href="@{/showCar(vehicleNo=${car.vehicleNo})}" class="btn">
-      <div>
-        <label>VIN:</label>
-        <span th:text="${car.vin}">VIN</span>
-      </div>
-      <div>
-        <label>Brand:</label>
-        <span th:text="${car.brand}">CarID</span>
-      </div>
-      <div>
-        <label>Model:</label>
-        <span th:text="${car.model}">Model</span>
-      </div>
-      <div>
-        <label>Farve:</label>
-        <span th:text="${car.color}">Color</span>
-      </div>
-      <div>
-        <label>Ledighedsstatus:</label>
-        <span th:text="${car.available}">available</span>
-      </div>
-    </a>
-  </div>
+</header>
+
+<div class="form-container"> <!-- "Vis biler" -->
+    <h1>Biler</h1>
+    <div class="form-section">
+        <div class="square" th:each="car : ${carList}"
+             style="border: 1px solid black; padding: 10px; margin: 10px; width: 200px;"> <!-- Midlertidig CSS -->
+            <a th:href="@{/showCar(vehicleNo=${car.vehicleNo})}" class="btn">
+                <div>
+                    <label>VIN:</label>
+                    <span th:text="${car.vin}">VIN</span>
+                </div>
+                <div>
+                    <label>Brand:</label>
+                    <span th:text="${car.brand}">CarID</span>
+                </div>
+                <div>
+                    <label>Model:</label>
+                    <span th:text="${car.model}">Model</span>
+                </div>
+                <div>
+                    <label>Farve:</label>
+                    <span th:text="${car.color}">Color</span>
+                </div>
+                <div>
+                    <label>Ledighedsstatus:</label>
+                    <span th:text="${car.available}">available</span>
+                </div>
+            </a>
+        </div>
+    </div>
 
 </div>
 
