@@ -2,6 +2,7 @@ package dk.ek.projekt3_gruppe_1.controller;
 
 import com.sun.source.tree.BreakTree;
 import dk.ek.projekt3_gruppe_1.service.CarService;
+import dk.ek.projekt3_gruppe_1.service.ClientService;
 import dk.ek.projekt3_gruppe_1.service.ConditionReportService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
@@ -20,6 +21,9 @@ public class ConditionReportController {
 
     @Autowired
     CarService carService;
+
+    @Autowired
+    private ClientService clientService;
 
     // Hvis Emma ser dem her i Merge conflict, så bare fjern de her metoder og erstat med dine egne
     @GetMapping ("/conditionReport")
@@ -45,16 +49,17 @@ public class ConditionReportController {
     public String getCreateConditionReport(@RequestParam("vehicleNo") int vehicleNo, Model model) {
 
         model.addAttribute("vehicleNo", vehicleNo);
+        model.addAttribute("clientList", clientService.getAllClients());
+
         return "createConditionReport";
     }
 
     @PostMapping("/postCreateConditionReport")
-    public String postCreateConditionReport(@RequestParam("conditionRepId") int conditionRepId, @RequestParam("clientId") int clientId
-            ,@RequestParam("userId") int userId, @RequestParam("vehicleNo") int vehicleNo,@RequestParam("vin") int vin) {
+    public String postCreateConditionReport(@RequestParam("clientId") int clientId ,@RequestParam("userId") int userId, @RequestParam("vehicleNo") int vehicleNo,@RequestParam("vin") int vin) {
 
-        conditionReportService.createConditionReport(conditionRepId, clientId, userId, vehicleNo, vin);
+        conditionReportService.createConditionReport(clientId, userId, vehicleNo, vin);
 
-        return "/redirect:/index";
+        return "redirect:/conditionReport";
     }
 
 }

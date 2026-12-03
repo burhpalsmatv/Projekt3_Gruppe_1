@@ -9,8 +9,7 @@ public class ConditionReport {
 
     public ConditionReport(){}
 
-    public ConditionReport(int conditionRepId, int clientId, int userId, int vehicleNo, int vin) {
-        this.conditionRepId = conditionRepId;
+    public ConditionReport(int clientId, int userId, int vehicleNo, int vin) {
         this.clientId = clientId;
         this.userId = userId;
         this.vehicleNo = vehicleNo;
