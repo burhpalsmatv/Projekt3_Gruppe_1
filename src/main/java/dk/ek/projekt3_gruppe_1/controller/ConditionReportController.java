@@ -92,7 +92,7 @@ public class ConditionReportController {
     @PostMapping("/postCreateConditionReportFDM")
     public String postCreateConditionReportFDM(@RequestParam("clientId") int clientId ,@RequestParam("userId") int userId, @RequestParam("vehicleNo") int vehicleNo,@RequestParam("vin") int vin) {
 
-        conditionReportService.createConditionReport(clientId, userId, vehicleNo, vin);
+        conditionReportService.createConditionReportFDM(clientId, userId, vehicleNo, vin);
 
         return "redirect:/conditionReport";
     }
