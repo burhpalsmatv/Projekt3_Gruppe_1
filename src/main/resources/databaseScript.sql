@@ -137,7 +137,11 @@ VALUES (002, 'Ronny ræs', 'pit cup racer', 'green', 90000, 450, 21000, TRUE);
 
 
 INSERT INTO user (username, password, role)
-VALUES ('admin', '1234', 'admin');
+VALUES ('admin', 'admin', 'admin'),
+       ('batman', '1234', 'admin'),
+       ('data', '1234', 'data'),
+       ('forretning', '1234', 'business'),
+       ('skade','1234','damage');
 
 INSERT INTO client (mail, firstName, lastName, adress, phoneNo, cprNo)
 VALUES ('saul.emma@gmail.com', 'Emma', 'Saul', 'byen 2', '123456789', '00000001');

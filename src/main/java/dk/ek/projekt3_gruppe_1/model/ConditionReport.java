@@ -6,17 +6,25 @@ public class ConditionReport {
     private int userId;
     private int vehicleNo;
     private int vin;
+    private boolean fdm;
 
     public ConditionReport(){}
 
-    public ConditionReport(int conditionRepId, int clientId, int userId, int vehicleNo, int vin) {
-        this.conditionRepId = conditionRepId;
+    public ConditionReport(int clientId, int userId, int vehicleNo, int vin) {
         this.clientId = clientId;
         this.userId = userId;
         this.vehicleNo = vehicleNo;
         this.vin = vin;
+        this.fdm = false;
     }
 
+    public ConditionReport(int clientId, int userId, int vehicleNo, int vin, boolean fdm) {
+        this.clientId = clientId;
+        this.userId = userId;
+        this.vehicleNo = vehicleNo;
+        this.vin = vin;
+        this.fdm = fdm;
+    }
 
     // Getters
     public int getConditionRepId() {
@@ -38,6 +46,7 @@ public class ConditionReport {
     public int getVin() {
         return vin;
     }
+
 
     // Setters
     public void setConditionRepId(int conditionRepId) {
