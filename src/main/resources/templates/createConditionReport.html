@@ -41,12 +41,11 @@
                 </select>
             <br>
             <br>
-
-                <label for="userId">Bruger ID:</label>
-                <input type="text"
+                <input type="hidden"
                        id="userId"
                        name="userId"
-                       placeholder="Indtast brugerID" th:value="${session.userID}"
+                       placeholder="Indtast brugerID"
+                       th:value="${session.userID}"
                        required>
             <br>
             <br>
