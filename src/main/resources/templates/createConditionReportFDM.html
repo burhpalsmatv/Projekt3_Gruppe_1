@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="da" xmlns:th="https://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Opret tilsynsrapport - FDM</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+
+<body>
+
+<div th:replace = "~{fragments/header :: header}"></div>
+
+<main>
+
+    <div class="report-container">
+
+        <h1>Opret Tilsynsrapport - FDM</h1>
+
+        <div class="report-section">
+            <h2>Opret en ny tilsynsrapport</h2>
+
+            <form th:action="@{/postCreateConditionReport}" method="post">
+                <label for="clientId"> Kunde ID: </label>
+
+                <select id="clientId" name="clientId">
+
+                    <option value = "" > Vælg kunde </option>
+
+                    <option th:each = "client : ${clientList}"
+                            th:value = "${client.clientId}"
+                            th:text = "|${client.clientId} - ${client.lastName}|"
+                            required>
+                    </option>
+
+                </select>
+                <br>
+                <br>
+
+                <label for="userId">Bruger ID:</label>
+                <input type="text"
+                       id="userId"
+                       name="userId"
+                       placeholder="Indtast brugerID"
+                       required>
+                <br>
+                <br>
+
+                <label for = "vehicleNo" > Bilnummer: </label>
+                <input type="text"
+                       id="vehicleNo"
+                       name="vehicleNo"
+                       placeholder="Indtast bilnummer"
+                       required>
+                <br>
+                <br>
+
+                <label for="vin">Stelnummer: </label>
+                <input type="text"
+                       id="vin"
+                       name="vin"
+                       placeholder="Indtast stelnummer"
+                       required>
+                <br>
+                <br>
+
+                <form th:action="@{/postCreateConditionReport}" method="post"
+                      th:object="${conditionReport}">
+
+                    <button class="button" type="submit">
+                        Opret tilsynsrapport
+                    </button>
+
+                </form>
+
+            </form>
+        </div>
+    </div>
+</main>
+</body>
+</html>
