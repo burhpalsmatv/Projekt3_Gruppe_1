@@ -38,6 +38,7 @@ public class ConditionReport {
         return vin;
     }
 
+
     // Setters
     public void setConditionRepId(int conditionRepId) {
         this.conditionRepId = conditionRepId;

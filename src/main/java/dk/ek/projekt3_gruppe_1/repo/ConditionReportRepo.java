@@ -1,9 +1,7 @@
 package dk.ek.projekt3_gruppe_1.repo;
 
-import dk.ek.projekt3_gruppe_1.model.Car;
-import dk.ek.projekt3_gruppe_1.model.Client;
+
 import dk.ek.projekt3_gruppe_1.model.ConditionReport;
-import dk.ek.projekt3_gruppe_1.model.Invoice;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 
@@ -23,7 +21,7 @@ public class ConditionReportRepo {
 
     // Create
     public void saveConditionReport(ConditionReport conditionReport) {
-        String sql = "INSERT INTO conditionRep(clientId, userId, vehicleNo, vin)"
+        String sql = "INSERT INTO conditionRep(clientId, userId, vehicleNo, vin )"
                 + "VALUES(?, ?, ?, ?)";
 
         try(Connection con = dataSource.getConnection();
