@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-    <title>Opret tilsynsrapport</title>
+    <title> Tilsynsrapporter </title>
     <link rel="stylesheet" th:href="@{/style.css}">
 </head>
 
@@ -50,6 +50,16 @@
                 <h3> Biloplysninger </h3>
 
                 <p>
+                    <strong> Kunde ID: </strong>
+                    <span th:text = "${selectedCar.clientId}" ></span>
+                </p>
+
+                <p>
+                    <strong> Bruger ID: </strong>
+                    <span th:text = "${selectedCar.userId}" ></span>
+                </p>
+
+                <p>
                     <strong> Bilnummer: </strong>
                     <span th:text = "${selectedCar.vehicleNo}" ></span>
                 </p>
@@ -59,15 +69,6 @@
                     <span th:text = "${selectedCar.vin}" ></span>
                 </p>
 
-                <p>
-                    <strong> Mærke: </strong>
-                    <span th:text = "${selectedCar.brand}" ></span>
-                </p>
-
-                <p>
-                    <strong> Farve: </strong>
-                    <span th:text = "${selectedCar.color}" ></span>
-                </p>
 
 
             <!-- VIS REGISTREREDE SKADER -->
@@ -101,7 +102,7 @@
 
             <!-- GEMME TILSYNSRAPPORT -->
             <form th:if = "${selectedCar != null}"
-                  th:action = "@{/gemTilsynsrapport}"
+                  th:action = "@{/saveConditionReport}"
                   method = "post">
 
                 <input type = "hidden"
@@ -165,7 +166,7 @@
                     <td th:text = "${report.vehicleNo}"></td>
                     <td th:text = "${report.vin}"></td>
                     <td>
-                        <a th:href = "@{/tilsynsrapport/{id}(id=${report.conditionRepId})}">
+                        <a th:href = "@{/conditionReport/{id}(id=${report.conditionRepId})}">
                             Åbn rapport
                         </a>
                     </td>

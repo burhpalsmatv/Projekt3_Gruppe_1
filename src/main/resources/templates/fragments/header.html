@@ -29,6 +29,10 @@
                     <a th:href="@{/skadeogudbedring}">Skade og Udbedring</a>
                 </li>
 
+                <li th:classappend="${module == 'tilsynsrapporter' ? 'active' : ''}">
+                    <a th:href="@{/conditionReport}">Tilsynsrapporter</a>
+                </li>
+
                 <li th:classappend="${module == 'createAgreement' ? 'active' : ''}">
                     <a th:if="${session.userID != null} and ${session.role == 'admin'}" th:href="@{/createAgreement}">Ny aftale</a>
                 </li>

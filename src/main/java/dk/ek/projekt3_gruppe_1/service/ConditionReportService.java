@@ -20,6 +20,13 @@ public class ConditionReportService {
         conditionReportRepo.saveConditionReport(conditionReport);
     }
 
+    // denne metode bliver brugt. Måske den foroven skal slettes?
+    public void createConditionReport (ConditionReport conditionReport) {
+        conditionReportRepo.saveConditionReport(conditionReport);
+    }
+
+
+
     // Read
     public List<ConditionReport> getAllConditionReports() {
         return conditionReportRepo.getAllConditionReports();
@@ -34,5 +41,6 @@ public class ConditionReportService {
 
     // Delete
     public void deleteConditionReport() {}
+
 
 }

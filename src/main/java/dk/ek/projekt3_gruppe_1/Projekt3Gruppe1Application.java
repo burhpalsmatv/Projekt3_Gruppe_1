@@ -8,6 +8,7 @@ public class Projekt3Gruppe1Application {
 
     public static void main(String[] args) {
         SpringApplication.run(Projekt3Gruppe1Application.class, args);
-    }
 
+
+    }
 }
