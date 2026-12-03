@@ -250,24 +250,48 @@ main {
     box-shadow: 0 0 8px var(--color-1);
 }
 
+/* very pretty cancel button */
+.cancelbutton{
+    padding: .75rem 1.5rem;
+    background-color: var(--color-5);
+    transition: filter 0.2s, box-shadow 0.2s;
+    color: red;
+    border-radius: 12px;
+    text-transform: uppercase;
+    font-weight: bold;
+    cursor: pointer;
+    display: inline-block;
+    text-decoration: none;
+    border: none;
+    margin: 5px;
+    text-align: center;
+    vertical-align: middle;
+    font-family: Montserrat, sans-serif;
+}
+
+.cancelbutton:hover {
+    filter: brightness(1.07);
+    box-shadow: 0 0 8px red;
+}
+
 
 
 /* TILSYNSRAPPORTER */
 
 /* Styrer sidens samlede bredde og placering */
-.report-container {
+.report-container, .form-container{
     max-width: 1100px;
     margin: 30px auto;
     padding: 20px;
 }
 
 /* Centrerer sidens overskrift */
-.report-container h1 {
+.report-container h1, .form-container h1 {
     text-align: center;
 }
 
 /* Styling af de forskellige sektioner på siden */
-.report-section {
+.report-section, .form-section {
     border: 1px solid #cccccc;
     border-radius: 10px;
     padding: 25px;
@@ -286,7 +310,7 @@ main {
 /* FORMULARER */
 
 /* Styling af tekst over inputfelter */
-.report-section label {
+.report-section label, .form-section label {
     display: block;
     font-weight: bold;
     margin-top: 15px;
@@ -294,7 +318,9 @@ main {
 
 /* Styling af inputfelter og dropdown-menu */
 .report-section input,
-.report-section select {
+.report-section select,
+.form-section input,
+.form-section select{
     width: 100%;
     max-width: 400px;
     padding: 10px;
@@ -303,6 +329,17 @@ main {
     border-radius: 5px;
     box-sizing: border-box;
     font-family: Montserrat, sans-serif;
+}
+
+.form-section ul{
+    list-style: none;
+}
+.form-section a{
+    text-decoration: none;
+    color: black;
+}
+.form-section a:hover{
+    color: var(--color-1);
 }
 
 /* TABELLER */
@@ -346,7 +383,9 @@ main {
 /* BESKEDER */
 
 /* Styling af beskeder, når der ikke findes data */
-.report-no-data {
+.report-no-data,
+.error,
+.success{
     margin-top: 15px;
     padding: 12px;
     background-color: #f5f5f5;

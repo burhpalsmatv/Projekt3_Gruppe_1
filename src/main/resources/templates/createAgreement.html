@@ -9,59 +9,63 @@
 
 <body>
 
-<div class="container">
-    <header class="header">
-        <div th:replace="~{fragments/header :: header}">Header</div>
-    </header>
-    <main class="agreement-main" th:if="${session.userID != null} and ${session.role == 'admin'}">
+<header class="header">
+    <div th:replace="~{fragments/header :: header}">Header</div>
+</header>
 
-        <section class="agreement-panel" aria-labelledby="agreement-title">
-            <h1 id="agreement-title">Opret lejeaftale</h1>
+<main>
+    <div class="form-container">
+        <h1>Opret lejeaftale</h1>
+        <div class="form-section" th:if="${session.userID != null} and ${session.role == 'admin'}">
 
-            <p class="agreement-error" th:if="${agreementError}" role="alert">
-                Lejeaftalen kunne ikke oprettes.
-            </p>
-            <p class="agreement-success" th:if="${agreementSuccess}" role="alert">
-                Lejeaftalen er blevet oprettet.
-            </p>
+            <section class="agreement-panel" aria-labelledby="agreement-title">
 
-            <form class="agreement-form" th:action="@{/createAgreement}" method="post">
-                <div class="form-field">
-                    <label for="clientId">Lejer: </label>
-                    <select id="clientId" name="clientId" required>
-                        <option value="" disabled selected>Vælg en kunde</option>
-                        <option th:each="client : ${clients}"
-                                th:value="${client.clientId}"
-                                th:text="${client.firstName + ' ' + client.lastName}">
-                            Kundens navn
-                        </option>
-                    </select>
-                </div>
 
-                <div class="form-field">
-                    <label for="vehicleNo">Bil: </label>
-                    <select id="vehicleNo" name="vehicleNo" required>
-                        <option value="" disabled selected>Vælg en bil</option>
-                        <option th:each="car : ${cars}"
-                                th:value="${car.vehicleNo}"
-                                th:text="${car.vin + ' ' + car.brand + ' ' + car.model + ' ' + car.color}">
-                            Bilens info
-                        </option>
-                    </select>
-                </div>
+                <p class="error" th:if="${agreementError}" role="alert">
+                    Lejeaftalen kunne ikke oprettes.
+                </p>
+                <p class="success" th:if="${agreementSuccess}" role="alert">
+                    Lejeaftalen er blevet oprettet.
+                </p>
 
-                <div class="form-field">
-                    <label for="loanPeriodEnd">Slut på låneperiode: </label>
-                    <input id="loanPeriodEnd" name="loanPeriodEnd" type="date" required>
-                </div>
+                <form class="agreement-form" th:action="@{/createAgreement}" method="post">
+                    <div class="form-field">
+                        <label for="clientId">Lejer: </label>
+                        <select id="clientId" name="clientId" required>
+                            <option value="" disabled selected>Vælg en kunde</option>
+                            <option th:each="client : ${clients}"
+                                    th:value="${client.clientId}"
+                                    th:text="${client.firstName + ' ' + client.lastName}">
+                                Kundens navn
+                            </option>
+                        </select>
+                    </div>
 
-                <div class="agreement-actions">
-                    <button class="agreement-cancel" th:href="@{/index}">Annuller</button>
-                    <button class="agreement-submit" type="submit">Gem</button>
-                </div>
-            </form>
-        </section>
-    </main>
-</div>
+                    <div class="form-field">
+                        <label for="vehicleNo">Bil: </label>
+                        <select id="vehicleNo" name="vehicleNo" required>
+                            <option value="" disabled selected>Vælg en bil</option>
+                            <option th:each="car : ${cars}"
+                                    th:value="${car.vehicleNo}"
+                                    th:text="${car.vin + ' ' + car.brand + ' ' + car.model + ' ' + car.color}">
+                                Bilens info
+                            </option>
+                        </select>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="loanPeriodEnd">Slut på låneperiode: </label>
+                        <input id="loanPeriodEnd" name="loanPeriodEnd" type="date" required>
+                    </div>
+
+                    <div class="agreement-actions">
+                        <button class="cancelbutton" th:href="@{/index}">Annuller</button>
+                        <button class="button" type="submit">Gem</button>
+                    </div>
+                </form>
+            </section>
+        </div>
+    </div>
+</main>
 </body>
 </html>
