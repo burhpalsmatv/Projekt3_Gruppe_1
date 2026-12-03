@@ -11,7 +11,13 @@
         <form th:action="@{/postCreateConditionReport}" method="post">
             <br>
             <label for="clientId">clientId:</label>
-            <input type="text" id="clientId" name="clientId" placeholder="KundeNummer / clientID">
+            <select id="clientId" name="clientId">
+                <option value = "" > Vælg kunde </option>
+                <option th:each = "client : ${clientList}"
+                        th:value = "${client.clientId}"
+                        th:text = "|${client.clientId} - ${client.lastName}|">
+                </option>
+            </select>
             <br>
             <label for="userId">userId:</label>
             <input type="text" id="userId" name="userId" placeholder="BrugerID / UserID">
