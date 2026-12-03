@@ -78,7 +78,7 @@ public class ConditionReportController {
         model.addAttribute("vin", carService.getCarByID(vehicleNo).getVin());
         model.addAttribute("clientList", clientService.getAllClients());
 
-        return "redirect:/createConditionReportFDM?vehicleNo=" + vehicleNo;
+        return "createConditionReportFDM";
     }
 
 
