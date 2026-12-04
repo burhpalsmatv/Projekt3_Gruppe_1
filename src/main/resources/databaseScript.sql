@@ -141,7 +141,8 @@ VALUES ('admin', 'admin', 'admin'),
        ('batman', '1234', 'admin'),
        ('data', '1234', 'data'),
        ('forretning', '1234', 'business'),
-       ('skade','1234','damage');
+       ('skade','1234','damage'),
+        ('demo', 'demo', 'admin');
 
 INSERT INTO client (mail, firstName, lastName, adress, phoneNo, cprNo)
 VALUES ('saul.emma@gmail.com', 'Emma', 'Saul', 'byen 2', '123456789', '00000001');
