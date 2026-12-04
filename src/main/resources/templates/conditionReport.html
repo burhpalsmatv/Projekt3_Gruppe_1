@@ -101,7 +101,7 @@
 
             <!-- GEMME TILSYNSRAPPORT -->
             <form th:if = "${selectedCar != null}"
-                  th:action = "@{/gemTilsynsrapport}"
+                  th:action = "@{/saveConditionReport}"
                   method = "post">
 
                 <input type = "hidden"
@@ -165,7 +165,7 @@
                     <td th:text = "${report.vehicleNo}"></td>
                     <td th:text = "${report.vin}"></td>
                     <td>
-                        <a th:href = "@{/tilsynsrapport/{id}(id=${report.conditionRepId})}">
+                        <a th:href = "@{/showConditionReport(conditionReportId=${report.conditionRepId})}">
                             Åbn rapport
                         </a>
                     </td>

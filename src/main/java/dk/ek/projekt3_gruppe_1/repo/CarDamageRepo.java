@@ -1,7 +1,6 @@
 package dk.ek.projekt3_gruppe_1.repo;
 
 import dk.ek.projekt3_gruppe_1.model.CarDamage;
-import dk.ek.projekt3_gruppe_1.model.Client;
 import dk.ek.projekt3_gruppe_1.model.Damage;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -23,12 +22,12 @@ public class CarDamageRepo {
     // Create
     public void saveCarDamage(CarDamage carDamage) {
 
-        if (carDamage.getComment().isBlank()) {
+        if (carDamage.getComment() == null || carDamage.getComment().isBlank()) {
             carDamage.setComment("");
         }
 
         String sql = "INSERT INTO carDamage(vehicleNo, conditionRepId, damageId, comment)"
-                + "VALUES(?, ?, ?, ?)";
+                + " VALUES(?, ?, ?, ?)";
 
         try(Connection con = dataSource.getConnection();
             PreparedStatement statement = con.prepareStatement(sql)) {
@@ -39,6 +38,8 @@ public class CarDamageRepo {
 
             statement.executeUpdate();
 
+            System.out.println("CAR DAMAGE SAVED"); // test halløj. Slet senere
+
         } catch (SQLException e) {
             e.printStackTrace();
         }
@@ -46,22 +47,28 @@ public class CarDamageRepo {
     }
 
     // Read
-    public List<Damage> getDamagesOnVehicle(int vehicleNo) {
+    public List<Damage> getDamagesOnConditionReport(int conditionReportId) {
         List<Damage> listOfDamages = new ArrayList<>();
-        String sql = "SELECT * FROM carDamage WHERE vehicleNo = ?";
+        String sql = "SELECT carDamage.damageId, damage.price, damage.titel "
+                + "FROM carDamage "
+                + "JOIN damage ON carDamage.damageId = damage.damageId "
+                + "WHERE carDamage.conditionRepId = ?";
 
         try (Connection con = dataSource.getConnection();
-             PreparedStatement statement = con.prepareStatement(sql);
-             ResultSet resultSet = statement.executeQuery()) {
+             PreparedStatement statement = con.prepareStatement(sql)) {
 
-            statement.setInt(1, vehicleNo);
+            statement.setInt(1, conditionReportId);
 
-            while (resultSet.next()) {
-                Damage damage = new Damage();
-                damage.setDamageId(resultSet.getInt("damageId"));
-                damage.setPrice(resultSet.getDouble("price"));
+            try (ResultSet resultSet = statement.executeQuery()) {
 
-                listOfDamages.add(damage);
+                while (resultSet.next()) {
+                    Damage damage = new Damage();
+                    damage.setDamageId(resultSet.getInt("damageId"));
+                    damage.setPrice(resultSet.getDouble("price"));
+                    damage.setTitel(resultSet.getString("titel"));
+
+                    listOfDamages.add(damage);
+                }
             }
 
         } catch (SQLException e) {
@@ -71,29 +78,28 @@ public class CarDamageRepo {
         return listOfDamages;
     }
 
-    public List<Damage> getDamagesOnConditionReport(int conditionReportId) {
-        List<Damage> listOfDamages = new ArrayList<>();
-        String sql = "SELECT * FROM carDamage WHERE conditionRepId = ?";
+    public String getCommentOnCarDamage(int vehicleNo, int conditionReportId, int damageId) {
+        String comment = "";
+        String sql = "SELECT comment FROM carDamage WHERE vehicleNo = ? AND conditionRepId = ? AND damageId = ?";
 
         try (Connection con = dataSource.getConnection();
-             PreparedStatement statement = con.prepareStatement(sql);
-             ResultSet resultSet = statement.executeQuery()) {
+             PreparedStatement statement = con.prepareStatement(sql)) {
 
-            statement.setInt(1, conditionReportId);
+            statement.setInt(1, vehicleNo);
+            statement.setInt(2, conditionReportId);
+            statement.setInt(3, damageId);
 
-            while (resultSet.next()) {
-                Damage damage = new Damage();
-                damage.setDamageId(resultSet.getInt("damageId"));
-                damage.setPrice(resultSet.getDouble("price"));
-
-                listOfDamages.add(damage);
+            try (ResultSet resultSet = statement.executeQuery()) {
+                if (resultSet.next()) {
+                    comment = resultSet.getString("comment");
+                }
             }
 
         } catch (SQLException e) {
             throw new RuntimeException(e);
         }
 
-        return listOfDamages;
+        return comment;
     }
 
     public List<String> getCommentsOnDamages(int damageId) {

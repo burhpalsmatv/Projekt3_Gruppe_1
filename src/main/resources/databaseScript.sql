@@ -51,6 +51,7 @@ CREATE TABLE conditionRep
     userId    INT NOT NULL,
     vehicleNo INT NOT NULL,
     vin       INT NOT NULL,
+    FDM boolean,
 
     CONSTRAINT fk_clientId
         FOREIGN KEY (clientId)
@@ -112,7 +113,7 @@ CREATE TABLE carDamage
     vehicleNo INT NOT NULL,
     conditionRepId INT NOT NULL,
     damageId INT NOT NULL,
-    comment VARCHAR(100),
+    comment VARCHAR(1000),
 
     CONSTRAINT fk_vehicleNo3
         FOREIGN KEY (vehicleNo)

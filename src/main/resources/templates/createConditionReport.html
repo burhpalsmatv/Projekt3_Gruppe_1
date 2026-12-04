@@ -1,36 +1,85 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="da" xmlns:th="https://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>Opret tilstandsrapport</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Opret tilsynsrapport</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
 </head>
 <body>
-<div class="form-container">
-    <div class="form-section">
-        <h2>TILSTANDSRAPPORT</h2>
-        <form th:action="@{/postCreateConditionReport}" method="post">
+
+<div th:replace = "~{fragments/header :: header}"></div>
+
+<main>
+
+    <div class="report-container">
+
+        <h1>Opret Tilsynsrapport</h1>
+
+        <div>
+            <input type="checkbox" id="FDM-rapport" name="FDM-rapport" th:onclick="|location.href='@{/getCreateConditionReportFDM(vehicleNo=${vehicleNo})}'|" />
+            <label for="FDM-rapport">FDM Rapport?</label>
+        </div>
+
+        <div class="report-section">
+            <h2>Opret en ny tilsynsrapport</h2>
+
+            <form th:action="@{/postCreateConditionReport}" method="post"
+                  th:object="${conditionReport}">
+                <label for="clientId"> Kunde ID: </label>
+
+                <select id="clientId" name="clientId">
+
+                    <option value = "" > Vælg kunde </option>
+
+                    <option th:each = "client : ${clientList}"
+                            th:value = "${client.clientId}"
+                            th:text = "|${client.clientId} - ${client.lastName}|"
+                            required>
+                    </option>
+
+                </select>
             <br>
-            <label for="clientId">clientId:</label>
-            <select id="clientId" name="clientId">
-                <option value = "" > Vælg kunde </option>
-                <option th:each = "client : ${clientList}"
-                        th:value = "${client.clientId}"
-                        th:text = "|${client.clientId} - ${client.lastName}|">
-                </option>
-            </select>
             <br>
-            <label for="userId">userId:</label>
-            <input type="text" id="userId" name="userId" placeholder="BrugerID / UserID">
+                <input type="hidden"
+                       id="userId"
+                       name="userId"
+                       placeholder="Indtast brugerID"
+                       th:value="${session.userID}"
+                       required>
             <br>
-            <label for="vin">vin</label>
+            <br>
+                <p th:text="${session.userID}"></p>
+                <label for="vin">VIN</label>
             <input type="text" id="vin" name="vin" placeholder="VIN">
 
-            <input type="hidden" id="vehicleNo" name="vehicleNo" th:value="${param.vehicleNo}">
+            <input type="hidden" id="vehicleNo" name="vehicleNo" th:value="${vehicleNo}">
+
+            <!-- Tilføj skader -->
+            <!-- Midlertidig CSS -->
+            <div class="square" th:each="damage : ${damageList}"
+                 style="border: 1px solid black; padding: 10px; margin: 10px; width: 200px;">
+
+                <h4 th:text="${damage.titel}"></h4>
+
+                <label>Registrer skade:</label>
+                <input type="checkbox"
+                       name="listOfAddedDamagesById"
+                       th:value="${damage.damageId}">
+
+                <div th:if = "${damage.damageId == 6 and damage.titel == 'Ukategoriseret skade'}">
+            <label>Kommentar:</label>
+                <textarea id="comment" name="comment" rows="5" maxlength="1000" placeholder="Beskrivelse af skade"></textarea>
+
+            </div>
+            </div>
 
             <br> <br>
             <button class="button" type="submit">Submit</button>
         </form>
     </div>
 </div>
+
+</main>
 </body>
 </html>

@@ -1,6 +1,10 @@
 package dk.ek.projekt3_gruppe_1.controller;
 
 import com.sun.source.tree.BreakTree;
+import dk.ek.projekt3_gruppe_1.model.CarDamage;
+import dk.ek.projekt3_gruppe_1.service.*;
+import dk.ek.projekt3_gruppe_1.model.ConditionReport;
+import com.sun.source.tree.BreakTree;
 import dk.ek.projekt3_gruppe_1.service.CarService;
 import dk.ek.projekt3_gruppe_1.service.ClientService;
 import dk.ek.projekt3_gruppe_1.service.ConditionReportService;
@@ -8,9 +12,11 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
+import java.util.List;
 
 
 @Controller
@@ -23,7 +29,13 @@ public class ConditionReportController {
     CarService carService;
 
     @Autowired
-    private ClientService clientService;
+    private ClientService clientService; // Hvorfor er den her private?
+
+    @Autowired
+    CarDamageService carDamageService;
+
+    @Autowired
+    DamageService damageService;
 
     // Hvis Emma ser dem her i Merge conflict, så bare fjern de her metoder og erstat med dine egne
     @GetMapping ("/conditionReport")
@@ -40,26 +52,83 @@ public class ConditionReportController {
             Model model
     ) {
         model.addAttribute("conditionReport", conditionReportService.getConditionReportById(conditionReportId));
+        model.addAttribute("conditionReportConnectedVehicle", conditionReportService.getConnectedCarOnConditionReport(conditionReportService.getConditionReportById(conditionReportId)));
+        model.addAttribute("conditionReportConnectedClient", conditionReportService.getConnectedClientOnConditionReport(conditionReportService.getConditionReportById(conditionReportId)));
+        model.addAttribute("conditionReportConnectedUser", conditionReportService.getConnectedUserOnConditionReport(conditionReportService.getConditionReportById(conditionReportId)));
+        model.addAttribute("damagesOnConditionReport", carDamageService.getDamagesOnConditionReport(conditionReportId));
+        model.addAttribute("customDamageComment", carDamageService.getCommentOnCarDamage(conditionReportService.getConnectedCarOnConditionReport(conditionReportService.getConditionReportById(conditionReportId)).getVehicleNo(), // vehicleNo
+                conditionReportId, // ConditionReportId
+                6) // damageId
+                // Good luck to whoever is cleaning ts up.
+
+        );
+
         return "showConditionReport";
     }
     // Hvis Emma ser dem her i Merge conflict, så bare fjern de her metoder og erstat med dine egne
 
 
     @GetMapping("/getCreateConditionReport")
-    public String getCreateConditionReport(@RequestParam("vehicleNo") int vehicleNo, Model model) {
+    public String getCreateConditionReport(
+            @RequestParam("vehicleNo") int vehicleNo,
+            Model model) {
 
         model.addAttribute("vehicleNo", vehicleNo);
+        model.addAttribute("clientList", clientService.getAllClients());
+        model.addAttribute("damageList", damageService.getDamages());
+
+        return "createConditionReport";
+    }
+
+    @GetMapping("/conditionReport/{id}")
+    public String getConditionReportById(
+            @RequestParam int conditionReportId,
+            Model model) {
+
+        ConditionReport conditionReport = conditionReportService.getConditionReportById(conditionReportId);
+
+        if (conditionReport == null) {
+            return "redirect:/conditionReport";
+        }
+        model.addAttribute("conditionReport", conditionReport);
+
+        return "conditionReportDetails";
+    }
+
+    @GetMapping("/getCreateConditionReportFDM")
+    public String getCreateConditionReportFDM(@RequestParam("vehicleNo") int vehicleNo, Model model) {
+
+        model.addAttribute("vehicleNo", vehicleNo);
+        model.addAttribute("vin", carService.getCarByID(vehicleNo).getVin());
         model.addAttribute("clientList", clientService.getAllClients());
 
         return "createConditionReport";
     }
 
     @PostMapping("/postCreateConditionReport")
-    public String postCreateConditionReport(@RequestParam("clientId") int clientId ,@RequestParam("userId") int userId, @RequestParam("vehicleNo") int vehicleNo,@RequestParam("vin") int vin) {
+    public String postCreateConditionReport(@ModelAttribute ConditionReport conditionReport,
 
-        conditionReportService.createConditionReport(clientId, userId, vehicleNo, vin);
+                                            @RequestParam(value = "listOfAddedDamagesById") List<Integer> listOfAddedDamagesById,
+                                            @RequestParam(value = "comment", required = false) String listOfComments,
+                                            @RequestParam(value = "isFDM", defaultValue = "false") boolean isFDM) { // Gør til en List af String senere så man kan add flere custom skader.
+        // Lige nu kan man kun oprette én custom skade
 
+        if (isFDM) {
+            int generatedConditionReportId = conditionReportService.createConditionReport(conditionReport, isFDM);
+            carDamageService.addDamagesToConditionReport(conditionReport.getVehicleNo(), generatedConditionReportId, listOfAddedDamagesById, listOfComments);
+        } else {
+            int generatedConditionReportId = conditionReportService.createConditionReport(conditionReport, isFDM);
+            carDamageService.addDamagesToConditionReport(conditionReport.getVehicleNo(), generatedConditionReportId, listOfAddedDamagesById, listOfComments);
+        }
         return "redirect:/conditionReport";
     }
+
+        @PostMapping("/postCreateConditionReportFDM")
+        public String postCreateConditionReportFDM(@ModelAttribute ConditionReport conditionReport) {
+
+            conditionReportService.createConditionReport(conditionReport, true);
+
+            return "redirect:/conditionReport";
+        }
 
 }

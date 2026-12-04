@@ -6,7 +6,7 @@ public class CarDamage {
     private int damageId;
     private String comment;
 
-    CarDamage(int vehicleNo, int conditionReportId, int damageId, String comment) {
+    public CarDamage(int vehicleNo, int conditionReportId, int damageId, String comment) {
         this.vehicleNo = vehicleNo;
         this.conditionReportId = conditionReportId;
         this.damageId = damageId;

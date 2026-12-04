@@ -19,17 +19,32 @@ public class CarDamageService {
         carDamageRepo.saveCarDamage(carDamage);
     }
 
-    // Read
-    public List<Damage> getDamagesOnVehicle(int vehicleNo) {
-        return carDamageRepo.getDamagesOnVehicle(vehicleNo);
+    public void addDamagesToConditionReport(int vehicleNo, int conditionReportId, List<Integer> addedDamagesById, String comments) {
+
+        for (Integer damageId : addedDamagesById) {
+
+            String comment = "";
+
+            if (damageId == 6) {
+                comment = comments;
+            }
+
+            createCarDamage(new CarDamage(vehicleNo, conditionReportId, damageId, comment));
+        }
     }
 
+    // Read
     public List<Damage> getDamagesOnConditionReport(int conditionReportId) {
         return carDamageRepo.getDamagesOnConditionReport(conditionReportId);
     }
 
     public List<String> getCommentsOnDamages(int damageId) {
         return carDamageRepo.getCommentsOnDamages(damageId);
+    }
+
+    // Lav til en liste return senere istedet for enkelt String
+    public String getCommentOnCarDamage(int vehicleNo, int conditionReportId, int damageId) {
+        return carDamageRepo.getCommentOnCarDamage(vehicleNo, conditionReportId, damageId);
     }
 
     // Update
