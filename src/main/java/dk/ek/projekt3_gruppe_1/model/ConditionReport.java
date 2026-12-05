@@ -28,23 +28,23 @@ public class ConditionReport {
 
     // Getters
     public int getConditionRepId() {
-        return conditionRepId;
+        return this.conditionRepId;
     }
 
     public int getClientId() {
-        return clientId;
+        return this.clientId;
     }
 
     public int getUserId() {
-        return userId;
+        return this.userId;
     }
 
     public int getVehicleNo() {
-        return vehicleNo;
+        return this.vehicleNo;
     }
 
     public int getVin() {
-        return vin;
+        return this.vin;
     }
 
     public boolean getIsFDM() {

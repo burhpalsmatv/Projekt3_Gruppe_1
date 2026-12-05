@@ -67,6 +67,7 @@ public class ConditionReportController {
             Model model) {
 
         model.addAttribute("vehicleNo", vehicleNo);
+        model.addAttribute("vin", carService.getCarByID(vehicleNo).getVin());
         model.addAttribute("clientList", clientService.getAllClients());
         model.addAttribute("damageList", damageService.getDamages());
 
@@ -95,54 +96,39 @@ public class ConditionReportController {
         model.addAttribute("vehicleNo", vehicleNo);
         model.addAttribute("vin", carService.getCarByID(vehicleNo).getVin());
         model.addAttribute("clientList", clientService.getAllClients());
+        model.addAttribute("damageList", damageService.getDamages());
 
-        return "createConditionReport";
+        return "createConditionReportFDM";
     }
 
-    @GetMapping("/conditionReport/{id}")
-    public String getConditionReportById(
-            @RequestParam int conditionReportId,
-            Model model) {
-
-        ConditionReport conditionReport = conditionReportService.getConditionReportById(conditionReportId);
-
-        if (conditionReport == null) {
-            return "redirect:/conditionReport";
-        }
-        model.addAttribute("conditionReport", conditionReport);
-
-        return "conditionReportDetails";
-    }
-
-
-    @PostMapping ("/postCreateConditionReport")
-    public String postCreateConditionReport (@ModelAttribute ConditionReport conditionReport) {
-        conditionReportService.createConditionReport(conditionReport);
-
-        return "redirect:/conditionReport";
-    }
     @PostMapping("/postCreateConditionReport")
     public String postCreateConditionReport(@ModelAttribute ConditionReport conditionReport,
 
                                             @RequestParam(value = "listOfAddedDamagesById") List<Integer> listOfAddedDamagesById,
-                                            @RequestParam(value = "comment", required = false) String listOfComments,
-                                            @RequestParam(value = "isFDM", defaultValue = "false") boolean isFDM) { // Gør til en List af String senere så man kan add flere custom skader.
+                                            @RequestParam(value = "comment", required = false) String listOfComments) { // Gør til en List af String senere så man kan add flere custom skader.
         // Lige nu kan man kun oprette én custom skade
 
         /* if (isFDM) {
             int generatedConditionReportId = conditionReportService.createConditionReport(conditionReport, isFDM);
             carDamageService.addDamagesToConditionReport(conditionReport.getVehicleNo(), generatedConditionReportId, listOfAddedDamagesById, listOfComments);
-        } else {
-            int generatedConditionReportId = conditionReportService.createConditionReport(conditionReport, isFDM);
+        } else { */
+            int generatedConditionReportId = conditionReportService.createConditionReport(conditionReport);
             carDamageService.addDamagesToConditionReport(conditionReport.getVehicleNo(), generatedConditionReportId, listOfAddedDamagesById, listOfComments);
-        } */
+        System.out.println("it worked");
         return "redirect:/conditionReport";
     }
 
         @PostMapping("/postCreateConditionReportFDM")
-        public String postCreateConditionReportFDM(@ModelAttribute ConditionReport conditionReport) {
+        public String postCreateConditionReportFDM(@ModelAttribute ConditionReport conditionReport,
 
-            conditionReportService.createConditionReport(conditionReport, true);
+                                                   @RequestParam(value = "listOfAddedDamagesById") List<Integer> listOfAddedDamagesById,
+                                                   @RequestParam(value = "comment", required = false) String listOfComments) { // Gør til en List af String senere så man kan add flere custom skader.
+            // Lige nu kan man kun oprette én custom skade) {
+
+            conditionReport.setFDM(true); // hardcoding is bad
+            int generatedConditionReportId = conditionReportService.createConditionReportFDM(conditionReport);
+            carDamageService.addDamagesToConditionReport(conditionReport.getVehicleNo(), generatedConditionReportId, listOfAddedDamagesById, listOfComments);
+            System.out.println("it worked");
 
             return "redirect:/conditionReport";
         }

@@ -75,14 +75,9 @@
                 <input type="hidden" id="vin" name="vin" th:value="${vin}">
             <br>
 
-                <form th:action="@{/postCreateConditionReport}" method="post"
-                      th:object="${conditionReport}">
-
                     <button class="button" type="submit">
                         Opret tilsynsrapport
                     </button>
-
-                </form>
 
            </form>
         </div>

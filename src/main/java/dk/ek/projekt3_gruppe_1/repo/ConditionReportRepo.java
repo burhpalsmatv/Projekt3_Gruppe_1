@@ -23,7 +23,7 @@ public class ConditionReportRepo {
 
     // Create
     public int saveConditionReport(ConditionReport conditionReport) {
-        String sql = "INSERT INTO conditionRep(clientId, userId, vehicleNo, vin, FDM)"
+        String sql = "INSERT INTO conditionRep(clientId, userId, vehicleNo, vin, fdm)"
                 + " VALUES(?, ?, ?, ?, ?)";
 
         try(Connection con = dataSource.getConnection();

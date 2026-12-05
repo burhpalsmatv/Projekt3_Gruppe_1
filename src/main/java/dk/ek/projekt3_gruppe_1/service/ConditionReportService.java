@@ -1,9 +1,6 @@
 package dk.ek.projekt3_gruppe_1.service;
 
-import dk.ek.projekt3_gruppe_1.model.Car;
-import dk.ek.projekt3_gruppe_1.model.Client;
-import dk.ek.projekt3_gruppe_1.model.ConditionReport;
-import dk.ek.projekt3_gruppe_1.model.User;
+import dk.ek.projekt3_gruppe_1.model.*;
 import dk.ek.projekt3_gruppe_1.repo.ConditionReportRepo;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -25,14 +22,16 @@ public class ConditionReportService {
     @Autowired
     UserService userService;
 
+    @Autowired
+    CarDamageService carDamageService;
+
     // Create
-    public void createConditionReport (ConditionReport conditionReport) {
-        conditionReportRepo.saveConditionReport(conditionReport);
+    public int createConditionReport (ConditionReport conditionReport) {
+        return conditionReportRepo.saveConditionReport(conditionReport);
     }
 
-    public void createConditionReportFDM(int clientId, int userId, int vehicleNo, int vin) {
-        ConditionReport conditionReport = new ConditionReport(clientId, userId, vehicleNo, vin, true);
-        conditionReportRepo.saveConditionReport(conditionReport);
+    public int createConditionReportFDM(ConditionReport conditionReport) {
+        return conditionReportRepo.saveConditionReport(conditionReport);
     }
 
     // Read

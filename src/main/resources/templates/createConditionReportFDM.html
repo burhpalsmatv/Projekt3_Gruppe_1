@@ -42,41 +42,76 @@
                 <br>
                 <br>
 
+                <!-- Den gamle manuel indtastning
                 <label for="userId">Bruger ID:</label>
                 <input type="text"
                        id="userId"
                        name="userId"
                        placeholder="Indtast brugerID"
                        required>
+                       -->
+                <input type="hidden"
+                       id="userId"
+                       name="userId"
+                       placeholder="Indtast brugerID"
+                       th:value="${session.userID}"
+                       required>
+                <!-- automatisk -->
                 <br>
                 <br>
 
+                <!-- Den gamle manuel indtastning
                 <label for = "vehicleNo" > Bilnummer: </label>
                 <input type="text"
                        id="vehicleNo"
                        name="vehicleNo"
                        placeholder="Indtast bilnummer"
                        required>
+                       -->
+                <input type="hidden" id="vehicleNo" name="vehicleNo" th:value="${param.vehicleNo}"> <!-- automatisk -->
+
                 <br>
                 <br>
 
+                <!-- Den gamle manuel indtastning
                 <label for="vin">Stelnummer: </label>
                 <input type="text"
                        id="vin"
                        name="vin"
                        placeholder="Indtast stelnummer"
                        required>
+                       -->
+                <input type="hidden" id="vin" name="vin" th:value="${vin}"> <!-- automatisk -->
+
                 <br>
                 <br>
 
-                <form th:action="@{/postCreateConditionReport}" method="post"
-                      th:object="${conditionReport}">
+                <!-- Tilføj skader -->
+                <!-- Midlertidig CSS -->
+                <div class="square" th:each="damage : ${damageList}"
+                     style="border: 1px solid black; padding: 10px; margin: 10px; width: 200px;">
+
+                    <h4 th:text="${damage.titel}"></h4>
+
+                    <label>Registrer skade:</label>
+                    <input type="checkbox"
+                           name="listOfAddedDamagesById"
+                           th:value="${damage.damageId}">
+
+                    <div th:if = "${damage.damageId == 6 and damage.titel == 'Ukategoriseret skade'}">
+                        <label>Kommentar:</label>
+                        <textarea id="comment" name="comment" rows="5" maxlength="1000" placeholder="Beskrivelse af skade"></textarea>
+
+                    </div>
+                </div>
+
+                <br>
+                <br>
+                <br>
 
                     <button class="button" type="submit">
                         Opret tilsynsrapport
                     </button>
-
-                </form>
 
             </form>
         </div>
