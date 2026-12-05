@@ -166,7 +166,7 @@
                     <td th:text = "${report.vehicleNo}"></td>
                     <td th:text = "${report.vin}"></td>
                     <td>
-                        <a th:href = "@{/conditionReport/{id}(id=${report.conditionRepId})}">
+                        <a th:href = "@{/showConditionReport(conditionReportId=${report.conditionRepId})}">
                             Åbn rapport
                         </a>
                     </td>

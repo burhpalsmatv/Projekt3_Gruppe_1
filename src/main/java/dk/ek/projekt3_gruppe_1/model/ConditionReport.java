@@ -47,6 +47,9 @@ public class ConditionReport {
         return vin;
     }
 
+    public boolean getIsFDM() {
+        return this.fdm;
+    }
 
     // Setters
     public void setConditionRepId(int conditionRepId) {
@@ -67,5 +70,9 @@ public class ConditionReport {
 
     public void setVin(int vin) {
         this.vin = vin;
+    }
+
+    public void setFDM(boolean fdm) {
+        this.fdm = fdm;
     }
 }
