@@ -2,6 +2,7 @@ package dk.ek.projekt3_gruppe_1.service;
 
 import dk.ek.projekt3_gruppe_1.model.Car;
 import dk.ek.projekt3_gruppe_1.model.Client;
+import dk.ek.projekt3_gruppe_1.model.ConditionReport;
 import dk.ek.projekt3_gruppe_1.model.Invoice;
 import dk.ek.projekt3_gruppe_1.repo.InvoiceRepo;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -10,6 +11,7 @@ import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 
 import java.time.LocalDate;
+import java.util.List;
 
 @Service
 public class InvoiceService {
@@ -23,7 +25,7 @@ public class InvoiceService {
     @Autowired
     ClientService clientService;
 
-    // Hvad er forskel på Invoice og Agreement???
+    // Hvad er forskel på Invoice og Agreement??? <- invoice er en faktura, agreement er lejekontrakt
 
     // Create
     public void createInvoice (Invoice invoice) {
@@ -54,9 +56,13 @@ public class InvoiceService {
     }
 
     // Read
-    public void getAllInvoices() {}
+    public List<Invoice> getAllInvoices() {
+        return invoiceRepo.getAllInvoices();
+    }
 
-    public void getInvoiceById() {}
+    public Invoice getInvoiceById(int invoiceId) {
+        return invoiceRepo.getInvoiceById(invoiceId);
+    }
 
     // Update
     public void editInvoice() {}

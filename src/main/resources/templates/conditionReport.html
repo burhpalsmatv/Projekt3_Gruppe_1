@@ -219,7 +219,46 @@
             </div>
         </div>
 
+        <!-- TABLE OF EXISTING INVOICES -->
+        <div class = "report-section">
+
+            <h2> Fakturaer </h2>
+
+            <table class = "report-table">
+
+                <thead>
+                <tr>
+                    <th> Faktura ID </th>
+                    <th> Kunde ID </th>
+                    <th> Bilnummer </th>
+                    <th> Udlejningsperiode </th>
+                    <th> Betalingsstatus </th>
+                </tr>
+                </thead>
+
+                <tbody>
+                <tr th:each = "invoice : ${invoices}">
+                    <td th:text = "${invoice.invoiceId}"></td>
+                    <td th:text = "${invoice.clientId}"></td>
+                    <td th:text = "${invoice.vehicleNo}"></td>
+                    <td th:text = "${invoice.loanPeriodInDays}"></td>
+                    <td th:text="${invoice.isPaid} ? 'Betalt' : 'Ikke betalt'"></td>
+
+                </tr>
+
+                </tbody>
+
+            </table>
+
+            <p th:if = "${invoices == null or invoices.isEmpty()}"
+               class = "report-no-data">
+                Ingen registrerede fakturaer.
+            </p>
+
+        </div>
+
     </div>
+
 
 </main>
 

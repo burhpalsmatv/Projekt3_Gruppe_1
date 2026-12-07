@@ -26,17 +26,21 @@ public class ConditionReportController {
     private ClientService clientService; // Hvorfor er den her private?
 
     @Autowired
+    InvoiceService invoiceService;
+
+    @Autowired
     CarDamageService carDamageService;
 
     @Autowired
     DamageService damageService;
 
-    // Hvis Emma ser dem her i Merge conflict, så bare fjern de her metoder og erstat med dine egne
     @GetMapping ("/conditionReport")
     public String showConditionReports(Model model) {
 
         model.addAttribute("reports", conditionReportService.getAllConditionReports());
         model.addAttribute("carList", carService.getCars("all"));
+        model.addAttribute("invoices", invoiceService.getAllInvoices());
+
         return "conditionReport";
     }
 
@@ -61,7 +65,6 @@ public class ConditionReportController {
 
         return "showConditionReport";
     }
-    // Hvis Emma ser dem her i Merge conflict, så bare fjern de her metoder og erstat med dine egne
 
     @GetMapping("/getCreateConditionReport")
     public String getCreateConditionReport(
