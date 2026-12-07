@@ -22,7 +22,7 @@ public class CarDamageRepo {
     public List<CarDamage> getCarDamagesByVehicleNo(int vehicleNo) {
         List<CarDamage> listOfCarDamages = new ArrayList<>();
 
-        String sql = "SELECT carDamage.*, damage.titel AS damageTitle FROM carDamage "
+        String sql = "SELECT carDamage.*, damage.title AS damageTitle FROM carDamage "
                 + "JOIN damage ON carDamage.damageId = damage.damageId "
                 + "WHERE carDamage.vehicleNo = ? AND carDamage.active = true";
 

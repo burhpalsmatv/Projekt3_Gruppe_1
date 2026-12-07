@@ -57,10 +57,10 @@ public class DamageController {
     // Update
     @PostMapping("/postEditDamage")
     public String postEditDamage(@RequestParam("damageId") int damageId,
-                               @RequestParam("titel") String titel,
+                               @RequestParam("title") String title,
                                @RequestParam("price") double price) {
 
-        if (! (damageService.editDamage(damageId, titel, price) ) ) { // Hvis en metode står i if-statement, så bliver den stadig udført ligegyldigt om den er true eller false.
+        if (! (damageService.editDamage(damageId, title, price) ) ) { // Hvis en metode står i if-statement, så bliver den stadig udført ligegyldigt om den er true eller false.
             return "redirect:/showDamageDetails?error=true&damageId=" + damageId;
         }
 
