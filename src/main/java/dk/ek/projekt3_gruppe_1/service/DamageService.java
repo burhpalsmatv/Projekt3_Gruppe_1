@@ -34,12 +34,12 @@ public class DamageService {
     }
 
     // Update
-    public boolean editDamage(int damageId, String titel, double price) {
+    public boolean editDamage(int damageId, String title, double price) {
 
         // Valigering af pris. Kan ikke være minus eller et super højt tal (999999)
         // Håndterer pris forskel før den laver edit. Returnerer boolean, så booleanen kan bruges som svar på om validering er rigtig.
         if (0 < price && price < 999999) {
-            damageRepo.updateDamageType(damageId, titel, price);
+            damageRepo.updateDamageType(damageId, title, price);
             return true;
         }
 
