@@ -45,21 +45,20 @@
         </a>
     </div>
 
-</div>
-
-
-<div class="filter"> <!-- "Filter" + Det her kunne være sejt at lave som en tjekliste eller et andet sejt design. Lige nu er den bare funktional-->
-    <h3>Filter</h3>
+    <div class="filter"> <!-- "Filter" + Det her kunne være sejt at lave som en tjekliste eller et andet sejt design. Lige nu er den bare funktional-->
+        <h3>Filter</h3>
         <form action="/skadeogudbedring" method="get">
             <label>
                 <select name="filter" onchange="this.form.submit()"> <!-- "onchange="this.form.submit()" er JavaScript som gør at vi ikke behøver have en SUBMIT knap, og den gør det automatisk når man trykker på en ny. Slet senere hvis der er problemer, fordi det er ikke en del af pensum :) -->
                     <option value="all" th:selected="${filter == 'all'}">Alle biler</option>
                     <option value="available" th:selected="${filter == 'available'}">Ledige biler</option>
                     <option value="unavailable" th:selected="${filter == 'unavailable'}">Ikke ledige biler</option>
-                <!-- "th:selected="${filter == unavailable" er så den husker hvilken filter den stod på. Dette er kommentar til dig der tester siden-->
+                    <!-- "th:selected="${filter == unavailable" er så den husker hvilken filter den stod på. Dette er kommentar til dig der tester siden-->
                 </select>
             </label>
         </form>
+    </div>
+
 </div>
 
 </body>

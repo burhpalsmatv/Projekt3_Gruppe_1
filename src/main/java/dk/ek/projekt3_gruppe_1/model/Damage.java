@@ -2,14 +2,14 @@ package dk.ek.projekt3_gruppe_1.model;
 
 public class Damage {
     private int damageId;
-    private String titel;
+    private String title;
     private double price;
 
     public Damage() {}
 
-    public Damage(int damageId, String titel, double price){
+    public Damage(int damageId, String title, double price){
         this.damageId = damageId;
-        this.titel = titel;
+        this.title = title;
         this.price = price;
     }
 
@@ -18,8 +18,8 @@ public class Damage {
         return this.price;
     }
 
-    public String getTitel() {
-        return this.titel;
+    public String getTitle() {
+        return this.title;
     }
 
     public int getDamageId() {
@@ -27,8 +27,8 @@ public class Damage {
     }
 
     // Setters
-    public void setTitel(String title) {
-        this.titel = title;
+    public void setTitle(String title) {
+        this.title = title;
     }
 
     public void setPrice(double price) {
