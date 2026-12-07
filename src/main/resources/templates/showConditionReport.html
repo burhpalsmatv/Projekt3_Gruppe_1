@@ -1,19 +1,27 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="https://www.thymeleaf.org">
-
+<html lang="da" xmlns:th="https://www.thymeleaf.org">
 <head>
-    <meta charset="UTF-8">
-    <title>showConditionReport</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title> showConditionReport </title>
+  <link rel="stylesheet" th:href="@{/style.css}">
 </head>
 
 <body>
 
+<div th:replace = "~{fragments/header :: header}"></div>
+
+<div class = "report-container">
+  <h1> Tilsynsrapport </h1>
+
+  <div class = "report-section">
+    <h2> Rapportoplysninger </h2>
+
+    <br>
+
 <!-- VISNING AF BILOPLYSNINGER -->
 <div th:if = "${conditionReportConnectedVehicle != null}"
      class = "report-car-info">
-
-  <h3> Biloplysninger </h3>
-
   <p>
     <strong> Bilnummer: </strong>
     <span th:text = "${conditionReportConnectedVehicle.vehicleNo}" ></span>
@@ -34,40 +42,31 @@
     <span th:text = "${conditionReportConnectedVehicle.color}" ></span>
   </p>
 
+  <br>
 
   <!-- VIS REGISTREREDE SKADER -->
   <h3> Registrerede skader på bilen </h3>
 
-  <div th:if = "${ damagesOnConditionReport != null and !damagesOnConditionReport.isEmpty()}">
-    <table class = "report-table">
-      <thead>
-      <tr>
-        <th> Skade ID: </th>
-        <th> Pris (DKK): </th>
-        <th> Titel: </th>
-        <th> Kommentar: </th>
-      </tr>
-      </thead>
-
-      <tbody>
-      <tr th:each = "damage : ${damagesOnConditionReport}">
-        <td th:text = "${damage.damageId}"></td>
-        <td th:text = "${damage.price} + ' kr.'"></td>
-        <td th:text = "${damage.title}"></td>
-
-        <div th:if = "${ damage.damageId == 6 }">
-        <td th:text = "${customDamageComment}"></td>
+      <div th:each = "damage : ${damagesOnConditionReport}">
+        <p>
+          Skade ID: <span th:text = "${damage.damageId}"> </span>
+          <br>
+          Pris: <span th:text = "${damage.price} + ' kr.'"> </span>
+          <br>
+          Skadetype: <span th:text = "${damage.titel}"> </span>
+          <br>
+          Kommentar: <span th:if="${damage.damageId == 6}"
+                           th:text="${customDamageComment}"> </span>
+        </p>
           </div>
-
-      </tr>
-      </tbody>
-    </table>
 
   </div>
   <p class = "report-no-data"
      th:if = "${damagesOnConditionReport == null or damagesOnConditionReport.isEmpty()}">
     Der er ikke registreret nogen skader på denne bil.
   </p>
+</div>
+
 </div>
 
 </body>
