@@ -5,7 +5,15 @@ public class CarDamage {
     private int conditionReportId;
     private int damageId;
     private String comment;
+    private boolean active;
 
+    public CarDamage(int vehicleNo, int conditionReportId, int damageId, String comment, boolean active) {
+        this.vehicleNo = vehicleNo;
+        this.conditionReportId = conditionReportId;
+        this.damageId = damageId;
+        this.comment = comment;
+        this.active = active;
+    }
     public CarDamage(int vehicleNo, int conditionReportId, int damageId, String comment) {
         this.vehicleNo = vehicleNo;
         this.conditionReportId = conditionReportId;
@@ -30,6 +38,10 @@ public class CarDamage {
         return this.comment;
     }
 
+    public boolean getActive() {
+        return this.active;
+    }
+
     // Setters
     public void setVehicleNo(int vehicleNo) {
         this.vehicleNo = vehicleNo;
@@ -45,5 +57,9 @@ public class CarDamage {
 
     public void setComment(String comment) {
         this.comment = comment;
+    }
+
+    public void setActive(boolean active){
+        this.active = active;
     }
 }

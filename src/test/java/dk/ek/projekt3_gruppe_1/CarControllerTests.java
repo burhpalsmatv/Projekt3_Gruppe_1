@@ -33,11 +33,11 @@ public class CarControllerTests {
 
         Car c1 = new Car(5, 69, "Morgan Motors",
                 "Supersport 400", "Galaxy Blue",
-                4206967.0F, 69000.0F, 500.0F, true);
+                4206967.0F, 69000.0F, 500.0F, true, false);
 
         Car c2 = new Car(6, 70, "Ford",
                 "Shelby Mustang", "Void Black",
-                1000000.0F, 4500.0F, 230.0F, true);
+                1000000.0F, 4500.0F, 230.0F, true, false);
 
         when(carService.getCars("all"))
                 .thenReturn(Arrays.asList(c1, c2));
@@ -57,7 +57,8 @@ public class CarControllerTests {
                                 hasProperty("steelPrice", is(4206967.0F)),
                                 hasProperty("registryPrice", is(69000.0F)),
                                 hasProperty("co2Emission", is(500.0F)),
-                                hasProperty("available", is(true))
+                                hasProperty("available", is(true)),
+                                hasProperty("damaged", is(false))
                         )
                 )))
 
@@ -71,7 +72,8 @@ public class CarControllerTests {
                                 hasProperty("steelPrice", is(1000000.0F)),
                                 hasProperty("registryPrice", is(4500.0F)),
                                 hasProperty("co2Emission", is(230.0F)),
-                                hasProperty("available", is(true))
+                                hasProperty("available", is(true)),
+                                hasProperty("damaged", is(false))
                         )
                 )));
 
