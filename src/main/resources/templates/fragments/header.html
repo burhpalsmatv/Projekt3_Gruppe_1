@@ -33,8 +33,8 @@
                     <a th:href="@{/conditionReport}">Tilsynsrapporter</a>
                 </li>
 
-                <li th:classappend="${module == 'createAgreement' ? 'active' : ''}">
-                    <a th:if="${session.userID != null} and ${session.role == 'admin'}" th:href="@{/createAgreement}">Ny aftale</a>
+                <li th:classappend="${module == 'Lejeaftaler' ? 'active' : ''}">
+                    <a th:href="@{/lejeaftale}">Lejeaftaler</a>
                 </li>
 
                 <li th:classappend="${module == 'showDamageTypes' ? 'active' : ''}">
