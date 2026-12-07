@@ -15,7 +15,7 @@
 
 <main>
     <div class="form-container">
-        <h1>Bil :)</h1>
+        <h1>Bil</h1>
         <div class="form-section">
             <div>
                 <label>VIN:</label>
@@ -47,35 +47,44 @@
 
     <div class = "report-section">
 
-        <h2> Registrerede skader </h2>
+        <h2>Aktive skader</h2>
 
         <table class = "report-table">
 
             <thead>
             <tr>
-                <th> Skade ID </th>
+                <th>Skade</th>
+                <th>Skade ID</th>
+                <th>Rapport ID</th>
+                <th>Kommentar</th>
+                <th>Handling</th>
             </tr>
             </thead>
 
             <tbody>
             <tr th:each = "line : ${carDamageList}">
+                <td th:text = "${line.damageTitle}"></td>
                 <td th:text = "${line.damageId}"></td>
-
                 <td>
-                    <a th:href = "@{/Slether}">
-                        slet
-                    </a>
+                    <span th:text = "${line.conditionReportId}"></span>
                 </td>
-
+                <td th:text = "${line.comment}"></td>
+                <td>
+                    <form th:action = "@{/deactivateCarDamage}" method = "post">
+                        <input type = "hidden" name = "vehicleNo" th:value = "${line.vehicleNo}">
+                        <input type = "hidden" name = "conditionReportId" th:value = "${line.conditionReportId}">
+                        <input type = "hidden" name = "damageId" th:value = "${line.damageId}">
+                        <button class = "button" type = "submit">Slet skade</button>
+                    </form>
+                </td>
             </tr>
-
             </tbody>
 
         </table>
 
-        <p th:if = "${carDamageList == null}"
+        <p th:if = "${#lists.isEmpty(carDamageList)}"
            class = "report-no-data">
-            Der er ikke oprettet nogen tilsynsrapporter endnu.
+            Bilen har ingen aktive skader.
         </p>
 
     </div>

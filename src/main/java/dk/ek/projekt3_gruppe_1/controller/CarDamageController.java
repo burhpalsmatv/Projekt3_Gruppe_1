@@ -23,7 +23,7 @@ public class CarDamageController {
                                   @RequestParam List<Integer> listOfAddedDamagesById,
                                   @RequestParam String listOfComments) {
 
-        carDamageService.addDamagesToConditionReport(vehicleNo, conditionReportId, listOfAddedDamagesById, listOfComments);
+        carDamageService.addDamagesToConditionReport(vehicleNo, conditionReportId, listOfAddedDamagesById, listOfComments, true);
         return "redirect:/conditionReport";
     }
 

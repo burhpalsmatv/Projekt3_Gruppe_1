@@ -4,6 +4,7 @@ public class CarDamage {
     private int vehicleNo;
     private int conditionReportId;
     private int damageId;
+    private String damageTitle;
     private String comment;
     private boolean active;
 
@@ -38,6 +39,10 @@ public class CarDamage {
         return this.damageId;
     }
 
+    public String getDamageTitle() {
+        return this.damageTitle;
+    }
+
     public String getComment() {
         return this.comment;
     }
@@ -57,6 +62,10 @@ public class CarDamage {
 
     public void setDamageId(int damageId) {
         this.damageId = damageId;
+    }
+
+    public void setDamageTitle(String damageTitle) {
+        this.damageTitle = damageTitle;
     }
 
     public void setComment(String comment) {
