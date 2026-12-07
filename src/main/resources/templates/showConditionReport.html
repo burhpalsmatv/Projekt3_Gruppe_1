@@ -53,7 +53,7 @@
       <tr th:each = "damage : ${damagesOnConditionReport}">
         <td th:text = "${damage.damageId}"></td>
         <td th:text = "${damage.price} + ' kr.'"></td>
-        <td th:text = "${damage.titel}"></td>
+        <td th:text = "${damage.title}"></td>
 
         <div th:if = "${ damage.damageId == 6 }">
         <td th:text = "${customDamageComment}"></td>

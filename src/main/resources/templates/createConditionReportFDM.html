@@ -91,14 +91,14 @@
                 <div class="square" th:each="damage : ${damageList}"
                      style="border: 1px solid black; padding: 10px; margin: 10px; width: 200px;">
 
-                    <h4 th:text="${damage.titel}"></h4>
+                    <h4 th:text="${damage.title}"></h4>
 
                     <label>Registrer skade:</label>
                     <input type="checkbox"
                            name="listOfAddedDamagesById"
                            th:value="${damage.damageId}">
 
-                    <div th:if = "${damage.damageId == 6 and damage.titel == 'Ukategoriseret skade'}">
+                    <div th:if = "${damage.damageId == 6 and damage.title == 'Ukategoriseret skade'}">
                         <label>Kommentar:</label>
                         <textarea id="comment" name="comment" rows="5" maxlength="1000" placeholder="Beskrivelse af skade"></textarea>
 

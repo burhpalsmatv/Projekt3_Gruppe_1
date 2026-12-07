@@ -50,9 +50,11 @@ public class ConditionReportController {
         model.addAttribute("conditionReportConnectedClient", conditionReportService.getConnectedClientOnConditionReport(conditionReportService.getConditionReportById(conditionReportId)));
         model.addAttribute("conditionReportConnectedUser", conditionReportService.getConnectedUserOnConditionReport(conditionReportService.getConditionReportById(conditionReportId)));
         model.addAttribute("damagesOnConditionReport", carDamageService.getDamagesOnConditionReport(conditionReportId));
-        model.addAttribute("customDamageComment", carDamageService.getCommentOnCarDamage(conditionReportService.getConnectedCarOnConditionReport(conditionReportService.getConditionReportById(conditionReportId)).getVehicleNo(), // vehicleNo
+        model.addAttribute("customDamageComment", carDamageService.getCommentOnCarDamage(conditionReportService.getConnectedCarOnConditionReport(
+                conditionReportService.getConditionReportById(conditionReportId)).getVehicleNo(), // vehicleNo
                 conditionReportId, // ConditionReportId
                 6) // damageId
+
                 // Good luck to whoever is cleaning ts up.
 
         );

@@ -21,12 +21,12 @@ public class DamageRepo {
 
     // Create
     public void saveDamage(Damage damage) {
-        String sql = "INSERT INTO damage(titel, price)"
+        String sql = "INSERT INTO damage(title, price)"
                 + "VALUES(?, ?)";
 
         try(Connection con = dataSource.getConnection();
             PreparedStatement statement = con.prepareStatement(sql)) {
-            statement.setString(1, damage.getTitel());
+            statement.setString(1, damage.getTitle());
             statement.setDouble(2, damage.getPrice());
 
 
@@ -51,7 +51,7 @@ public class DamageRepo {
             while (resultSet.next()) {
                 Damage damage = new Damage();
                 damage.setDamageId(resultSet.getInt("damageId"));
-                damage.setTitel(resultSet.getString("titel"));
+                damage.setTitle(resultSet.getString("title"));
                 damage.setPrice(resultSet.getDouble("price"));
 
                 listOfDamages.add(damage);
@@ -78,7 +78,7 @@ public class DamageRepo {
                 Damage damage = new Damage();
 
                 damage.setDamageId(resultSet.getInt("damageId"));
-                damage.setTitel(resultSet.getString("titel"));
+                damage.setTitle(resultSet.getString("title"));
                 damage.setPrice(resultSet.getDouble("price"));
 
                 return damage;
@@ -92,10 +92,10 @@ public class DamageRepo {
     }
 
     // Update
-    public void updateDamageType(int damageId, String titel, double price) {
+    public void updateDamageType(int damageId, String title, double price) {
 
-        String sql1 = "SELECT titel, price FROM damage WHERE damageId = ? FOR UPDATE";
-        String sql2 = "UPDATE damage SET titel = ?, price = ? WHERE damageId = ?";
+        String sql1 = "SELECT title, price FROM damage WHERE damageId = ? FOR UPDATE";
+        String sql2 = "UPDATE damage SET title = ?, price = ? WHERE damageId = ?";
 
         try (Connection con = dataSource.getConnection()) {
             try {
@@ -110,7 +110,7 @@ public class DamageRepo {
                 }
 
                 PreparedStatement ps2 = con.prepareStatement(sql2);
-                ps2.setString(1, titel);
+                ps2.setString(1, title);
                 ps2.setDouble(2, price);
                 ps2.setInt(3, damageId);
                 if (ps2.executeUpdate() == 0) throw new Exception("Failed to update " + damageId);

@@ -102,7 +102,7 @@ CREATE TABLE damage
 (
 
     damageId INT AUTO_INCREMENT PRIMARY KEY,
-    titel VARCHAR(100),
+    title VARCHAR(100),
     price    FLOAT
 
 );
@@ -148,7 +148,7 @@ VALUES ('admin', 'admin', 'admin'),
 INSERT INTO client (mail, firstName, lastName, adress, phoneNo, cprNo)
 VALUES ('saul.emma@gmail.com', 'Emma', 'Saul', 'byen 2', '123456789', '00000001');
 
-INSERT INTO damage (titel)
+INSERT INTO damage (title)
 VALUES
     ('Lys og lygter'),
     ('Bremser'),
