@@ -276,22 +276,22 @@ main {
 
 
 
-/* TILSYNSRAPPORTER */
+/* TILSYNSRAPPORTER & LEJEAFTALER*/
 
 /* Styrer sidens samlede bredde og placering */
-.report-container, .form-container{
+.report-container, .form-container, .agreement-container{
     max-width: 1100px;
     margin: 30px auto;
     padding: 20px;
 }
 
 /* Centrerer sidens overskrift */
-.report-container h1, .form-container h1 {
+.report-container h1, .form-container h1, .agreement-container h1 {
     text-align: center;
 }
 
 /* Styling af de forskellige sektioner på siden */
-.report-section, .form-section {
+.report-section, .form-section, .agreement-section {
     border: 1px solid #cccccc;
     border-radius: 10px;
     padding: 25px;
@@ -300,7 +300,8 @@ main {
 
 /* Baggrund og afstand omkring bil- og rapportoplysninger */
 .report-car-info,
-.report-details {
+.report-details,
+.agreement-details{
     background-color: #f5f5f5;
     padding: 20px;
     margin-top: 20px;
@@ -317,7 +318,7 @@ main {
 /* FORMULARER */
 
 /* Styling af tekst over inputfelter */
-.report-section label, .form-section label {
+.report-section label, .form-section label, .agreement-section label {
     display: block;
     font-weight: bold;
     margin-top: 15px;
@@ -327,7 +328,9 @@ main {
 .report-section input,
 .report-section select,
 .form-section input,
-.form-section select{
+.form-section select,
+.agreement-section input,
+.agreement-section select{
     width: 100%;
     max-width: 400px;
     padding: 10px;
@@ -352,7 +355,7 @@ main {
 /* TABELLER */
 
 /* Sørger for at tabellen fylder hele bredden */
-.report-table {
+.report-table, .agreement-table {
     width: 100%;
     border-collapse: collapse;
     margin-top: 15px;
@@ -360,14 +363,17 @@ main {
 
 /* Styling af celler og overskrifter i tabellen */
 .report-table th,
-.report-table td {
+.report-table td,
+.agreement-table th,
+.agreement-table td {
     border: 1px solid #cccccc;
     padding: 12px;
     text-align: left;
 }
 
 /* Styling af tabellens overskrifter */
-.report-table th {
+.report-table th,
+.agreement-table th {
     background-color: var(--color-1);
     color: var(--color-5);
 }
@@ -375,7 +381,8 @@ main {
 /* KNAP */
 
 /* Styling af knappen til at gemme tilsynsrapporten */
-.report-button {
+.report-button,
+.agreement-button{
     padding: 12px 20px;
     margin-top: 20px;
     background-color: var(--color-1);
@@ -391,6 +398,7 @@ main {
 
 /* Styling af beskeder, når der ikke findes data */
 .report-no-data,
+.agreement-no-data,
 .error,
 .success{
     margin-top: 15px;

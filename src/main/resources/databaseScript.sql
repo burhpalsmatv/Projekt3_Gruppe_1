@@ -98,6 +98,23 @@ CREATE TABLE invoice
 
 );
 
+CREATE TABLE agreement (
+    agreementId INT AUTO_INCREMENT PRIMARY KEY,
+    clientId INT NOT NULL,
+    vehicleNo INT NOT NULL,
+    vin INT NOT NULL,
+    loanPeriodStart DATE NOT NULL,
+    loanPeriodEnd DATE NOT NULL,
+
+    CONSTRAINT fk_agreement_client
+        FOREIGN KEY (clientId)
+            REFERENCES client(clientId),
+
+    CONSTRAINT fk_agreement_car
+        FOREIGN KEY (vehicleNo)
+            REFERENCES car(vehicleNo)
+);
+
 CREATE TABLE damage
 (
 
@@ -131,10 +148,10 @@ CREATE TABLE carDamage
 
 
 INSERT INTO car (vin, brand, model, color, steelPrice, registryFee, co2Emission, available)
-VALUES (001, 'lightning mcqueen', 'pit cup racer', 'red', 100000, 500, 12000, TRUE);
+VALUES (001, 'lightning mcqueen', 'pit cup racer', 'rød', 100000, 500, 12000, TRUE);
 
 INSERT INTO car (vin, brand, model, color, steelPrice, registryFee, co2Emission, available)
-VALUES (002, 'Ronny ræs', 'pit cup racer', 'green', 90000, 450, 21000, TRUE);
+VALUES (002, 'Ronny ræs', 'pit cup racer', 'grøn', 90000, 450, 21000, TRUE);
 
 
 INSERT INTO user (username, password, role)
