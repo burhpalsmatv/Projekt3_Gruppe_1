@@ -1,17 +1,16 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="https://www.thymeleaf.org">
+<html lang="da" xmlns:th="https://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>Skade og Udbedring - Forside</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Skade typer</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
 </head>
 
 <body>
-
-<div> <!-- Header med titler. Ingen funktionalitet endnu-->
-    <h1>Header for skade og udbedring</h1>
-    <h1></h1>
-    <hr>
-</div>
+<header class="header">
+    <div th:replace="~{fragments/header :: header}">Header</div>
+</header>
 
 <div class="container"> <!-- "Vis biler" -->
     <h2>Biler</h2>
@@ -44,18 +43,19 @@
 
 </div>
 
-<div> <!-- "Filter" + Det her kunne være sejt at lave som en tjekliste eller et andet sejt design. Lige nu er den bare funktional-->
+
+<div class="filter"> <!-- "Filter" + Det her kunne være sejt at lave som en tjekliste eller et andet sejt design. Lige nu er den bare funktional-->
     <h3>Filter</h3>
-    <form action="/skadeogudbedring" method="get">
-        <label>
-            <select name="filter" onchange="this.form.submit()"> <!-- "onchange="this.form.submit()" er JavaScript som gør at vi ikke behøver have en SUBMIT knap, og den gør det automatisk når man trykker på en ny. Slet senere hvis der er problemer, fordi det er ikke en del af pensum :) -->
-                <option value="all" th:selected="${filter == 'all'}">Alle biler</option>
-                <option value="available" th:selected="${filter == 'available'}">Ledige biler</option>
-                <option value="unavailable" th:selected="${filter == 'unavailable'}">Ikke ledige biler</option>
+        <form action="/skadeogudbedring" method="get">
+            <label>
+                <select name="filter" onchange="this.form.submit()"> <!-- "onchange="this.form.submit()" er JavaScript som gør at vi ikke behøver have en SUBMIT knap, og den gør det automatisk når man trykker på en ny. Slet senere hvis der er problemer, fordi det er ikke en del af pensum :) -->
+                    <option value="all" th:selected="${filter == 'all'}">Alle biler</option>
+                    <option value="available" th:selected="${filter == 'available'}">Ledige biler</option>
+                    <option value="unavailable" th:selected="${filter == 'unavailable'}">Ikke ledige biler</option>
                 <!-- "th:selected="${filter == unavailable" er så den husker hvilken filter den stod på. Dette er kommentar til dig der tester siden-->
-            </select>
-        </label>
-    </form>
+                </select>
+            </label>
+        </form>
 </div>
 
 </body>
