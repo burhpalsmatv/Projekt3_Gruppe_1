@@ -19,7 +19,7 @@ public class CarDamageService {
         carDamageRepo.saveCarDamage(carDamage);
     }
 
-    public void addDamagesToConditionReport(int vehicleNo, int conditionReportId, List<Integer> addedDamagesById, String comments) {
+    public void addDamagesToConditionReport(int vehicleNo, int conditionReportId, List<Integer> addedDamagesById, String comments, boolean active) {
 
         for (Integer damageId : addedDamagesById) {
 
@@ -29,13 +29,21 @@ public class CarDamageService {
                 comment = comments;
             }
 
-            createCarDamage(new CarDamage(vehicleNo, conditionReportId, damageId, comment));
+            createCarDamage(new CarDamage(vehicleNo, conditionReportId, damageId, comment, active));
         }
     }
 
     // Read
     public List<Damage> getDamagesOnConditionReport(int conditionReportId) {
         return carDamageRepo.getDamagesOnConditionReport(conditionReportId);
+    }
+
+    public List<CarDamage> getCarDamagesByVehicleNo(int vehicleNo){
+        return carDamageRepo.getCarDamagesByVehicleNo(vehicleNo);
+    }
+
+    public void deactivateCarDamage(int vehicleNo, int conditionReportId, int damageId) {
+        carDamageRepo.deactivateCarDamage(vehicleNo, conditionReportId, damageId);
     }
 
     public List<String> getCommentsOnDamages(int damageId) {

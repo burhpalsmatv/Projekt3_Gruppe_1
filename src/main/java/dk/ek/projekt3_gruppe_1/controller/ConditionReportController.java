@@ -115,7 +115,7 @@ public class ConditionReportController {
             carDamageService.addDamagesToConditionReport(conditionReport.getVehicleNo(), generatedConditionReportId, listOfAddedDamagesById, listOfComments);
         } else { */
             int generatedConditionReportId = conditionReportService.createConditionReport(conditionReport);
-            carDamageService.addDamagesToConditionReport(conditionReport.getVehicleNo(), generatedConditionReportId, listOfAddedDamagesById, listOfComments);
+            carDamageService.addDamagesToConditionReport(conditionReport.getVehicleNo(), generatedConditionReportId, listOfAddedDamagesById, listOfComments, true);
         System.out.println("it worked");
         return "redirect:/conditionReport";
     }
@@ -129,7 +129,7 @@ public class ConditionReportController {
 
             conditionReport.setFDM(true); // hardcoding is bad
             int generatedConditionReportId = conditionReportService.createConditionReportFDM(conditionReport);
-            carDamageService.addDamagesToConditionReport(conditionReport.getVehicleNo(), generatedConditionReportId, listOfAddedDamagesById, listOfComments);
+            carDamageService.addDamagesToConditionReport(conditionReport.getVehicleNo(), generatedConditionReportId, listOfAddedDamagesById, listOfComments, true);
             System.out.println("it worked");
 
             return "redirect:/conditionReport";

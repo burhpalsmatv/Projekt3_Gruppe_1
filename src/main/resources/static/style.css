@@ -52,6 +52,7 @@
 .container {
     max-width:1200px; /*max width of layout*/
     margin: 0 auto; /*centers text*/
+
 }
 
 /* links in .container div */
@@ -125,6 +126,14 @@ main {
 }
 
 /* LOG IN STUFF */
+.loginPage .flex {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    min-height: calc(100vh - 80px);
+    align-items: center;
+}
+
 .loginPanel {
     justify-content: center;
     align-items: center;

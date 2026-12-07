@@ -8,34 +8,38 @@
 </head>
 
 <body>
-<div class="container">
-    <header class="header">
-      <div th:replace="~{fragments/header :: header}">Header</div>
-    </header>
 
-  <div class="flex">
-    <main>
-        <div class="loginPanel">
+<header class="header">
+    <div th:replace="~{fragments/header :: header}">Header</div>
+</header>
 
-            <p class="loginError" th:if="${loginError}" role="alert">
-                Forkert brugernavn eller adgangskode.
-            </p>
+<main>
+    <div class="container loginPage">
+
+        <div class="flex">
+
+            <div class="loginPanel">
+
+                <p class="loginError" th:if="${loginError}" role="alert">
+                    Forkert brugernavn eller adgangskode.
+                </p>
 
 
-            <form class="loginForm" th:action="@{/login}" method="post">
+                <form class="loginForm" th:action="@{/login}" method="post">
 
-                <label for="username">Brugernavn:</label>
-                <input id="username" name="username" type="text" required th:value="admin">
+                    <label for="username">Brugernavn:</label>
+                    <input id="username" name="username" type="text" required th:value="admin">
 
-                <label for="password">Adgangskode:</label>
-                <input id="password" name="password" type="password"
-                       autocomplete="current-password" required th:value="admin">
+                    <label for="password">Adgangskode:</label>
+                    <input id="password" name="password" type="password"
+                           autocomplete="current-password" required th:value="admin">
 
-                <button class="loginSubmit" type="submit">Log ind</button>
-            </form>
+                    <button class="loginSubmit" type="submit">Log ind</button>
+                </form>
+            </div>
+
         </div>
-    </main>
-  </div>
-</div>
+    </div>
+</main>
 </body>
 </html>

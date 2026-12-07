@@ -28,14 +28,13 @@
             <form th:action="@{/postCreateConditionReport}" method="post">
                 <label for="clientId"> Kunde ID: </label>
 
-                <select id="clientId" name="clientId">
+                <select id="clientId" name="clientId" required>
 
-                    <option value = "" > Vælg kunde </option>
+                    <option value="" disabled selected>Vælg kunde</option>
 
                     <option th:each = "client : ${clientList}"
                             th:value = "${client.clientId}"
-                            th:text = "|${client.clientId} - ${client.lastName}|"
-                            required>
+                            th:text = "|${client.clientId} - ${client.lastName}|">
                     </option>
 
                 </select>
