@@ -45,8 +45,17 @@ public class CarController {
             Model model) {
 
         model.addAttribute("car", carService.getCarByID(vehicleNo));
+        model.addAttribute("carDamageList", carDamageService.getCarDamagesByVehicleNo(vehicleNo));
 
         return "showCar";
+    }
+
+    @PostMapping("/deactivateCarDamage")
+    public String deactivateCarDamage(@RequestParam int vehicleNo,
+                                      @RequestParam int conditionReportId,
+                                      @RequestParam int damageId) {
+        carDamageService.deactivateCarDamage(vehicleNo, conditionReportId, damageId);
+        return "redirect:/showCar?vehicleNo=" + vehicleNo;
     }
 
     // Update

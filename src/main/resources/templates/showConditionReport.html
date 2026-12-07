@@ -53,10 +53,10 @@
           <br>
           Pris: <span th:text = "${damage.price} + ' kr.'"> </span>
           <br>
-          Skadetype: <span th:text = "${damage.titel}"> </span>
+          Skadetype: <span th:text = "${damage.title}"> </span>
           <br>
           Kommentar: <span th:if="${damage.damageId == 6}"
-                           th:text="${customDamageComment}"> </span>
+                           th:text="Kommentar ${customDamageComment}"> </span>
         </p>
           </div>
 

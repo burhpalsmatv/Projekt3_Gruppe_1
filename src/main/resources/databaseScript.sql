@@ -99,6 +99,24 @@ CREATE TABLE invoice
 
 );
 
+CREATE TABLE agreement (
+    agreementId INT AUTO_INCREMENT PRIMARY KEY,
+    clientId INT NOT NULL,
+    vehicleNo INT NOT NULL,
+    vin INT NOT NULL,
+    loanPeriodStart DATE NOT NULL,
+    loanPeriodEnd DATE NOT NULL,
+
+    CONSTRAINT fk_agreement_client
+      FOREIGN KEY (clientId)
+          REFERENCES client(clientId),
+
+    CONSTRAINT fk_agreement_car
+        FOREIGN KEY (vehicleNo)
+            REFERENCES car(vehicleNo)
+);
+
+
 CREATE TABLE damage
 (
 
