@@ -10,10 +10,11 @@ public class Car {
     private float registryPrice;
     private float co2Emission;
     private boolean available;
+    private boolean damaged;
 
     public Car(){}
 
-    public Car(int vehicleNo, int vin, String brand, String model, String color, float steelPrice, float registryPrice, float co2Emission, boolean available) {
+    public Car(int vehicleNo, int vin, String brand, String model, String color, float steelPrice, float registryPrice, float co2Emission, boolean available, boolean damaged) {
         this.vehicleNo = vehicleNo;
         this.vin = vin;
         this.brand = brand;
@@ -23,6 +24,7 @@ public class Car {
         this.registryPrice = registryPrice;
         this.co2Emission = co2Emission;
         this.available = available;
+        this.damaged = damaged;
     }
 
     // Getters
@@ -62,6 +64,10 @@ public class Car {
         return available;
     }
 
+    public boolean isDamaged(){
+        return damaged;
+    }
+
     // Setters
     public void setVehicleNo(int vehicleNo) {
         this.vehicleNo = vehicleNo;
@@ -97,5 +103,9 @@ public class Car {
 
     public void setAvailable(boolean available) {
         this.available = available;
+    }
+
+    public void setDamaged(boolean damaged){
+        this.damaged = damaged;
     }
 }

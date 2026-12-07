@@ -16,7 +16,8 @@ CREATE TABLE car
     steelPrice  FLOAT,
     registryFee FLOAT,
     co2Emission FLOAT,
-    available   BOOL
+    available   BOOL,
+    damaged     BOOL
 
 );
 
@@ -113,6 +114,7 @@ CREATE TABLE carDamage
     vehicleNo INT NOT NULL,
     conditionRepId INT NOT NULL,
     damageId INT NOT NULL,
+    active BOOL,
     comment VARCHAR(1000),
 
     CONSTRAINT fk_vehicleNo3

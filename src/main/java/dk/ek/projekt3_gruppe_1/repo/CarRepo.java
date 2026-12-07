@@ -21,8 +21,8 @@ public class CarRepo {
 
     // Create
     public void saveCar(Car car) {
-        String sql = "INSERT INTO car(vehicleNo, vin, brand, model, color, steelPrice, registryFee, co2Emission, available)"
-                + "VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?)";
+        String sql = "INSERT INTO car(vehicleNo, vin, brand, model, color, steelPrice, registryFee, co2Emission, available, damaged)"
+                + "VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
 
         try(Connection con = dataSource.getConnection();
             PreparedStatement statement = con.prepareStatement(sql)) {
@@ -35,6 +35,7 @@ public class CarRepo {
             statement.setFloat(7, car.getRegistryPrice());
             statement.setFloat(8, car.getCo2Emission());
             statement.setBoolean(9, car.isAvailable());
+            statement.setBoolean(10, car.isDamaged());
 
             statement.executeUpdate();
 
@@ -91,6 +92,7 @@ public class CarRepo {
                 car.setRegistryPrice(resultSet.getInt("registryFee"));
                 car.setCo2Emission(resultSet.getInt("co2Emission"));
                 car.setAvailable(resultSet.getBoolean("available"));
+                car.setDamaged(resultSet.getBoolean("damaged"));
 
                 listOfCars.add(car);
             }
@@ -126,6 +128,7 @@ public class CarRepo {
                 car.setRegistryPrice(resultSet.getInt("registryFee"));
                 car.setCo2Emission(resultSet.getInt("co2Emission"));
                 car.setAvailable(resultSet.getBoolean("available"));
+                car.setDamaged(resultSet.getBoolean("damaged"));
 
                 return car;
             }
@@ -140,7 +143,7 @@ public class CarRepo {
 
     // Update
     public void updateCar(Car updatedCar) {
-        String sql = "UPDATE car SET vin = ?, brand = ?, model = ?, color = ?, steelPrice = ?, registryFee = ?, co2Emission = ?, available = ? WHERE vehicleNo = ?";
+        String sql = "UPDATE car SET vin = ?, brand = ?, model = ?, color = ?, steelPrice = ?, registryFee = ?, co2Emission = ?, available = ?, damaged = ? WHERE vehicleNo = ?";
 
         try(Connection con = dataSource.getConnection();
             PreparedStatement statement = con.prepareStatement(sql)) {
@@ -153,6 +156,7 @@ public class CarRepo {
             statement.setFloat(7, updatedCar.getCo2Emission());
             statement.setBoolean(8, updatedCar.isAvailable());
             statement.setInt(9, updatedCar.getVehicleNo());
+            statement.setBoolean(10, updatedCar.isDamaged());
             statement.executeUpdate();
 
         } catch(SQLException e) {
