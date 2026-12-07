@@ -307,6 +307,13 @@ main {
     border-radius: 8px;
 }
 
+/* Filter knap */
+.filter {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+}
+
 /* FORMULARER */
 
 /* Styling af tekst over inputfelter */
