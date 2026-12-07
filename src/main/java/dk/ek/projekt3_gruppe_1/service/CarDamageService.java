@@ -38,6 +38,10 @@ public class CarDamageService {
         return carDamageRepo.getDamagesOnConditionReport(conditionReportId);
     }
 
+    public List<CarDamage> getCarDamages(){
+        return carDamageRepo.getCarDamages();
+    }
+
     public List<String> getCommentsOnDamages(int damageId) {
         return carDamageRepo.getCommentsOnDamages(damageId);
     }

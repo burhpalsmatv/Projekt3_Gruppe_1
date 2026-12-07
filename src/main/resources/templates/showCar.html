@@ -45,13 +45,41 @@
     </div>
 
 
-    <div class="form-container">
-        <h1>Registrede skader</h1>
-        <div class="form-section">
-            <p>Skaderne her</p>
-        </div>
+    <div class = "report-section">
+
+        <h2> Registrerede skader </h2>
+
+        <table class = "report-table">
+
+            <thead>
+            <tr>
+                <th> Skade ID </th>
+            </tr>
+            </thead>
+
+            <tbody>
+            <tr th:each = "line : ${carDamageList}">
+                <td th:text = "${line.damageId}"></td>
+
+                <td>
+                    <a th:href = "@{/Slether}">
+                        slet
+                    </a>
+                </td>
+
+            </tr>
+
+            </tbody>
+
+        </table>
+
+        <p th:if = "${carDamageList == null}"
+           class = "report-no-data">
+            Der er ikke oprettet nogen tilsynsrapporter endnu.
+        </p>
 
     </div>
+
 
     <!-- This button reads vehicleNo from url, so if the url gets changed, remember to change this too! -->
     <a class="button" th:href="@{/getCreateConditionReport(vehicleNo=${param.vehicleNo})}">

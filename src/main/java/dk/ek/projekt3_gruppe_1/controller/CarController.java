@@ -45,6 +45,7 @@ public class CarController {
             Model model) {
 
         model.addAttribute("car", carService.getCarByID(vehicleNo));
+        model.addAttribute("carDamageList", carDamageService.getCarDamages());
 
         return "showCar";
     }

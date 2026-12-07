@@ -21,6 +21,10 @@ public class CarDamage {
         this.comment = comment;
     }
 
+    public CarDamage() {
+
+    }
+
     // Getters
     public int getVehicleNo() {
         return this.vehicleNo;

@@ -19,6 +19,34 @@ public class CarDamageRepo {
     @Autowired
     DataSource dataSource;
 
+    public List<CarDamage> getCarDamages() {
+        List<CarDamage> listOfCarDamages = new ArrayList<>();
+
+        String sql = "SELECT * FROM carDamage";
+
+        try (Connection con = dataSource.getConnection();
+             PreparedStatement statement = con.prepareStatement(sql);
+             ResultSet resultSet = statement.executeQuery()) {
+
+            while (resultSet.next()) {
+                CarDamage carDamage = new CarDamage();
+                carDamage.setVehicleNo(resultSet.getInt("vehicleNo"));
+                carDamage.setConditionReportId(resultSet.getInt("conditionRepId"));
+                carDamage.setDamageId(resultSet.getInt("damageId"));
+                carDamage.setComment(resultSet.getString("comment"));
+                carDamage.setActive(resultSet.getBoolean("active"));
+
+
+                listOfCarDamages.add(carDamage);
+            }
+
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+
+        return listOfCarDamages;
+    }
+
     // Create
     public void saveCarDamage(CarDamage carDamage) {
 
