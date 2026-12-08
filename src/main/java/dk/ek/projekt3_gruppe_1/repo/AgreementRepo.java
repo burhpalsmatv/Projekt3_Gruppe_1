@@ -15,8 +15,8 @@ public class AgreementRepo {
      private DataSource dataSource;
 
      public void saveAgreement (Agreement agreement){
-         String sql = "INSERT INTO agreement (clientID, vehicleNo, vin, loanPeriodeStart, loanPeriodeEnd, isActive)"
-                 + "VALUES (?, ?, ?, ?, ?, ?)";
+         String sql = "INSERT INTO agreement (clientId, vehicleNo, vin, loanPeriodStart, loanPeriodEnd, isActive) " +
+                 "VALUES (?, ?, ?, ?, ?, ?)";
 
          try (Connection con = dataSource.getConnection();
               PreparedStatement statement = con.prepareStatement(sql)){
@@ -47,7 +47,7 @@ public class AgreementRepo {
                  Agreement agreement = new Agreement();
 
                  agreement.setAgreementId(resultSet.getInt("agreementId"));
-                 agreement.setAgreementId(resultSet.getInt("clientId"));
+                 agreement.setClientId(resultSet.getInt("clientId"));
                  agreement.setVehicleNo(resultSet.getInt("vehicleNo"));
                  agreement.setVin(resultSet.getInt("vin"));
                  agreement.setLoanPeriodStart(resultSet.getDate("loanPeriodStart").toLocalDate());
@@ -77,7 +77,7 @@ public class AgreementRepo {
                     Agreement agreement = new Agreement();
 
                     agreement.setAgreementId(resultSet.getInt("agreementId"));
-                    agreement.setAgreementId(resultSet.getInt("clientId"));
+                    agreement.setClientId(resultSet.getInt("clientId"));
                     agreement.setVehicleNo(resultSet.getInt("vehicleNo"));
                     agreement.setVin(resultSet.getInt("vin"));
                     agreement.setLoanPeriodStart(resultSet.getDate("loanPeriodStart").toLocalDate());

@@ -14,6 +14,7 @@ public class AgreementService {
     private AgreementRepo agreementRepo;
 
     public void saveAgreement(Agreement agreement) {
+        validateAgreement(agreement);
         agreementRepo.saveAgreement(agreement);
     }
 
@@ -26,10 +27,33 @@ public class AgreementService {
     }
 
     public void updateAgreement(Agreement agreement) {
+        validateAgreement(agreement);
         agreementRepo.updateAgreement(agreement);
     }
 
     public void deleteAgreement(int agreementId) {
         agreementRepo.deleteAgreement(agreementId);
     }
+
+
+    private void validateAgreement(Agreement agreement) {
+
+        if (agreement.getClientId() <= 0) {
+            throw new IllegalArgumentException("Du skal vælge en kunde.");
+        }
+
+        if (agreement.getVehicleNo() <= 0) {
+            throw new IllegalArgumentException("Du skal vælge en bil.");
+        }
+
+        if (agreement.getLoanPeriodStart() == null || agreement.getLoanPeriodEnd() == null) {
+            throw new IllegalArgumentException("Du skal vælge både startdato og slutdato.");
+        }
+
+        if (agreement.getLoanPeriodEnd().isBefore(agreement.getLoanPeriodStart())) {
+            throw new IllegalArgumentException("Slutdatoen må ikke være før startdatoen.");
+        }
+
+    }
+
 }
