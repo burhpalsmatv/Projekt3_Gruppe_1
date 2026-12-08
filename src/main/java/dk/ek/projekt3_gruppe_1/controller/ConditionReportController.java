@@ -34,14 +34,14 @@ public class ConditionReportController {
     @Autowired
     DamageService damageService;
 
-    @GetMapping ("/conditionReport")
+    @GetMapping ("/showAllConditionReports")
     public String showConditionReports(Model model) {
 
         model.addAttribute("reports", conditionReportService.getAllConditionReports());
         model.addAttribute("carList", carService.getCars("all"));
         model.addAttribute("invoices", invoiceService.getAllInvoices());
 
-        return "conditionReport";
+        return "showAllConditionReports";
     }
 
     @GetMapping ("/showConditionReport")
@@ -120,7 +120,7 @@ public class ConditionReportController {
             int generatedConditionReportId = conditionReportService.createConditionReport(conditionReport);
             carDamageService.addDamagesToConditionReport(conditionReport.getVehicleNo(), generatedConditionReportId, listOfAddedDamagesById, listOfComments, true);
         System.out.println("it worked");
-        return "redirect:/conditionReport";
+        return "redirect:/showAllConditionReports";
     }
 
         @PostMapping("/postCreateConditionReportFDM")
@@ -135,7 +135,7 @@ public class ConditionReportController {
             carDamageService.addDamagesToConditionReport(conditionReport.getVehicleNo(), generatedConditionReportId, listOfAddedDamagesById, listOfComments, true);
             System.out.println("it worked");
 
-            return "redirect:/conditionReport";
+            return "redirect:/showAllConditionReports";
         }
 
 }

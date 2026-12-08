@@ -21,16 +21,16 @@
                     <a th:href="@{/index}">Home</a>
                 </li>
 
-                <li th:classappend="${module == 'showCar' ? 'active' : ''}">
-                    <a th:href="@{/showCars}">Vis Biler</a>
+                <li th:classappend="${module == 'showAllCars' ? 'active' : ''}">
+                    <a th:href="@{/showAllCars}">Vis Biler</a>
                 </li>
 
                 <li th:classappend="${module == 'skadeogudbedring' ? 'active' : ''}">
                     <a th:href="@{/skadeogudbedring}">Skade og Udbedring</a>
                 </li>
 
-                <li th:classappend="${module == 'tilsynsrapporter' ? 'active' : ''}">
-                    <a th:href="@{/conditionReport}">Tilsynsrapporter</a>
+                <li th:classappend="${module == 'showAllAgreements' ? 'active' : ''}">
+                    <a th:href="@{/showAllConditionReports}">Tilsynsrapporter</a>
                 </li>
 
                 <li th:classappend="${module == 'createAgreement' ? 'active' : ''}">

@@ -31,10 +31,10 @@ public class CarController {
     }
 
     // Read
-    @GetMapping ("/showCars")
+    @GetMapping ("/showAllCars")
     public String showAllCars(Model model){
         model.addAttribute("carList", carService.getCars("all"));
-        return "showCars";
+        return "showAllCars";
         // Model model bruges til at sende informationer fra controller til HTML siden
 
     }
