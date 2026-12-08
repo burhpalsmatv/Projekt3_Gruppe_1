@@ -14,6 +14,9 @@ public class CarDamageService {
     @Autowired
     CarDamageRepo carDamageRepo;
 
+    @Autowired
+    CarService carService;
+
     // Create
     public void createCarDamage(CarDamage carDamage) {
         carDamageRepo.saveCarDamage(carDamage);
@@ -31,6 +34,8 @@ public class CarDamageService {
 
             createCarDamage(new CarDamage(vehicleNo, conditionReportId, damageId, comment, active));
         }
+
+        carService.setDamagedStatus(carDamageRepo.hasDamages(vehicleNo), vehicleNo);
     }
 
     // Read
@@ -38,12 +43,16 @@ public class CarDamageService {
         return carDamageRepo.getDamagesOnConditionReport(conditionReportId);
     }
 
-    public List<CarDamage> getCarDamagesByVehicleNo(int vehicleNo){
+    public List<CarDamage> getCarDamagesByVehicleNo(int vehicleNo) {
         return carDamageRepo.getCarDamagesByVehicleNo(vehicleNo);
     }
 
     public void deactivateCarDamage(int vehicleNo, int conditionReportId, int damageId) {
+
         carDamageRepo.deactivateCarDamage(vehicleNo, conditionReportId, damageId);
+
+        //Set damage status on car to false depending on if car has any active cardamages
+        carService.setDamagedStatus(carDamageRepo.hasDamages(vehicleNo), vehicleNo);
     }
 
     public List<String> getCommentsOnDamages(int damageId) {

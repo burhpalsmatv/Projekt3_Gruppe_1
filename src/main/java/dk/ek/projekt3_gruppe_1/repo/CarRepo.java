@@ -1,16 +1,17 @@
 package dk.ek.projekt3_gruppe_1.repo;
 
 import dk.ek.projekt3_gruppe_1.model.Car;
+import dk.ek.projekt3_gruppe_1.model.Invoice;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
 
 import javax.sql.DataSource;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.util.ArrayList;
-import java.util.List;
+import java.util.*;
 
 @Repository
 public class CarRepo {
@@ -104,6 +105,65 @@ public class CarRepo {
         return listOfCars;
     }
 
+    public List<Car> listOfCarByDate(String sorter) {
+        LinkedHashMap<Car, Invoice> mapOfCars = new LinkedHashMap<>();
+
+        String sorterResult = "";
+
+        if (sorter == null) {
+            sorter = "default";
+        }
+
+        switch (sorter) {
+            case "default":
+                sorterResult = "";
+                break;
+
+            case "ascendingByPeriodStart":
+                sorterResult = " ORDER BY loanPeriodStart ASC";
+                break;
+            case "decendingByPeriodStart":
+                sorterResult = " ORDER BY loanPeriodStart DESC";
+                break;
+            case "ascendingByPeriodEnd":
+                sorterResult = " ORDER BY loanPeriodEnd ASC";
+                break;
+            case "decendingByPeriodEnd":
+                sorterResult = " ORDER BY loanPeriodEnd DESC";
+        }
+
+        String sql = "SELECT car.vehicleNo, car.vin, brand, model, color, steelPrice, registryFee, co2Emission, available, invoice.loanPeriodStart, invoice.loanPeriodEnd FROM car INNER JOIN invoice ON invoice.vehicleNo = car.vehicleNo AND invoice.vin = car.vin"
+                + sorterResult;
+
+        try(Connection con = dataSource.getConnection();
+        PreparedStatement statement = con.prepareStatement(sql);
+        ResultSet resultSet = statement.executeQuery()){
+
+            while (resultSet.next()) {
+                Car car = new Car();
+                car.setVehicleNo(resultSet.getInt("vehicleNo"));
+                car.setVin(resultSet.getInt("vin"));
+                car.setBrand(resultSet.getString("brand"));
+                car.setModel(resultSet.getString("model"));
+                car.setColor(resultSet.getString("color"));
+                car.setSteelPrice(resultSet.getFloat("steelPrice"));
+                car.setRegistryPrice(resultSet.getInt("registryFee"));
+                car.setCo2Emission(resultSet.getInt("co2Emission"));
+                car.setAvailable(resultSet.getBoolean("available"));
+
+                Invoice invoice = new Invoice();
+                invoice.setLoanPeriodStart(resultSet.getDate("loanPeriodStart").toLocalDate());
+                invoice.setLoanPeriodEnd(resultSet.getDate("loanPeriodEnd").toLocalDate());
+
+                mapOfCars.put(car, invoice);
+            }
+        } catch(SQLException e) {
+            e.printStackTrace();
+        }
+        List<Car> listOfCars = new ArrayList<>(mapOfCars.keySet());
+        return listOfCars;
+    }
+
     // This is a midlertidig metode. Delete it when the real one is added
     public Car getCarByID(int vehicleNo) {
 
@@ -180,6 +240,40 @@ public class CarRepo {
 
     }
 
+    //TODO check autocommit
+    public void setDamaged(boolean b, int vehicleNo) {
+        String sql1 = "SELECT damaged FROM car WHERE vehicleNo = ? FOR UPDATE";
+        String sql2 = "UPDATE car SET damaged = ? WHERE vehicleNo = ?";
 
+        try (Connection con = dataSource.getConnection()) {
+            try {
+                con.setAutoCommit(false);
+                PreparedStatement ps1 = con.prepareStatement(sql1);
 
+                ps1.setInt(1, vehicleNo);
+                ResultSet rs = ps1.executeQuery();
+
+                if (!rs.next()) {
+                    throw new SQLException("Car not found " + vehicleNo);
+                }
+
+                PreparedStatement ps2 = con.prepareStatement(sql2);
+                ps2.setBoolean(1, b);
+                ps2.setInt(2, vehicleNo);
+
+                if (ps2.executeUpdate() == 0) throw new Exception("Failed to update " + vehicleNo);
+
+                con.commit();
+                con.setAutoCommit(true);
+
+            } catch (Exception e) {
+                con.rollback();
+                con.setAutoCommit(true);
+                e.printStackTrace();
+            }
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
 }

@@ -175,6 +175,21 @@ public class CarDamageRepo {
         return listOfComments;
     }
 
+    public boolean hasDamages(int vehicleNo) {
+        String sql = "SELECT 1 FROM carDamage WHERE vehicleNo = ? AND active = true";
+        try (Connection con = dataSource.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+            ps.setInt(1, vehicleNo);
+            try (ResultSet rs = ps.executeQuery()) {
+                return rs.next();
+            }
+
+        } catch (SQLException e) {
+            throw new IllegalStateException("Could not find car with vehicleNo: " + vehicleNo + " ", e);
+        }
+
+    }
+
     // Update
 
     // Delete
