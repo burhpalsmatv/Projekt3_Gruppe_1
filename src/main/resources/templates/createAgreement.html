@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="da" xmlns:th="https://www.thymeleaf.org">
 <head>
@@ -15,57 +16,118 @@
 
 <main>
     <div class="form-container">
+
         <h1>Opret lejeaftale</h1>
-        <div class="form-section" th:if="${session.userID != null} and ${session.role == 'admin'}">
+
+        <div class="form-section"
+             th:if="${session.userID != null and session.role == 'admin'}">
 
             <section class="agreement-panel" aria-labelledby="agreement-title">
-
 
                 <p class="error" th:if="${agreementError}" role="alert">
                     Lejeaftalen kunne ikke oprettes.
                 </p>
+
                 <p class="success" th:if="${agreementSuccess}" role="alert">
                     Lejeaftalen er blevet oprettet.
                 </p>
 
-                <form class="agreement-form" th:action="@{/createAgreement}" method="post">
+                <!-- FORMULAR TIL OPRETTELSE AF LEJEAFTALE -->
+                <form class="agreement-form"
+                      th:action="@{/postCreateAgreement}"
+                      method="post">
+
+                    <!-- VÆLG KUNDE -->
                     <div class="form-field">
-                        <label for="clientId">Lejer: </label>
+
+                        <label for="clientId">Lejer:</label>
+
                         <select id="clientId" name="clientId" required>
-                            <option value="" disabled selected>Vælg en kunde</option>
+
+                            <option value="" disabled selected>
+                                Vælg en kunde
+                            </option>
+
                             <option th:each="client : ${clients}"
                                     th:value="${client.clientId}"
                                     th:text="${client.firstName + ' ' + client.lastName}">
                                 Kundens navn
                             </option>
+
                         </select>
+
                     </div>
 
+                    <!-- VÆLG BIL -->
                     <div class="form-field">
-                        <label for="vehicleNo">Bil: </label>
+
+                        <label for="vehicleNo">Bil:</label>
+
                         <select id="vehicleNo" name="vehicleNo" required>
-                            <option value="" disabled selected>Vælg en bil</option>
+
+                            <option value="" disabled selected>
+                                Vælg en bil
+                            </option>
+
                             <option th:each="car : ${cars}"
                                     th:value="${car.vehicleNo}"
                                     th:text="${car.vin + ' ' + car.brand + ' ' + car.model + ' ' + car.color}">
                                 Bilens info
                             </option>
+
                         </select>
+
                     </div>
 
+                    <!-- STARTDATO -->
                     <div class="form-field">
-                        <label for="loanPeriodEnd">Slut på låneperiode: </label>
-                        <input id="loanPeriodEnd" name="loanPeriodEnd" type="date" required>
+
+                        <label for="loanPeriodStart">
+                            Start på låneperiode:
+                        </label>
+
+                        <input id="loanPeriodStart"
+                               name="loanPeriodStart"
+                               type="date"
+                               required>
+
                     </div>
 
-                    <div class="agreement-actions">
-                        <button class="cancelbutton" th:href="@{/index}">Annuller</button>
-                        <button class="button" type="submit">Gem</button>
+                    <!-- SLUTDATO -->
+                    <div class="form-field">
+
+                        <label for="loanPeriodEnd">
+                            Slut på låneperiode:
+                        </label>
+
+                        <input id="loanPeriodEnd"
+                               name="loanPeriodEnd"
+                               type="date"
+                               required>
+
                     </div>
+
+                    <!-- KNAPPER -->
+                    <div class="agreement-actions">
+
+                        <a class="cancelbutton" th:href="@{/agreements}">
+                            Annuller
+                        </a>
+
+                        <button class="button" type="submit">
+                            Gem
+                        </button>
+
+                    </div>
+
                 </form>
+
             </section>
+
         </div>
+
     </div>
 </main>
+
 </body>
 </html>

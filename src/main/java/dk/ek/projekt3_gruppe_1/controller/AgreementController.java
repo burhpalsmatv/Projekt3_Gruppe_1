@@ -2,6 +2,8 @@ package dk.ek.projekt3_gruppe_1.controller;
 
 import dk.ek.projekt3_gruppe_1.model.Agreement;
 import dk.ek.projekt3_gruppe_1.service.AgreementService;
+import dk.ek.projekt3_gruppe_1.service.CarService;
+import dk.ek.projekt3_gruppe_1.service.ClientService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -16,9 +18,17 @@ public class AgreementController {
     @Autowired
     private AgreementService agreementService;
 
+    @Autowired
+    private ClientService clientService;
+
+    @Autowired
+    private CarService carService;
+
     @GetMapping ("/agreements")
     public String showAgreements (Model model) {
         model.addAttribute("agreements", agreementService.getAllAgreements());
+        model.addAttribute("clients", clientService.getAllClients());
+        model.addAttribute("cars", carService.getCars("all"));
         model.addAttribute("module", "showAllAgreements");
         return "showAllAgreements";
     }
@@ -35,8 +45,17 @@ public class AgreementController {
         return "showAgreement";
     }
 
-    @PostMapping ("/postCreateAgreement")
-    public String postCreateAgreement (@ModelAttribute Agreement agreement){
+    @GetMapping("/createAgreement")
+    public String createAgreement(Model model) {
+
+        model.addAttribute("clients", clientService.getAllClients());
+        model.addAttribute("cars", carService.getCars("all"));
+
+        return "createAgreement";
+    }
+
+    @PostMapping("/postCreateAgreement")
+    public String postCreateAgreement(@ModelAttribute Agreement agreement) {
         agreementService.saveAgreement(agreement);
         return "redirect:/agreements";
     }
