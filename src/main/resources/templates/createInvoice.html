@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="da" xmlns:th="https://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Opret faktura</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+
+<body>
+
+<div th:replace = "~{fragments/header :: header}"></div>
+
+<main>
+
+    <div class="report-container">
+
+        <h1>Opret faktura</h1>
+
+        <div class="report-section">
+            <h2>Opret en ny faktura</h2>
+
+            <form th:action="@{/createInvoice}" method="post">
+                <div>
+                <select id="clientId" name="clientId" required>
+                    <option value="" disabled selected>Vælg kunde</option>
+                    <option th:each = "client : ${clients}"
+                            th:value = "${client.clientId}"
+                            th:text = "|${client.clientId} - ${client.lastName}|">
+                    </option>
+                </select>
+                </div>
+<br>
+                <div>
+                <select id="vehicleNo" name="vehicleNo" required onchange = "setVin(this)">
+                    <option value="" disabled selected>Vælg bil</option>
+                    <option th:each = "car : ${cars}"
+                            th:value = "${car.vehicleNo}"
+                            th:attr="data-vin=${car.vin}"
+                            th:text = "|${car.vehicleNo} - ${car.brand}|">
+                    </option>
+                </select>
+                </div>
+
+                <input type="hidden" id="vin" name="vin">
+
+                <div class="form-field">
+                    <label for="loanPeriodStart">Start på låneperiode: </label>
+                    <input id="loanPeriodStart" name="loanPeriodStart" type="date" required>
+                </div>
+
+                <div class="form-field">
+                    <label for="loanPeriodEnd">Slut på låneperiode: </label>
+                    <input id="loanPeriodEnd" name="loanPeriodEnd" type="date" required>
+                </div>
+
+                <button class="button" type="submit">
+                    Gem faktura
+                </button>
+
+            </form>
+        </div>
+    </div>
+</main>
+
+<!-- This code fills in the appropriate vin for the forms selected car -->
+<script>
+    function setVin(selectElement) {
+        let selectedOption = selectElement.options[selectElement.selectedIndex];
+        let vin = selectedOption.getAttribute('data-vin');
+        selectElement.form.querySelector('input[name=vin]').value = vin || '';
+    }
+</script>
+
+</body>
+</html>

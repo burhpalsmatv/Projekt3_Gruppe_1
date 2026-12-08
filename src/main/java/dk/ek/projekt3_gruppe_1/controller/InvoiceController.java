@@ -44,7 +44,7 @@ import java.time.format.DateTimeFormatter;
     public String createInvoice (@ModelAttribute Invoice invoice) {
         invoiceService.createInvoice(invoice);
 
-        return "redirect:/createInvoice";
+        return "redirect:/showAllConditionReports";
     }
 
     @GetMapping("/createAgreement")
