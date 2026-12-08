@@ -4,66 +4,203 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-    <title>Lejeaftaler</title>
+    <title> Lejeaftaler </title>
     <link rel="stylesheet" th:href="@{/style.css}">
 </head>
+
 <body>
 
-<div th:replace="~{fragments/header :: header}"></div>
+<div th:replace = "~{fragments/header :: header}"></div>
 
 <main>
-    <div class="agreement-container">
 
-        <h1>Lejeaftaler</h1>
+    <div class = "agreement-container">
 
-        <div class="agreement-section">
+        <h1> Lejeaftaler </h1>
 
-            <h2>Eksisterende lejeaftaler</h2>
+        <!-- OPRETTELSE AF NY LEJEAFTALE -->
+        <div class = "agreement-section">
 
-            <table class="agreement-table">
+            <h2> Opret ny lejeaftale </h2>
+
+            <!-- VÆLG KUNDE OG BIL -->
+            <form method = "get" th:action = "@{/getCreateAgreement}">
+
+                <!-- Vælg kunde -->
+                <label for = "clientId"> Vælg kunde: </label>
+
+                <select id = "clientId"
+                        name = "clientId"
+                        onchange = "this.form.submit()">
+
+                    <option value = ""> Vælg en kunde </option>
+
+                    <option th:each = "client : ${clientList}"
+                            th:value = "${client.clientId}"
+                            th:text = "${client.clientId + ' - ' + client.firstName + ' ' + client.lastName}"
+                            th:selected = "${selectedClient != null and selectedClient.clientId == client.clientId}">
+                    </option>
+
+                </select>
+
+                <!-- Vælg bil -->
+                <label for = "vehicleNo"> Vælg bil: </label>
+
+                <select id = "vehicleNo"
+                        name = "vehicleNo"
+                        onchange = "this.form.submit()">
+
+                    <option value = ""> Vælg en bil </option>
+
+                    <option th:each = "car : ${carList}"
+                            th:value = "${car.vehicleNo}"
+                            th:text = "${car.vehicleNo + ' - ' + car.brand + ' - ' + car.model}"
+                            th:selected = "${selectedCar != null and selectedCar.vehicleNo == car.vehicleNo}">
+                    </option>
+
+                </select>
+
+            </form>
+
+            <!-- VISNING AF VALGT KUNDE OG BIL -->
+            <div th:if = "${selectedClient != null and selectedCar != null}"
+                 class = "report-car-info">
+
+                <h3> Valgte oplysninger </h3>
+
+                <p>
+                    <strong> Kunde ID: </strong>
+                    <span th:text = "${selectedClient.clientId}"></span>
+                </p>
+
+                <p>
+                    <strong> Kundenavn: </strong>
+                    <span th:text = "${selectedClient.firstName + ' ' + selectedClient.lastName}"></span>
+                </p>
+
+                <p>
+                    <strong> Bilnummer: </strong>
+                    <span th:text = "${selectedCar.vehicleNo}"></span>
+                </p>
+
+                <p>
+                    <strong> Stelnummer: </strong>
+                    <span th:text = "${selectedCar.vin}"></span>
+                </p>
+
+                <p>
+                    <strong> Mærke: </strong>
+                    <span th:text = "${selectedCar.brand}"></span>
+                </p>
+
+                <p>
+                    <strong> Model: </strong>
+                    <span th:text = "${selectedCar.model}"></span>
+                </p>
+
+            </div>
+
+            <!-- GEM LEJEAFTALE -->
+            <form th:if = "${selectedClient != null and selectedCar != null}"
+                  th:action = "@{/postCreateAgreement}"
+                  method = "post">
+
+                <input type = "hidden"
+                       name = "clientId"
+                       th:value = "${selectedClient.clientId}">
+
+                <input type = "hidden"
+                       name = "vehicleNo"
+                       th:value = "${selectedCar.vehicleNo}">
+
+                <input type = "hidden"
+                       name = "vin"
+                       th:value = "${selectedCar.vin}">
+
+                <label for = "loanPeriodStart"> Startdato: </label>
+
+                <input type = "date"
+                       id = "loanPeriodStart"
+                       name = "loanPeriodStart"
+                       required>
+
+                <label for = "loanPeriodEnd"> Slutdato: </label>
+
+                <input type = "date"
+                       id = "loanPeriodEnd"
+                       name = "loanPeriodEnd"
+                       required>
+
+                <button type = "submit" class = "agreement-button">
+                    Opret lejeaftale
+                </button>
+
+            </form>
+
+            <p th:if = "${selectedClient == null or selectedCar == null}"
+               class = "agreement-no-data">
+                Vælg både en kunde og en bil for at oprette en lejeaftale.
+            </p>
+
+        </div>
+
+        <!-- OVERSIGT OVER EKSISTERENDE LEJEAFTALER -->
+        <div class = "agreement-section">
+
+            <h2> Eksisterende lejeaftaler </h2>
+
+            <table class = "agreement-table">
+
                 <thead>
                 <tr>
-                    <th>Aftale ID</th>
-                    <th>Kunde ID</th>
-                    <th>Bilnummer</th>
-                    <th>Stelnummer</th>
-                    <th>Startdato</th>
-                    <th>Slutdato</th>
-                    <th>Status</th>
-                    <th>Handling</th>
+                    <th> Aftale ID </th>
+                    <th> Kunde ID </th>
+                    <th> Bilnummer </th>
+                    <th> Stelnummer </th>
+                    <th> Startdato </th>
+                    <th> Slutdato </th>
+                    <th> Status </th>
+                    <th> Handling </th>
                 </tr>
                 </thead>
 
                 <tbody>
-                <tr th:each="agreement : ${agreements}">
-                    <td th:text="${agreement.agreementId}"></td>
-                    <td th:text="${agreement.clientId}"></td>
-                    <td th:text="${agreement.vehicleNo}"></td>
-                    <td th:text="${agreement.vin}"></td>
-                    <td th:text="${agreement.loanPeriodStart}"></td>
-                    <td th:text="${agreement.loanPeriodEnd}"></td>
+
+                <tr th:each = "agreement : ${agreements}">
+
+                    <td th:text = "${agreement.agreementId}"></td>
+                    <td th:text = "${agreement.clientId}"></td>
+                    <td th:text = "${agreement.vehicleNo}"></td>
+                    <td th:text = "${agreement.vin}"></td>
+                    <td th:text = "${agreement.loanPeriodStart}"></td>
+                    <td th:text = "${agreement.loanPeriodEnd}"></td>
 
                     <td>
-                        <span th:if="${agreement.active}">Aktiv</span>
-                        <span th:unless="${agreement.active}">Afsluttet</span>
+                        <span th:if = "${agreement.active}"> Aktiv </span>
+                        <span th:unless = "${agreement.active}"> Afsluttet </span>
                     </td>
 
                     <td>
-                        <a th:href="@{/agreements/{agreementId}(agreementId=${agreement.agreementId})}">
+                        <a th:href = "@{/agreements/{agreementId}(agreementId=${agreement.agreementId})}">
                             Åbn aftale
                         </a>
                     </td>
+
                 </tr>
+
                 </tbody>
+
             </table>
 
-            <p class="agreement-no-data"
-               th:if="${agreements == null or agreements.isEmpty()}">
+            <p th:if = "${agreements == null or agreements.isEmpty()}"
+               class = "agreement-no-data">
                 Der er ikke oprettet nogen lejeaftaler endnu.
             </p>
 
         </div>
+
     </div>
+
 </main>
 
 </body>
