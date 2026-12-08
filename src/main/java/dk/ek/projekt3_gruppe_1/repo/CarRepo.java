@@ -102,8 +102,9 @@ public class CarRepo {
         return listOfCars;
     }
 
-    public LinkedHashMap<Car, Invoice> mapOfCarByDate(String sorter) {
+    public List<Car> listOfCarByDate(String sorter) {
         LinkedHashMap<Car, Invoice> mapOfCars = new LinkedHashMap<>();
+
         String sorterResult = "";
 
         if (sorter == null) {
@@ -152,13 +153,12 @@ public class CarRepo {
                 invoice.setLoanPeriodEnd(resultSet.getDate("loanPeriodEnd").toLocalDate());
 
                 mapOfCars.put(car, invoice);
-
             }
-
         } catch(SQLException e) {
             e.printStackTrace();
         }
-        return mapOfCars;
+        List<Car> listOfCars = new ArrayList<>(mapOfCars.keySet());
+        return listOfCars;
     }
 
     // This is a midlertidig metode. Delete it when the real one is added

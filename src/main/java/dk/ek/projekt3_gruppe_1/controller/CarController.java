@@ -1,7 +1,6 @@
 package dk.ek.projekt3_gruppe_1.controller;
 
 import dk.ek.projekt3_gruppe_1.model.Car;
-import dk.ek.projekt3_gruppe_1.model.CarDamage;
 import dk.ek.projekt3_gruppe_1.service.CarDamageService;
 import dk.ek.projekt3_gruppe_1.service.CarService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -55,7 +54,7 @@ public class CarController {
             sorter = "default";
         }
 
-        model.addAttribute("carList", carService.sortedCarsMapByDate(sorter));
+        model.addAttribute("carList", carService.sortedCarsListByDate(sorter));
         model.addAttribute("sorter", sorter);
 
         return "showCars";
