@@ -106,6 +106,7 @@ CREATE TABLE agreement (
     vin INT NOT NULL,
     loanPeriodStart DATE NOT NULL,
     loanPeriodEnd DATE NOT NULL,
+    isActive BOOLEAN DEFAULT TRUE,
 
     CONSTRAINT fk_agreement_client
       FOREIGN KEY (clientId)

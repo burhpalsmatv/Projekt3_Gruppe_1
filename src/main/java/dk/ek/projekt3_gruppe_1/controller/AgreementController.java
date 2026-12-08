@@ -1,4 +1,56 @@
 package dk.ek.projekt3_gruppe_1.controller;
 
+import dk.ek.projekt3_gruppe_1.model.Agreement;
+import dk.ek.projekt3_gruppe_1.service.AgreementService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+
+@Controller
 public class AgreementController {
+
+    @Autowired
+    private AgreementService agreementService;
+
+    @GetMapping ("/agreements")
+    public String showAgreements (Model model) {
+        model.addAttribute("agreements", agreementService.getAllAgreements());
+        return "showAllAgreements";
+    }
+
+    @GetMapping ("/agreements/{agreementId}")
+    public String showAgreement (@PathVariable int agreementId, Model model) {
+        Agreement agreement = agreementService.getAgreementById(agreementId);
+
+        if (agreement == null){
+            return "redirect:/agreements";
+        }
+
+        model.addAttribute("agreement", agreement);
+        return "showAgreement";
+    }
+
+    @PostMapping ("/postCreateAgreement")
+    public String postCreateAgreement (@ModelAttribute Agreement agreement){
+        agreementService.saveAgreement(agreement);
+        return "redirect:/agreements";
+    }
+
+    @PostMapping ("/postUpdateAgreement")
+    public String postUpdateAgreement (@ModelAttribute Agreement agreement) {
+        agreementService.updateAgreement(agreement);
+        return "redirect:/agreements";
+    }
+
+    @PostMapping ("/deleteAgreement/{agreementId}")
+    public String deleteAgreement (@PathVariable int agreementId) {
+        agreementService.deleteAgreement(agreementId);
+        return "redirect:/agreements";
+    }
+
+
 }
