@@ -1,10 +1,78 @@
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="da" xmlns:th="https://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>Title</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Lejeaftale</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
 </head>
 <body>
+
+<div th:replace="~{fragments/header :: header}"></div>
+
+<main>
+    <div class="agreement-container">
+
+        <h1>Lejeaftale</h1>
+
+        <div class="agreement-section">
+
+            <h2>Aftaleoplysninger</h2>
+
+            <form th:action="@{/postUpdateAgreement}"
+                  th:object="${agreement}"
+                  method="post">
+
+                <input type="hidden" th:field="*{agreementId}">
+
+                <label for="clientId">Kunde ID:</label>
+                <input type="number" id="clientId" th:field="*{clientId}" required>
+
+                <label for="vehicleNo">Bilnummer:</label>
+                <input type="number" id="vehicleNo" th:field="*{vehicleNo}" required>
+
+                <label for="vin">Stelnummer:</label>
+                <input type="number" id="vin" th:field="*{vin}" required>
+
+                <label for="loanPeriodStart">Startdato:</label>
+                <input type="date" id="loanPeriodStart" th:field="*{loanPeriodStart}" required>
+
+                <label for="loanPeriodEnd">Slutdato:</label>
+                <input type="date" id="loanPeriodEnd" th:field="*{loanPeriodEnd}" required>
+
+                <label>
+                    <input type="checkbox" th:field="*{active}">
+                    Aktiv lejeaftale
+                </label>
+
+                <button type="submit" class="agreement-button">
+                    Gem ændringer
+                </button>
+
+            </form>
+
+        </div>
+
+        <div class="agreement-section">
+
+            <h2>Slet lejeaftale</h2>
+
+            <form th:action="@{/deleteAgreement/{agreementId}(agreementId=${agreement.agreementId})}"
+                  method="post">
+
+                <button type="submit" class="cancelbutton">
+                    Slet lejeaftale
+                </button>
+
+            </form>
+
+        </div>
+
+        <a th:href="@{/agreements}">Tilbage til alle lejeaftaler</a>
+
+    </div>
+</main>
 
 </body>
 </html>

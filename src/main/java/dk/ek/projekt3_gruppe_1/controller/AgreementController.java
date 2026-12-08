@@ -19,6 +19,7 @@ public class AgreementController {
     @GetMapping ("/agreements")
     public String showAgreements (Model model) {
         model.addAttribute("agreements", agreementService.getAllAgreements());
+        model.addAttribute("module", "showAllAgreements");
         return "showAllAgreements";
     }
 

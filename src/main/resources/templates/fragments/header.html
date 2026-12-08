@@ -22,23 +22,23 @@
                 </li>
 
                 <li th:classappend="${module == 'showAllCars' ? 'active' : ''}">
-                    <a th:href="@{/showAllCars}">Vis Biler</a>
+                    <a th:href="@{/showAllCars}">Biler</a>
                 </li>
 
                 <li th:classappend="${module == 'skadeogudbedring' ? 'active' : ''}">
                     <a th:href="@{/skadeogudbedring}">Skade og Udbedring</a>
                 </li>
 
-                <li th:classappend="${module == 'showAllAgreements' ? 'active' : ''}">
+                <li th:classappend="${module == 'showAllConditionReports' ? 'active' : ''}">
                     <a th:href="@{/showAllConditionReports}">Tilsynsrapporter</a>
                 </li>
 
-                <li th:classappend="${module == 'createAgreement' ? 'active' : ''}">
-                    <a th:if="${session.userID != null} and ${session.role == 'admin'}" th:href="@{/createAgreement}">Ny aftale</a>
+                <li th:classappend="${module == 'showAllAgreements' ? 'active' : ''}">
+                    <a th:href="@{/agreements}">Lejeaftaler</a>
                 </li>
 
                 <li th:classappend="${module == 'showDamageTypes' ? 'active' : ''}">
-                    <a th:if="${session.userID != null} and ${session.role == 'admin'}" th:href="@{/showDamageTypes}">Vis skader</a>
+                    <a th:if="${session.userID != null} and ${session.role == 'admin'}" th:href="@{/showDamageTypes}">Skadetyper</a>
                 </li>
 
                 <li th:classappend="${module == 'Logout' ? 'active' : ''}">

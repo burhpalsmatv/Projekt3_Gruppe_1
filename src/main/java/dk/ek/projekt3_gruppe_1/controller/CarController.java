@@ -1,7 +1,6 @@
 package dk.ek.projekt3_gruppe_1.controller;
 
 import dk.ek.projekt3_gruppe_1.model.Car;
-import dk.ek.projekt3_gruppe_1.model.CarDamage;
 import dk.ek.projekt3_gruppe_1.service.CarDamageService;
 import dk.ek.projekt3_gruppe_1.service.CarService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -34,6 +33,7 @@ public class CarController {
     @GetMapping ("/showAllCars")
     public String showAllCars(Model model){
         model.addAttribute("carList", carService.getCars("all"));
+        model.addAttribute("module", "showAllCars");
         return "showAllCars";
         // Model model bruges til at sende informationer fra controller til HTML siden
 
@@ -46,7 +46,6 @@ public class CarController {
 
         model.addAttribute("car", carService.getCarByID(vehicleNo));
         model.addAttribute("carDamageList", carDamageService.getCarDamagesByVehicleNo(vehicleNo));
-
         return "showCar";
     }
 
@@ -66,7 +65,6 @@ public class CarController {
 
         model.addAttribute("carList", carService.sortedCarsListByDate(sorter));
         model.addAttribute("sorter", sorter);
-
         return "showAllCars";
     }
 
@@ -96,7 +94,6 @@ public class CarController {
 
         model.addAttribute("carList", carService.getCars(filter));
         model.addAttribute("filter", filter); // Så den husker hvilket filter den stod på i HTML siden.
-
         return "skadeogudbedring";
     }
 }
