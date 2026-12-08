@@ -106,8 +106,6 @@ public class CarRepo {
 
     public LinkedHashMap<Car, Invoice> mapOfCarByDate(String sorter) {
         LinkedHashMap<Car, Invoice> mapOfCars = new LinkedHashMap<>();
-
-
         String sorterResult = "";
 
         if (sorter == null) {
