@@ -40,6 +40,7 @@ public class ConditionReportController {
         model.addAttribute("reports", conditionReportService.getAllConditionReports());
         model.addAttribute("carList", carService.getCars("all"));
         model.addAttribute("invoices", invoiceService.getAllInvoices());
+        model.addAttribute("module", "showAllConditionReports");
         return "showAllConditionReports";
     }
 
