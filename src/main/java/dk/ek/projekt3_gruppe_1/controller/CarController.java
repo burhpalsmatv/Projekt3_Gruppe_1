@@ -67,7 +67,7 @@ public class CarController {
         model.addAttribute("carList", carService.sortedCarsListByDate(sorter));
         model.addAttribute("sorter", sorter);
 
-        return "showCars";
+        return "showAllCars";
     }
 
     // Update

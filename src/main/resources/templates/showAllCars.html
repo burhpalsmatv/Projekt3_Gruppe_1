@@ -14,7 +14,7 @@
 </header>
 
 <div class="form-container"> <!-- "Vis biler" -->
-    <h1>Biler xDDD</h1>
+    <h1>Biler</h1>
 
     <div class="form-section">
         <table class="report-table">
@@ -27,6 +27,8 @@
                 <th>Farve</th>
                 <th>Ledighedsstatus</th>
                 <th>Skade</th>
+                <th>Link</th>
+
             </tr>
             </thead>
 
@@ -34,15 +36,16 @@
             <tr th:each="car : ${carList}">
                 <td th:text="${car.vin}"></td>
                 <td th:text="${car.brand}"></td>
+                <td th:text="${car.model}"></td>
                 <td th:text="${car.color}"></td>
                 <td th:text="${car.available}"></td>
                 <td th:text="${car.damaged}"></td>
 
+
                 <td>
-                    <form th:action="@{/showCar(vehicleNo=${car.vehicleNo})}" method="post">
-                        <input type="hidden" name="vehicleNo" th:value="${car.vehicleNo}">
-                        <button class="button" type="submit">Vis</button>
-                    </form>
+                    <a class="button" th:href="@{/showCar(vehicleNo=${car.vehicleNo})}">
+                        vis
+                    </a>
                 </td>
             </tr>
             </tbody>
