@@ -2,6 +2,7 @@ package dk.ek.projekt3_gruppe_1.model;
 
 import java.sql.Date;
 import java.time.LocalDate;
+import java.time.Period;
 
 public class Invoice {
     private int invoiceId;
@@ -63,6 +64,11 @@ public class Invoice {
 
     public LocalDate getLoanPeriodEnd() {
         return loanPeriodEnd;
+    }
+
+    public int getLoanPeriodInDays() {
+        Period result = Period.between(getLoanPeriodStart(), getLoanPeriodEnd());
+        return result.getDays();
     }
 
     // Setters

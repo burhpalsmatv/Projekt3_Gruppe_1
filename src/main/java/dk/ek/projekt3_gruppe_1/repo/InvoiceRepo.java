@@ -1,12 +1,14 @@
 package dk.ek.projekt3_gruppe_1.repo;
 
 import dk.ek.projekt3_gruppe_1.model.Car;
+import dk.ek.projekt3_gruppe_1.model.ConditionReport;
 import dk.ek.projekt3_gruppe_1.model.Invoice;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 
 import javax.sql.DataSource;
 import java.sql.*;
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -41,7 +43,7 @@ public class InvoiceRepo {
     }
 
     // Read
-    public List<Invoice> getAllInvoice() {
+    public List<Invoice> getAllInvoices() {
         List<Invoice> listOfInvoices = new ArrayList<>();
         String sql = "SELECT * FROM INVOICE";
 
@@ -59,11 +61,46 @@ public class InvoiceRepo {
                 invoice.setMileage(resultSet.getFloat("mileage"));
                 invoice.setSum(resultSet.getFloat("sum"));
                 invoice.setPaid(resultSet.getBoolean("isPaid"));
+
+                listOfInvoices.add(invoice);
                 }
             } catch (SQLException e) {
                 throw new RuntimeException();
             }
         return listOfInvoices;
+    }
+
+
+    public Invoice getInvoiceById(int invoiceId) {
+        String sql = "SELECT * FROM invoice WHERE invoiceId = ?";
+
+        try (Connection con = dataSource.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+
+            ps.setInt(1, invoiceId);
+
+            try (ResultSet resultSet = ps.executeQuery()) {
+                if (resultSet.next()) {
+                    Invoice invoice = new Invoice();
+
+                    invoice.setInvoiceId(resultSet.getInt("conditionRepId"));
+                    invoice.setClientId(resultSet.getInt("clientId"));
+                    invoice.setVehicleNo(resultSet.getInt("vehicleNo"));
+                    invoice.setVin(resultSet.getInt("vin"));
+                    invoice.setLoanPeriodStart(resultSet.getDate("loanPeriodStart").toLocalDate());
+                    invoice.setLoanPeriodEnd(resultSet.getDate("loanPeriodEnd").toLocalDate());
+                    invoice.setMileage(resultSet.getFloat("mileage"));
+                    invoice.setSum(resultSet.getFloat("sum"));
+                    invoice.setPaid(resultSet.getBoolean("isPaid"));
+
+                    return invoice;
+                }
+            }
+
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+        return null;
     }
 
     // Update

@@ -81,6 +81,15 @@ import java.time.format.DateTimeFormatter;
     }
 
     // Read
+    @GetMapping ("/showInvoice")
+    public String showInvoice(
+            @RequestParam int invoiceId,
+            Model model) {
+        model.addAttribute("invoice", invoiceService.getInvoiceById(invoiceId));
+
+        return "showinvoice";
+    }
+
 
     // Update
 
