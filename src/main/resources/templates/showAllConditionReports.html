@@ -224,14 +224,16 @@
 
             <h2> Fakturaer </h2>
 
+            <a href="/createInvoice">Opret faktura</a>
+
             <table class = "report-table">
 
                 <thead>
                 <tr>
                     <th> Faktura ID </th>
                     <th> Kunde ID </th>
-                    <th> Bilnummer </th>
-                    <th> Udlejningsperiode </th>
+                    <th> Stelnummer </th>
+                    <th> Lejeperiode i dage </th>
                     <th> Betalingsstatus </th>
                 </tr>
                 </thead>
@@ -240,7 +242,7 @@
                 <tr th:each = "invoice : ${invoices}">
                     <td th:text = "${invoice.invoiceId}"></td>
                     <td th:text = "${invoice.clientId}"></td>
-                    <td th:text = "${invoice.vehicleNo}"></td>
+                    <td th:text = "${invoice.vin}"></td>
                     <td th:text = "${invoice.loanPeriodInDays}"></td>
                     <td th:text="${invoice.isPaid} ? 'Betalt' : 'Ikke betalt'"></td>
 
