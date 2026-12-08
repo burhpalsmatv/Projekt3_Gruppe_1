@@ -58,6 +58,18 @@ public class CarController {
         return "redirect:/showCar?vehicleNo=" + vehicleNo;
     }
 
+    @GetMapping("/sortCars")
+    public String sortCars(@RequestParam(required = false) String sorter, Model model) {
+        if(sorter == null) {
+            sorter = "default";
+        }
+
+        model.addAttribute("carList", carService.sortedCarsListByDate(sorter));
+        model.addAttribute("sorter", sorter);
+
+        return "showCars";
+    }
+
     // Update
     @PostMapping ("/editCar")
     public String editCar(@ModelAttribute Car car){
