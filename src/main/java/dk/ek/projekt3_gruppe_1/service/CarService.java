@@ -43,4 +43,7 @@ public class CarService {
         carRepo.deleteCar(vehicleNo);
     }
 
+    public void setDamagedStatus(boolean b, int vehicleNo) {
+        carRepo.setDamaged(b, vehicleNo);
+    }
 }
