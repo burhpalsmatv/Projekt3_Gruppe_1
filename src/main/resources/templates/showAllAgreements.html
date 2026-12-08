@@ -1,10 +1,70 @@
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="da" xmlns:th="https://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>Title</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Lejeaftaler</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
 </head>
 <body>
+
+<div th:replace="~{fragments/header :: header}"></div>
+
+<main>
+    <div class="agreement-container">
+
+        <h1>Lejeaftaler</h1>
+
+        <div class="agreement-section">
+
+            <h2>Eksisterende lejeaftaler</h2>
+
+            <table class="agreement-table">
+                <thead>
+                <tr>
+                    <th>Aftale ID</th>
+                    <th>Kunde ID</th>
+                    <th>Bilnummer</th>
+                    <th>Stelnummer</th>
+                    <th>Startdato</th>
+                    <th>Slutdato</th>
+                    <th>Status</th>
+                    <th>Handling</th>
+                </tr>
+                </thead>
+
+                <tbody>
+                <tr th:each="agreement : ${agreements}">
+                    <td th:text="${agreement.agreementId}"></td>
+                    <td th:text="${agreement.clientId}"></td>
+                    <td th:text="${agreement.vehicleNo}"></td>
+                    <td th:text="${agreement.vin}"></td>
+                    <td th:text="${agreement.loanPeriodStart}"></td>
+                    <td th:text="${agreement.loanPeriodEnd}"></td>
+
+                    <td>
+                        <span th:if="${agreement.active}">Aktiv</span>
+                        <span th:unless="${agreement.active}">Afsluttet</span>
+                    </td>
+
+                    <td>
+                        <a th:href="@{/agreements/{agreementId}(agreementId=${agreement.agreementId})}">
+                            Åbn aftale
+                        </a>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+
+            <p class="agreement-no-data"
+               th:if="${agreements == null or agreements.isEmpty()}">
+                Der er ikke oprettet nogen lejeaftaler endnu.
+            </p>
+
+        </div>
+    </div>
+</main>
 
 </body>
 </html>

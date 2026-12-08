@@ -35,12 +35,11 @@ public class ConditionReportController {
     DamageService damageService;
 
     @GetMapping ("/showAllConditionReports")
-    public String showConditionReports(Model model) {
+    public String showAllConditionReports(Model model) {
 
         model.addAttribute("reports", conditionReportService.getAllConditionReports());
         model.addAttribute("carList", carService.getCars("all"));
         model.addAttribute("invoices", invoiceService.getAllInvoices());
-
         return "showAllConditionReports";
     }
 
