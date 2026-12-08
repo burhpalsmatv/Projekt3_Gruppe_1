@@ -1,6 +1,7 @@
 package dk.ek.projekt3_gruppe_1.controller;
 
 import dk.ek.projekt3_gruppe_1.model.Car;
+import dk.ek.projekt3_gruppe_1.model.CarDamage;
 import dk.ek.projekt3_gruppe_1.service.CarDamageService;
 import dk.ek.projekt3_gruppe_1.service.CarService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -55,6 +56,18 @@ public class CarController {
                                       @RequestParam int damageId) {
         carDamageService.deactivateCarDamage(vehicleNo, conditionReportId, damageId);
         return "redirect:/showCar?vehicleNo=" + vehicleNo;
+    }
+
+    @GetMapping("/sortCars")
+    public String sortCars(@RequestParam(required = false) String sorter, Model model) {
+        if(sorter == null) {
+            sorter = "default";
+        }
+
+        model.addAttribute("carList", carService.sortedCarsListByDate(sorter));
+        model.addAttribute("sorter", sorter);
+
+        return "showCars";
     }
 
     @GetMapping("/sortCars")
