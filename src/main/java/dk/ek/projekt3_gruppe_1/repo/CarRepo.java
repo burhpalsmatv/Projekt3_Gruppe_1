@@ -4,6 +4,7 @@ import dk.ek.projekt3_gruppe_1.model.Car;
 import dk.ek.projekt3_gruppe_1.model.Invoice;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
 
 import javax.sql.DataSource;
 import java.sql.Connection;
@@ -239,6 +240,40 @@ public class CarRepo {
 
     }
 
+    //TODO check autocommit
+    public void setDamaged(boolean b, int vehicleNo) {
+        String sql1 = "SELECT damaged FROM car WHERE vehicleNo = ? FOR UPDATE";
+        String sql2 = "UPDATE car SET damaged = ? WHERE vehicleNo = ?";
 
+        try (Connection con = dataSource.getConnection()) {
+            try {
+                con.setAutoCommit(false);
+                PreparedStatement ps1 = con.prepareStatement(sql1);
 
+                ps1.setInt(1, vehicleNo);
+                ResultSet rs = ps1.executeQuery();
+
+                if (!rs.next()) {
+                    throw new SQLException("Car not found " + vehicleNo);
+                }
+
+                PreparedStatement ps2 = con.prepareStatement(sql2);
+                ps2.setBoolean(1, b);
+                ps2.setInt(2, vehicleNo);
+
+                if (ps2.executeUpdate() == 0) throw new Exception("Failed to update " + vehicleNo);
+
+                con.commit();
+                con.setAutoCommit(true);
+
+            } catch (Exception e) {
+                con.rollback();
+                con.setAutoCommit(true);
+                e.printStackTrace();
+            }
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
 }
