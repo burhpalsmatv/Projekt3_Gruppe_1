@@ -15,6 +15,7 @@ public class AgreementService {
 
     public void saveAgreement(Agreement agreement) {
         validateAgreement(agreement);
+        agreement.setActive(true);
         agreementRepo.saveAgreement(agreement);
     }
 
