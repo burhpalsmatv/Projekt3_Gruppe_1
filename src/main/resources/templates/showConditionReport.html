@@ -55,8 +55,10 @@
           <br>
           Skadetype: <span th:text = "${damage.title}"> </span>
           <br>
-          Kommentar: <span th:if="${damage.damageId == 6}"
-                           th:text="Kommentar ${customDamageComment}"> </span>
+        <span th:if="${damage.damageId == 6}">
+            Kommentar: <span th:text="${customDamageComment}"></span>
+          <br>
+        </span>
         </p>
           </div>
 
