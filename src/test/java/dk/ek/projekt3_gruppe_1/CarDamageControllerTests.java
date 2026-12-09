@@ -1,125 +1,66 @@
 package dk.ek.projekt3_gruppe_1;
 
-import dk.ek.projekt3_gruppe_1.controller.CarController;
 import dk.ek.projekt3_gruppe_1.controller.CarDamageController;
-import dk.ek.projekt3_gruppe_1.model.Car;
-import dk.ek.projekt3_gruppe_1.model.Client;
-import dk.ek.projekt3_gruppe_1.model.ConditionReport;
-import dk.ek.projekt3_gruppe_1.model.Invoice;
-import dk.ek.projekt3_gruppe_1.service.*;
+import dk.ek.projekt3_gruppe_1.model.CarDamage;
+import dk.ek.projekt3_gruppe_1.repo.CarDamageRepo;
+import dk.ek.projekt3_gruppe_1.repo.CarRepo;
+import dk.ek.projekt3_gruppe_1.service.CarDamageService;
+import dk.ek.projekt3_gruppe_1.service.CarService;
 import org.junit.jupiter.api.Test;
-import org.mockito.Mock;
+import org.mockito.ArgumentCaptor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
+import org.springframework.context.annotation.Import;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 
-import java.time.LocalDate;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.List;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.redirectedUrl;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
-import static org.mockito.Mockito.*;
-import static org.hamcrest.Matchers.*;
-import static org.hamcrest.Matchers.is;
-import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.model;
-
-
-@WebMvcTest({CarDamageController.class, CarController.class})
-public class CarDamageControllerTests {
+@WebMvcTest(CarDamageController.class)
+@Import({CarDamageService.class, CarService.class})
+class CarDamageControllerTests {
 
     @Autowired
     private MockMvc mockMvc;
 
     @MockitoBean
-    private CarService carService;
-    @MockitoBean
-    private InvoiceService invoiceService;
-    @MockitoBean
-    ClientService clientService;
-    @MockitoBean
-    CarDamageService carDamageService;
+    private CarDamageRepo carDamageRepo;
 
     @MockitoBean
-    ConditionReportService conditionReportService;
-
+    private CarRepo carRepo;
 
     @Test
-    public void addDamagesToConditionReport() throws Exception {
-        Client cl1 = new Client(3, "emmasaul@gmail.com", "Emma", "Saul", "hamstervej 69 2980 kokkedal", "123456789", "0803044424");
-        Client cl2 = new Client(6, "pulleyboy@yopmail.com", "Pulley", "Boy", "trækkerdrengenshjørne 69, 9990 skagen", "06942067", "0604206767");
+    void addingDamageToCarSavesDamageAndMarksCarAsDamaged() throws Exception {
+        int vehicleNo = 5;
+        int conditionReportId = 12;
+        int damageId = 1;
+        when(carDamageRepo.hasDamages(vehicleNo)).thenReturn(true);
 
-        Car c1 = new Car(5, 69, "Morgan Motors",
-                "Supersport 400", "Galaxy Blue",
-                4206967.0F, 69000.0F, 500.0F, true, false);
-
-        Car c2 = new Car(6, 70, "Ford",
-                "Shelby Mustang", "Void Black",
-                1000000.0F, 4500.0F, 230.0F, true, false);
-
-        Invoice i1 = new Invoice(4, 3, 6, 70, LocalDate.of(2025, 12, 24), LocalDate.of(2027, 12, 24), 8000, 1000000, true);
-        Invoice i2 = new Invoice(45, 6, 5, 69, LocalDate.of(2025, 06, 20), LocalDate.of(2028, 06, 20), 10000, 250000, false);
-
-        ConditionReport cr1 = new ConditionReport(6, 2, c1.getVehicleNo(), 70, false);
-        ConditionReport cr2 = new ConditionReport(3, 1, c2.getVehicleNo(), 69, false);
-
-        when(carService.getCars("all"))
-                .thenReturn(Arrays.asList(c1, c2));
-
-        when(clientService.getAllClients()).
-                thenReturn(Arrays.asList(cl1, cl2));
-
-        when(invoiceService.getAllInvoices())
-                .thenReturn(Arrays.asList(i1, i2));
-
-        when(conditionReportService.getAllConditionReports())
-                .thenReturn(Arrays.asList(cr1,cr2));
-
-        carDamageService.addDamagesToConditionReport(c1.getVehicleNo(), cr1.getConditionRepId(), List.of(1), "", true);
-        carDamageService.addDamagesToConditionReport(c2.getVehicleNo(), cr2.getConditionRepId(), List.of(1), "", false);
-        System.out.println(c1.isDamaged());
-
-        mockMvc.perform(get("/showAllCars"))
-                .andExpect(status().isOk())
-                .andExpect(view().name("showAllCars"))
-                .andExpect(model().attribute("carList", hasSize(2)))
-
-                .andExpect(model().attribute("carList", hasItem(
-                        allOf(
-                                hasProperty("vehicleNo", is(5)),
-                                hasProperty("vin", is(69)),
-                                hasProperty("brand", is("Morgan Motors")),
-                                hasProperty("model", is("Supersport 400")),
-                                hasProperty("color", is("Galaxy Blue")),
-                                hasProperty("steelPrice", is(4206967.0F)),
-                                hasProperty("registryPrice", is(69000.0F)),
-                                hasProperty("co2Emission", is(500.0F)),
-                                hasProperty("available", is(true)),
-                                hasProperty("damaged", is(true))
-                        )
-                )))
-
-                .andExpect(model().attribute("carList", hasItem(
-                        allOf(
-                                hasProperty("vehicleNo", is(6)),
-                                hasProperty("vin", is(70)),
-                                hasProperty("brand", is("Ford")),
-                                hasProperty("model", is("Shelby Mustang")),
-                                hasProperty("color", is("Void Black")),
-                                hasProperty("steelPrice", is(1000000.0F)),
-                                hasProperty("registryPrice", is(4500.0F)),
-                                hasProperty("co2Emission", is(230.0F)),
-                                hasProperty("available", is(true)),
-                                hasProperty("damaged", is(true))
-                        )
-                )));
+        // post request that submits/adds an entry in the cardamage table 
+        mockMvc.perform(post("/addDamages")
+                        .param("vehicleNo", String.valueOf(vehicleNo))
+                        .param("conditionReportId", String.valueOf(conditionReportId))
+                        .param("listOfAddedDamagesById", String.valueOf(damageId))
+                        .param("listOfComments", ""))
+                .andExpect(redirectedUrl("/conditionReport"));
 
 
-        verify(carService, times(1)).getCars("all");
-        verifyNoMoreInteractions(carService);
+        //capture the entry 
+        ArgumentCaptor<CarDamage> damageCaptor = ArgumentCaptor.forClass(CarDamage.class);
+        verify(carDamageRepo).saveCarDamage(damageCaptor.capture());
+        //retrieve the entry
+        CarDamage savedDamage = damageCaptor.getValue();
+        //evaluate entry
+        assertEquals(vehicleNo, savedDamage.getVehicleNo());
+        assertEquals(conditionReportId, savedDamage.getConditionReportId());
+        assertEquals(damageId, savedDamage.getDamageId());
+        assertTrue(savedDamage.getActive());
+        verify(carRepo).setDamaged(true, vehicleNo);
     }
-
 }
