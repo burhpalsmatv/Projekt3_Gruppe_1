@@ -50,16 +50,16 @@ public class CarControllerTests {
         Client cl1 = new Client(3, "emmasaul@gmail.com", "Emma", "Saul", "hamstervej 69 2980 kokkedal", "123456789", "0803044424");
         Client cl2 = new Client(6, "pulleyboy@yopmail.com", "Pulley", "Boy", "trækkerdrengenshjørne 69, 9990 skagen", "06942067", "0604206767");
 
-        Car c3 = new Car(5, 69, "Morgan Motors",
+        Car c3 = new Car(69, "Morgan Motors",
                 "Supersport 400", "Galaxy Blue",
                 4206967.0F, 69000.0F, 500.0F, true, false);
 
-        Car c4 = new Car(6, 70, "Ford",
+        Car c4 = new Car(70, "Ford",
                 "Shelby Mustang", "Void Black",
                 1000000.0F, 4500.0F, 230.0F, true, false);
 
-        Invoice i1 = new Invoice(4, 3, 6, 70, LocalDate.of(2025, 12, 24), LocalDate.of(2027, 12, 24), 8000, 1000000, true);
-        Invoice i2 = new Invoice(45, 6, 5, 69, LocalDate.of(2025, 06, 20), LocalDate.of(2028, 06, 20), 10000, 250000, false);
+        Invoice i1 = new Invoice(4, 3, 70, LocalDate.of(2025, 12, 24), LocalDate.of(2027, 12, 24), 8000, 1000000, true);
+        Invoice i2 = new Invoice(45, 6, 69, LocalDate.of(2025, 06, 20), LocalDate.of(2028, 06, 20), 10000, 250000, false);
 
         when(carService.sortedCarsListByDate("ascendingByPeriodEnd"))
                 .thenReturn(Arrays.asList(c3, c4));
@@ -77,7 +77,6 @@ public class CarControllerTests {
 
                 .andExpect(model().attribute("carList", hasItem(
                         allOf(
-                                hasProperty("vehicleNo", is(5)),
                                 hasProperty("vin", is(69)),
                                 hasProperty("brand", is("Morgan Motors")),
                                 hasProperty("model", is("Supersport 400")),
@@ -92,7 +91,6 @@ public class CarControllerTests {
 
                 .andExpect(model().attribute("carList", hasItem(
                         allOf(
-                                hasProperty("vehicleNo", is(6)),
                                 hasProperty("vin", is(70)),
                                 hasProperty("brand", is("Ford")),
                                 hasProperty("model", is("Shelby Mustang")),
@@ -113,11 +111,11 @@ public class CarControllerTests {
     @Test
     public void findAllCars() throws Exception {
 
-        Car c1 = new Car(5, 69, "Morgan Motors",
+        Car c1 = new Car(69, "Morgan Motors",
                 "Supersport 400", "Galaxy Blue",
                 4206967.0F, 69000.0F, 500.0F, true, false);
 
-        Car c2 = new Car(6, 70, "Ford",
+        Car c2 = new Car(70, "Ford",
                 "Shelby Mustang", "Void Black",
                 1000000.0F, 4500.0F, 230.0F, true, false);
 

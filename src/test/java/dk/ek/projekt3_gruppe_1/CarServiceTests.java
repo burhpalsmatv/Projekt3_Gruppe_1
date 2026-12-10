@@ -27,7 +27,7 @@ public class CarServiceTests {
     @Test
     void saveCar(){
         //ACT
-        Car car = new Car(5, 69, "Morgan Motors", "Supersport 400", "Galaxy Blue", 4206967, 69000, 500, true, false);
+        Car car = new Car(5, "Morgan Motors", "Supersport 400", "Galaxy Blue", 4206967, 69000, 500, true, false);
         carService.createCar(car);
         when(carRepo.getCarByID(5)).thenReturn(car);
 
