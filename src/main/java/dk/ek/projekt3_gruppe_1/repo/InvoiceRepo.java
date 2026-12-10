@@ -1,9 +1,6 @@
 package dk.ek.projekt3_gruppe_1.repo;
 
-import dk.ek.projekt3_gruppe_1.model.Car;
-import dk.ek.projekt3_gruppe_1.model.Client;
-import dk.ek.projekt3_gruppe_1.model.ConditionReport;
-import dk.ek.projekt3_gruppe_1.model.Invoice;
+import dk.ek.projekt3_gruppe_1.model.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 
@@ -22,7 +19,7 @@ public class InvoiceRepo {
     // Create
     public void saveInvoice(Invoice invoice) {
         String sql = "INSERT INTO invoice(clientId, vin, loanPeriodStart, loanPeriodEnd, mileage, sum, isPaid)"
-                + "VALUES(?, ?, ?, ?, ?, ?, ?)";
+                + "VALUES (?, ?, ?, ?, ?, ?, ?)";
         try(Connection con = dataSource.getConnection();
             PreparedStatement statement = con.prepareStatement(sql)) {
 
@@ -103,6 +100,20 @@ public class InvoiceRepo {
     }
 
     // Update
+
+    public void updateInvoicePaid (Invoice invoice) {
+        String sql = "UPDATE invoice SET isPaid = ? WHERE invoiceId = ?";
+        try (Connection con = dataSource.getConnection();
+             PreparedStatement statement = con.prepareStatement(sql)) {
+
+            statement.setBoolean(1, invoice.isPaid());
+            statement.setInt(2, invoice.getInvoiceId());
+            statement.executeUpdate();
+
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+    }
 
     // Delete
     public void deleteInvoice(int invoiceId) {

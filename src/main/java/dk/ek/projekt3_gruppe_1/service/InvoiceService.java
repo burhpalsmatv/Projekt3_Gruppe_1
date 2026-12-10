@@ -1,14 +1,10 @@
 package dk.ek.projekt3_gruppe_1.service;
 
 import dk.ek.projekt3_gruppe_1.model.Car;
-import dk.ek.projekt3_gruppe_1.model.Client;
-import dk.ek.projekt3_gruppe_1.model.ConditionReport;
 import dk.ek.projekt3_gruppe_1.model.Invoice;
 import dk.ek.projekt3_gruppe_1.repo.InvoiceRepo;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-import org.springframework.web.bind.annotation.ModelAttribute;
-import org.springframework.web.bind.annotation.PostMapping;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -65,7 +61,9 @@ public class InvoiceService {
     }
 
     // Update
-    public void editInvoice() {}
+    public void updateInvoicePaid(Invoice invoice) {
+        invoiceRepo.updateInvoicePaid(invoice);
+    }
 
     // Delete
     public void deleteInvoice() {}
