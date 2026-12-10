@@ -13,6 +13,15 @@ public class Agreement {
     // Constructor
     public Agreement() {}
 
+    public Agreement(int agreementId, int clientId, int vin, LocalDate loanPeriodStart, LocalDate loanPeriodEnd, boolean isActive) {
+        this.agreementId = agreementId;
+        this.clientId = clientId;
+        this.vin = vin;
+        this.loanPeriodStart = loanPeriodStart;
+        this.loanPeriodEnd = loanPeriodEnd;
+        this.isActive = isActive;
+    }
+
     // Getters and setters
     public int getAgreementId() {
         return agreementId;

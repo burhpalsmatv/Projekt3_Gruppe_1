@@ -20,7 +20,7 @@ import java.util.Arrays;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
-@WebMvcTest (AgreementController.class)
+@WebMvcTest(AgreementController.class)
 public class AgreementControllerTests {
 
     @Autowired
@@ -70,11 +70,11 @@ public class AgreementControllerTests {
     public void createAgreement() throws Exception {
 
         mockMvc.perform(post("/postCreateAgreement")
-                .param("clientId", "3")
-                .param("vin", "79")
-                .param("loanPeriodStart", "2026-01-01")
-                .param("loanPeriodEnd", "2026-12-31")
-                .param("active", "true"))
+                        .param("clientId", "3")
+                        .param("vin", "79")
+                        .param("loanPeriodStart", "2026-01-01")
+                        .param("loanPeriodEnd", "2026-12-31")
+                        .param("active", "true"))
 
                 .andExpect(status().is3xxRedirection())
                 .andExpect(redirectedUrl("/agreements"));
@@ -82,9 +82,6 @@ public class AgreementControllerTests {
         verify(agreementService, times(1)).saveAgreement(any(Agreement.class));
 
     }
-
-
-
 
 
 }
