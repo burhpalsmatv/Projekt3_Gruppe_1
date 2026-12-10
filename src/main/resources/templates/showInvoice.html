@@ -1,0 +1,64 @@
+
+<!DOCTYPE html>
+<html lang="da" xmlns:th="https://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title> Faktura </title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+
+<body>
+
+<div th:replace = "~{fragments/header :: header}"></div>
+
+<main>
+
+    <div class = "agreement-container">
+
+        <h1> Faktura </h1>
+
+        <div class = "agreement-section">
+
+            <h2> Detaljer </h2>
+
+            <form th:action = "@{/updateInvoicePaid}"
+                  th:object = "${invoice}"
+                  method = "post">
+
+                <input type = "hidden" th:field = "*{invoiceId}">
+
+                <button type = "submit" name="paid" value="true" class = "agreement-button">
+                    Markér betalt
+                </button>
+
+                <button type = "submit" class = "agreement-button">
+                    Gem ændringer
+                </button>
+
+            </form>
+
+        </div>
+
+        <!-- SLET LEJEAFTALE -->
+        <div class = "agreement-section">
+
+            <form th:action = "@{/deleteInvoice/{invoiceId}(invoiceId=${invoice.invoiceId})}"
+                  method = "post">
+
+                <button type = "submit" class = "cancelbutton">
+                    Slet Faktura
+                </button>
+
+            </form>
+
+        </div>
+
+        <a th:href = "@{/agreements}"> Tilbage </a>
+
+    </div>
+
+</main>
+
+</body>
+</html>

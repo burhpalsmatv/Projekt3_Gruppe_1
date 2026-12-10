@@ -71,7 +71,7 @@
                 <td th:text = "${line.comment}"></td>
                 <td>
                     <form th:action = "@{/deactivateCarDamage}" method = "post">
-                        <input type = "hidden" name = "vehicleNo" th:value = "${line.vehicleNo}">
+                        <input type = "hidden" name = "vin" th:value = "${line.vin}">
                         <input type = "hidden" name = "conditionReportId" th:value = "${line.conditionReportId}">
                         <input type = "hidden" name = "damageId" th:value = "${line.damageId}">
                         <button class = "button" type = "submit">Slet skade</button>
@@ -90,8 +90,8 @@
     </div>
 
 
-    <!-- This button reads vehicleNo from url, so if the url gets changed, remember to change this too! -->
-    <a class="button" th:href="@{/getCreateConditionReport(vehicleNo=${param.vehicleNo})}">
+    <!-- This button reads vin from url, so if the url gets changed, remember to change this too! -->
+    <a class="button" th:href="@{/getCreateConditionReport(vin=${param.vin})}">
         Opret tilstandsrapport
     </a>
 </main>

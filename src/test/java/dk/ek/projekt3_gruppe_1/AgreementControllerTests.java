@@ -41,7 +41,6 @@ public class AgreementControllerTests {
         Agreement a1 = new Agreement();
         a1.setAgreementId(1);
         a1.setClientId(3);
-        a1.setVehicleNo(5);
         a1.setVin(79);
         a1.setLoanPeriodStart(LocalDate.of(2026, 1, 1));
         a1.setLoanPeriodEnd(LocalDate.of(2026, 12, 31));
@@ -50,7 +49,6 @@ public class AgreementControllerTests {
         Agreement a2 = new Agreement();
         a2.setAgreementId(2);
         a2.setClientId(4);
-        a2.setVehicleNo(6);
         a2.setVin(80);
         a2.setLoanPeriodStart(LocalDate.of(2026, 5, 1));
         a2.setLoanPeriodEnd(LocalDate.of(2027, 11, 30));
@@ -73,7 +71,6 @@ public class AgreementControllerTests {
 
         mockMvc.perform(post("/postCreateAgreement")
                 .param("clientId", "3")
-                .param("vehicleNo", "5")
                 .param("vin", "79")
                 .param("loanPeriodStart", "2026-01-01")
                 .param("loanPeriodEnd", "2026-12-31")

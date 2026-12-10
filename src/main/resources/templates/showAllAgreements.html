@@ -34,7 +34,6 @@
                     <tr>
                         <th>Aftale ID</th>
                         <th>Kunde ID</th>
-                        <th>Bilnummer</th>
                         <th>Stelnummer</th>
                         <th>Startdato</th>
                         <th>Slutdato</th>
@@ -49,7 +48,6 @@
 
                         <td th:text="${agreement.agreementId}"></td>
                         <td th:text="${agreement.clientId}"></td>
-                        <td th:text="${agreement.vehicleNo}"></td>
                         <td th:text="${agreement.vin}"></td>
                         <td th:text="${agreement.loanPeriodStart}"></td>
                         <td th:text="${agreement.loanPeriodEnd}"></td>
@@ -80,6 +78,52 @@
             </div>
 
         </div>
+        <!-- TABLE OF EXISTING INVOICES -->
+        <div class = "report-section">
+
+            <h2> Fakturaer </h2>
+
+            <a href="/createInvoice">Opret faktura</a>
+
+            <table class = "report-table">
+
+                <thead>
+                <tr>
+                    <th> Faktura ID </th>
+                    <th> Kunde ID </th>
+                    <th> Stelnummer </th>
+                    <th> Lejeperiode i dage </th>
+                    <th> Betalingsstatus </th>
+                    <th> Handling </th>
+                </tr>
+                </thead>
+
+                <tbody>
+                <tr th:each = "invoice : ${invoices}">
+                    <td th:text = "${invoice.invoiceId}"></td>
+                    <td th:text = "${invoice.clientId}"></td>
+                    <td th:text = "${invoice.vin}"></td>
+                    <td th:text = "${invoice.loanPeriodInDays}"></td>
+                    <td th:text="${invoice.isPaid} ? 'Betalt' : 'Ikke betalt'"></td>
+                    <td>
+                        <a th:href = "@{/showInvoice(invoiceId=${invoice.invoiceId})}">
+                            Åbn faktura
+                        </a>
+                    </td>
+                </tr>
+
+                </tbody>
+
+            </table>
+
+            <p th:if = "${invoices == null or invoices.isEmpty()}"
+               class = "report-no-data">
+                Ingen registrerede fakturaer.
+            </p>
+
+        </div>
+
+    </div>
 
     </div>
 

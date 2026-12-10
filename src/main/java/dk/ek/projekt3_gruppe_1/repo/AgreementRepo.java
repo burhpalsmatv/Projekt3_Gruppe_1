@@ -14,30 +14,17 @@ public class AgreementRepo {
     @Autowired
     private DataSource dataSource;
 
-    public void saveAgreement(Agreement agreement) {
-        String sql = "INSERT INTO agreement (clientId, vehicleNo, vin, loanPeriodStart, loanPeriodEnd, isActive) " + "VALUES (?, ?, ?, ?, ?, ?)";
+     public void saveAgreement (Agreement agreement){
+         String sql = "INSERT INTO agreement (clientId, vin, loanPeriodStart, loanPeriodEnd, isActive) " +
+                 "VALUES (?, ?, ?, ?, ?)";
 
         try (Connection con = dataSource.getConnection(); PreparedStatement statement = con.prepareStatement(sql)) {
 
-            statement.setInt(1, agreement.getClientId());
-            statement.setInt(2, agreement.getVehicleNo());
-            statement.setInt(3, agreement.getVin());
-            statement.setDate(4, Date.valueOf(agreement.getLoanPeriodStart()));
-            statement.setDate(5, Date.valueOf(agreement.getLoanPeriodEnd()));
-            statement.setBoolean(6, agreement.isActive());
-
-            statement.executeUpdate();
-
-        } catch (SQLException e) {
-            throw new RuntimeException(e);
-        }
-    }
-
-    public List<Agreement> getAllAgreements() {
-        List<Agreement> listOfAgreements = new ArrayList<>();
-        String sql = "SELECT * FROM agreement";
-
-        try (Connection con = dataSource.getConnection(); PreparedStatement statement = con.prepareStatement(sql); ResultSet resultSet = statement.executeQuery()) {
+             statement.setInt(1, agreement.getClientId());
+             statement.setInt(2, agreement.getVin());
+             statement.setDate(3, Date.valueOf(agreement.getLoanPeriodStart()));
+             statement.setDate(4, Date.valueOf(agreement.getLoanPeriodEnd()));
+             statement.setBoolean(5, agreement.isActive());
 
             while (resultSet.next()) {
                 Agreement agreement = new Agreement();
@@ -120,7 +107,6 @@ public class AgreementRepo {
 
                     agreement.setAgreementId(resultSet.getInt("agreementId"));
                     agreement.setClientId(resultSet.getInt("clientId"));
-                    agreement.setVehicleNo(resultSet.getInt("vehicleNo"));
                     agreement.setVin(resultSet.getInt("vin"));
                     agreement.setLoanPeriodStart(resultSet.getDate("loanPeriodStart").toLocalDate());
                     agreement.setLoanPeriodEnd(resultSet.getDate("loanPeriodEnd").toLocalDate());
@@ -138,18 +124,19 @@ public class AgreementRepo {
 
     }
 
-    public void updateAgreement(Agreement agreement) {
-        String sql = "UPDATE agreement SET clientId = ?, vehicleNo = ?, vin = ?, " + "loanPeriodStart = ?, loanPeriodEnd = ?, isActive = ? " + "WHERE agreementId = ?";
+    public void updateAgreement (Agreement agreement) {
+        String sql = "UPDATE agreement SET clientId = ?, vin = ?, " +
+                "loanPeriodStart = ?, loanPeriodEnd = ?, isActive = ? " +
+                "WHERE agreementId = ?";
 
         try (Connection con = dataSource.getConnection(); PreparedStatement statement = con.prepareStatement(sql)) {
 
             statement.setInt(1, agreement.getClientId());
-            statement.setInt(2, agreement.getVehicleNo());
-            statement.setInt(3, agreement.getVin());
-            statement.setDate(4, Date.valueOf(agreement.getLoanPeriodStart()));
-            statement.setDate(5, Date.valueOf(agreement.getLoanPeriodEnd()));
-            statement.setBoolean(6, agreement.isActive());
-            statement.setInt(7, agreement.getAgreementId());
+            statement.setInt(2, agreement.getVin());
+            statement.setDate(3, Date.valueOf(agreement.getLoanPeriodStart()));
+            statement.setDate(4, Date.valueOf(agreement.getLoanPeriodEnd()));
+            statement.setBoolean(5, agreement.isActive());
+            statement.setInt(6, agreement.getAgreementId());
 
             statement.executeUpdate();
 

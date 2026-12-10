@@ -61,20 +61,20 @@ public class CarController {
 
     @GetMapping("/showCar")
     public String showCar(
-            @RequestParam(required = true) int vehicleNo,
+            @RequestParam(required = true) int vin,
             Model model) {
 
-        model.addAttribute("car", carService.getCarByID(vehicleNo));
-        model.addAttribute("carDamageList", carDamageService.getCarDamagesByVehicleNo(vehicleNo));
+        model.addAttribute("car", carService.getCarByID(vin));
+        model.addAttribute("carDamageList", carDamageService.getCarDamagesByVin(vin));
         return "showCar";
     }
 
     @PostMapping("/deactivateCarDamage")
-    public String deactivateCarDamage(@RequestParam int vehicleNo,
+    public String deactivateCarDamage(@RequestParam int vin,
                                       @RequestParam int conditionReportId,
                                       @RequestParam int damageId) {
-        carDamageService.deactivateCarDamage(vehicleNo, conditionReportId, damageId);
-        return "redirect:/showCar?vehicleNo=" + vehicleNo;
+        carDamageService.deactivateCarDamage(vin, conditionReportId, damageId);
+        return "redirect:/showCar?vin=" + vin;
     }
 
     @GetMapping("/sortCars")
@@ -97,8 +97,8 @@ public class CarController {
 
     // Delete
     @PostMapping ("/deleteCar")
-    public String deleteCar(@RequestParam int vehicleNo) {
-        carService.deleteCar(vehicleNo);
+    public String deleteCar(@RequestParam int vin) {
+        carService.deleteCar(vin);
         return "redirect:/cars";
     }
 

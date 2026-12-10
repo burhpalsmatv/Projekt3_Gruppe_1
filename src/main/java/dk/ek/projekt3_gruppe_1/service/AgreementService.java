@@ -47,7 +47,7 @@ public class AgreementService {
             throw new IllegalArgumentException("Du skal vælge en kunde.");
         }
 
-        if (agreement.getVehicleNo() <= 0) {
+        if (agreement.getVin() <= 0) {
             throw new IllegalArgumentException("Du skal vælge en bil.");
         }
 

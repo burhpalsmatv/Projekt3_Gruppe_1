@@ -18,12 +18,12 @@ public class CarDamageController {
 
     // Create
     @PostMapping("/addDamages")
-    public String addDamagesToCar(@RequestParam int vehicleNo,
+    public String addDamagesToCar(@RequestParam int vin,
                                   @RequestParam int conditionReportId,
                                   @RequestParam List<Integer> listOfAddedDamagesById,
                                   @RequestParam String listOfComments) {
 
-        carDamageService.addDamagesToConditionReport(vehicleNo, conditionReportId, listOfAddedDamagesById, listOfComments, true);
+        carDamageService.addDamagesToConditionReport(vin, conditionReportId, listOfAddedDamagesById, listOfComments, true);
         return "redirect:/conditionReport";
     }
 

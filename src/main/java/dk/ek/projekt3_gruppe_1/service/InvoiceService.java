@@ -1,14 +1,10 @@
 package dk.ek.projekt3_gruppe_1.service;
 
 import dk.ek.projekt3_gruppe_1.model.Car;
-import dk.ek.projekt3_gruppe_1.model.Client;
-import dk.ek.projekt3_gruppe_1.model.ConditionReport;
 import dk.ek.projekt3_gruppe_1.model.Invoice;
 import dk.ek.projekt3_gruppe_1.repo.InvoiceRepo;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-import org.springframework.web.bind.annotation.ModelAttribute;
-import org.springframework.web.bind.annotation.PostMapping;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -32,13 +28,13 @@ public class InvoiceService {
         invoiceRepo.saveInvoice(invoice);
     }
 
-    public boolean createAgreement(int clientId, int vehicleNo, LocalDate loanPeriodStart, LocalDate loanPeriodEnd) {
+    public boolean createAgreement(int clientId, int vin, LocalDate loanPeriodStart, LocalDate loanPeriodEnd) {
 
         if (! (clientService.doesClientIdExist(clientId) ) ) {
             return false;
         }
 
-        Car car = carService.getCarByID(vehicleNo);
+        Car car = carService.getCarByID(vin);
 
         if (car == null) {
             return false;
@@ -46,7 +42,7 @@ public class InvoiceService {
 
         Invoice invoice = new Invoice();
         invoice.setClientId(clientId);
-        invoice.setVehicleNo(vehicleNo);
+        invoice.setVin(vin);
         invoice.setVin(car.getVin());
         invoice.setLoanPeriodStart(loanPeriodStart);
         invoice.setLoanPeriodEnd(loanPeriodEnd);
@@ -65,7 +61,9 @@ public class InvoiceService {
     }
 
     // Update
-    public void editInvoice() {}
+    public void updateInvoicePaid(Invoice invoice) {
+        invoiceRepo.updateInvoicePaid(invoice);
+    }
 
     // Delete
     public void deleteInvoice() {}
