@@ -41,7 +41,7 @@ import org.springframework.web.bind.annotation.RequestParam;
     public String createInvoice (@ModelAttribute Invoice invoice) {
         invoiceService.createInvoice(invoice);
 
-        return "redirect:/showAllConditionReports";
+        return "redirect:/agreements";
     }
 
     // Read
@@ -56,6 +56,12 @@ import org.springframework.web.bind.annotation.RequestParam;
 
 
     // Update
+
+    @PostMapping ("/updateInvoicePaid")
+    public String updateInvoice (@ModelAttribute Invoice invoice) {
+        invoiceService.updateInvoicePaid(invoice);
+        return "redirect:/agreements";
+    }
 
     // Delete
 
