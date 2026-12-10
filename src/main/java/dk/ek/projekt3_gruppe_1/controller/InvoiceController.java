@@ -41,7 +41,7 @@ import org.springframework.web.bind.annotation.RequestParam;
     public String createInvoice (@ModelAttribute Invoice invoice) {
         invoiceService.createInvoice(invoice);
 
-        return "redirect:/showAllConditionReports";
+        return "redirect:/agreements";
     }
 
     // Read
