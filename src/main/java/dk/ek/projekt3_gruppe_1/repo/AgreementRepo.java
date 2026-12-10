@@ -14,36 +14,24 @@ public class AgreementRepo {
     @Autowired
     private DataSource dataSource;
 
-     public void saveAgreement (Agreement agreement){
-         String sql = "INSERT INTO agreement (clientId, vin, loanPeriodStart, loanPeriodEnd, isActive) " +
-                 "VALUES (?, ?, ?, ?, ?)";
+    public void saveAgreement (Agreement agreement){
+        String sql = "INSERT INTO agreement (clientId, vin, loanPeriodStart, loanPeriodEnd, isActive) " +
+                "VALUES (?, ?, ?, ?, ?)";
 
-        try (Connection con = dataSource.getConnection(); PreparedStatement statement = con.prepareStatement(sql)) {
+        try (Connection con = dataSource.getConnection();
+             PreparedStatement statement = con.prepareStatement(sql)){
 
-             statement.setInt(1, agreement.getClientId());
-             statement.setInt(2, agreement.getVin());
-             statement.setDate(3, Date.valueOf(agreement.getLoanPeriodStart()));
-             statement.setDate(4, Date.valueOf(agreement.getLoanPeriodEnd()));
-             statement.setBoolean(5, agreement.isActive());
+            statement.setInt(1, agreement.getClientId());
+            statement.setInt(2, agreement.getVin());
+            statement.setDate(3, Date.valueOf(agreement.getLoanPeriodStart()));
+            statement.setDate(4, Date.valueOf(agreement.getLoanPeriodEnd()));
+            statement.setBoolean(5, agreement.isActive());
 
-            while (resultSet.next()) {
-                Agreement agreement = new Agreement();
+            statement.executeUpdate();
 
-                agreement.setAgreementId(resultSet.getInt("agreementId"));
-                agreement.setClientId(resultSet.getInt("clientId"));
-                agreement.setVehicleNo(resultSet.getInt("vehicleNo"));
-                agreement.setVin(resultSet.getInt("vin"));
-                agreement.setLoanPeriodStart(resultSet.getDate("loanPeriodStart").toLocalDate());
-                agreement.setLoanPeriodEnd(resultSet.getDate("loanPeriodEnd").toLocalDate());
-                agreement.setActive(resultSet.getBoolean("isActive"));
-
-                listOfAgreements.add(agreement);
-            }
         } catch (SQLException e) {
             throw new RuntimeException(e);
         }
-
-        return listOfAgreements;
     }
 
     public List<Agreement> getAgreements(String condition) {
@@ -78,7 +66,6 @@ public class AgreementRepo {
 
                 agreement.setAgreementId(resultSet.getInt("agreementId"));
                 agreement.setClientId(resultSet.getInt("clientId"));
-                agreement.setVehicleNo(resultSet.getInt("vehicleNo"));
                 agreement.setVin(resultSet.getInt("vin"));
                 agreement.setLoanPeriodStart(resultSet.getDate("loanPeriodStart").toLocalDate());
                 agreement.setLoanPeriodEnd(resultSet.getDate("loanPeriodEnd").toLocalDate());

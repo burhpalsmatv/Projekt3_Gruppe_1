@@ -20,7 +20,7 @@ public class AgreementService {
     }
 
     public List<Agreement> getAllAgreements() {
-        return agreementRepo.getAllAgreements();
+        return agreementRepo.getAgreements("");
     }
 
     public List<Agreement> getAgreements(String condition) {
