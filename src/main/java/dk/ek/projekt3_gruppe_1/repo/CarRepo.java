@@ -22,11 +22,9 @@ public class CarRepo {
 
     // Create
     public void saveCar(Car car) {
-        String sql = "INSERT INTO car(vehicleNo, vin, brand, model, color, steelPrice, registryFee, co2Emission, available, damaged)"
-                + "VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+        String sql = "INSERT INTO car(vehicleNo, vin, brand, model, color, steelPrice, registryFee, co2Emission, available, damaged)" + "VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
 
-        try(Connection con = dataSource.getConnection();
-            PreparedStatement statement = con.prepareStatement(sql)) {
+        try (Connection con = dataSource.getConnection(); PreparedStatement statement = con.prepareStatement(sql)) {
             statement.setInt(1, car.getVehicleNo());
             statement.setInt(2, car.getVin());
             statement.setString(3, car.getBrand());
@@ -70,17 +68,22 @@ public class CarRepo {
             case "unavailable":
                 filterResult = " WHERE available IS FALSE";
                 break;
+            case "unavailableAndNotDamaged":
+                filterResult = " WHERE available IS FALSE AND damaged IS NOT TRUE";
+                break;
 
-            default: // Ved ikke hvad gør, intelliJ foreslog.
+            case "damaged":
+                filterResult = " WHERE damaged IS TRUE";
+                break;
+
+            default: // Ved ikke hvad gør, intelliJ foreslog. lol
                 filterResult = "";
                 break;
         }
 
         String sql = "SELECT * FROM car" + filterResult;
 
-        try (Connection con = dataSource.getConnection();
-             PreparedStatement statement = con.prepareStatement(sql);
-             ResultSet resultSet = statement.executeQuery()) {
+        try (Connection con = dataSource.getConnection(); PreparedStatement statement = con.prepareStatement(sql); ResultSet resultSet = statement.executeQuery()) {
 
             while (resultSet.next()) {
                 Car car = new Car();
@@ -132,12 +135,9 @@ public class CarRepo {
                 sorterResult = " ORDER BY loanPeriodEnd DESC";
         }
 
-        String sql = "SELECT car.vehicleNo, car.vin, brand, model, color, steelPrice, registryFee, co2Emission, available, invoice.loanPeriodStart, invoice.loanPeriodEnd FROM car INNER JOIN invoice ON invoice.vehicleNo = car.vehicleNo AND invoice.vin = car.vin"
-                + sorterResult;
+        String sql = "SELECT car.vehicleNo, car.vin, brand, model, color, steelPrice, registryFee, co2Emission, available, invoice.loanPeriodStart, invoice.loanPeriodEnd FROM car INNER JOIN invoice ON invoice.vehicleNo = car.vehicleNo AND invoice.vin = car.vin" + sorterResult;
 
-        try(Connection con = dataSource.getConnection();
-        PreparedStatement statement = con.prepareStatement(sql);
-        ResultSet resultSet = statement.executeQuery()){
+        try (Connection con = dataSource.getConnection(); PreparedStatement statement = con.prepareStatement(sql); ResultSet resultSet = statement.executeQuery()) {
 
             while (resultSet.next()) {
                 Car car = new Car();
@@ -157,7 +157,7 @@ public class CarRepo {
 
                 mapOfCars.put(car, invoice);
             }
-        } catch(SQLException e) {
+        } catch (SQLException e) {
             e.printStackTrace();
         }
         List<Car> listOfCars = new ArrayList<>(mapOfCars.keySet());
@@ -169,8 +169,7 @@ public class CarRepo {
 
         String sql = "SELECT * FROM car WHERE vehicleNo = ?";
 
-        try (Connection con = dataSource.getConnection();
-             PreparedStatement statement = con.prepareStatement(sql)) {
+        try (Connection con = dataSource.getConnection(); PreparedStatement statement = con.prepareStatement(sql)) {
 
             statement.setInt(1, vehicleNo);
 
@@ -205,8 +204,7 @@ public class CarRepo {
     public void updateCar(Car updatedCar) {
         String sql = "UPDATE car SET vin = ?, brand = ?, model = ?, color = ?, steelPrice = ?, registryFee = ?, co2Emission = ?, available = ?, damaged = ? WHERE vehicleNo = ?";
 
-        try(Connection con = dataSource.getConnection();
-            PreparedStatement statement = con.prepareStatement(sql)) {
+        try (Connection con = dataSource.getConnection(); PreparedStatement statement = con.prepareStatement(sql)) {
             statement.setInt(1, updatedCar.getVin());
             statement.setString(2, updatedCar.getBrand());
             statement.setString(3, updatedCar.getModel());
@@ -219,7 +217,7 @@ public class CarRepo {
             statement.setBoolean(10, updatedCar.isDamaged());
             statement.executeUpdate();
 
-        } catch(SQLException e) {
+        } catch (SQLException e) {
             e.printStackTrace();
         }
 
@@ -229,8 +227,7 @@ public class CarRepo {
     public void deleteCar(int vehicleNo) {
         String sql = "DELETE FROM car WHERE vehicleNo = ?";
 
-        try (Connection con = dataSource.getConnection();
-             PreparedStatement statement = con.prepareStatement(sql)) {
+        try (Connection con = dataSource.getConnection(); PreparedStatement statement = con.prepareStatement(sql)) {
             statement.setInt(1, vehicleNo);
             statement.executeUpdate();
 
