@@ -156,7 +156,6 @@ VALUES (001, 'lightning mcqueen', 'pit cup racer', 'red', 100000, 500, 12000, TR
 INSERT INTO car (vin, brand, model, color, steelPrice, registryFee, co2Emission, available)
 VALUES (002, 'Ronny ræs', 'pit cup racer', 'green', 90000, 450, 21000, TRUE);
 
-
 INSERT INTO user (username, password, role)
 VALUES ('admin', 'admin', 'admin'),
        ('batman', '1234', 'admin'),

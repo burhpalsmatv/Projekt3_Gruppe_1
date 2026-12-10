@@ -235,6 +235,7 @@
                     <th> Stelnummer </th>
                     <th> Lejeperiode i dage </th>
                     <th> Betalingsstatus </th>
+                    <th> Handling </th>
                 </tr>
                 </thead>
 
@@ -245,7 +246,11 @@
                     <td th:text = "${invoice.vin}"></td>
                     <td th:text = "${invoice.loanPeriodInDays}"></td>
                     <td th:text="${invoice.isPaid} ? 'Betalt' : 'Ikke betalt'"></td>
-
+                    <td>
+                        <a th:href = "@{/showInvoice(invoiceId=${invoice.invoiceId})}">
+                            Åbn faktura
+                        </a>
+                    </td>
                 </tr>
 
                 </tbody>

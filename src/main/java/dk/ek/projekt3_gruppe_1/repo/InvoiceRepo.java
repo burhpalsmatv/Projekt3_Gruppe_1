@@ -1,6 +1,7 @@
 package dk.ek.projekt3_gruppe_1.repo;
 
 import dk.ek.projekt3_gruppe_1.model.Car;
+import dk.ek.projekt3_gruppe_1.model.Client;
 import dk.ek.projekt3_gruppe_1.model.ConditionReport;
 import dk.ek.projekt3_gruppe_1.model.Invoice;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -83,7 +84,7 @@ public class InvoiceRepo {
                 if (resultSet.next()) {
                     Invoice invoice = new Invoice();
 
-                    invoice.setInvoiceId(resultSet.getInt("conditionRepId"));
+                    invoice.setInvoiceId(resultSet.getInt("invoiceId"));
                     invoice.setClientId(resultSet.getInt("clientId"));
                     invoice.setVehicleNo(resultSet.getInt("vehicleNo"));
                     invoice.setVin(resultSet.getInt("vin"));
