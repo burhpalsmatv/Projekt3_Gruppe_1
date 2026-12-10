@@ -29,6 +29,10 @@
                     <a th:href="@{/skadeogudbedring}">Skade og Udbedring</a>
                 </li>
 
+                <li th:classappend="${module == 'business' ? 'active' : ''}">
+                    <a th:href="@{/business}">Forretning</a>
+                </li>
+
                 <li th:classappend="${module == 'showAllConditionReports' ? 'active' : ''}">
                     <a th:href="@{/showAllConditionReports}">Tilsynsrapporter</a>
                 </li>

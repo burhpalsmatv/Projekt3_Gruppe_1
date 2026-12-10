@@ -141,7 +141,13 @@ INSERT INTO car (vin, brand, model, color, steelPrice, registryFee, co2Emission,
 VALUES (001, 'lightning mcqueen', 'pit cup racer', 'red', 100000, 500, 12000, TRUE);
 
 INSERT INTO car (vin, brand, model, color, steelPrice, registryFee, co2Emission, available)
-VALUES (002, 'Ronny ræs', 'pit cup racer', 'green', 90000, 450, 21000, TRUE);
+VALUES (002, 'Ronny ræs', 'pit cup racer', 'green', 90000, 450, 21000, TRUE),
+       (003, 'Tesla', 'x', 'blå', 90000, 450, 21000, FALSE),
+       (004, 'Tesla2', 'x', 'blå', 90000, 450, 21000, FALSE),
+       (005, 'Tesla3', 'x', 'rød', 90000, 450, 21000, FALSE),
+       (006, 'Tesla4', 'x', 'grøn', 90000, 450, 21000, FALSE),
+       (007, 'Tesla5', 'x', 'pink', 90000, 450, 21000, FALSE),
+       (008, 'Tesla6', 'x', 'babyblå', 90000, 450, 21000, FALSE);
 
 INSERT INTO user (username, password, role)
 VALUES ('admin', 'admin', 'admin'),

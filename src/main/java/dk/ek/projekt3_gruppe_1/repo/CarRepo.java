@@ -69,17 +69,22 @@ public class CarRepo {
             case "unavailable":
                 filterResult = " WHERE available IS FALSE";
                 break;
+            case "unavailableAndNotDamaged":
+                filterResult = " WHERE available IS FALSE AND damaged IS NOT TRUE";
+                break;
 
-            default: // Ved ikke hvad gør, intelliJ foreslog.
+            case "damaged":
+                filterResult = " WHERE damaged IS TRUE";
+                break;
+
+            default: // Ved ikke hvad gør, intelliJ foreslog. lol
                 filterResult = "";
                 break;
         }
 
         String sql = "SELECT * FROM car" + filterResult;
 
-        try (Connection con = dataSource.getConnection();
-             PreparedStatement statement = con.prepareStatement(sql);
-             ResultSet resultSet = statement.executeQuery()) {
+        try (Connection con = dataSource.getConnection(); PreparedStatement statement = con.prepareStatement(sql); ResultSet resultSet = statement.executeQuery()) {
 
             while (resultSet.next()) {
                 Car car = new Car();
@@ -133,9 +138,7 @@ public class CarRepo {
         String sql = "SELECT car.vin, brand, model, color, steelPrice, registryFee, co2Emission, available, invoice.loanPeriodStart, invoice.loanPeriodEnd FROM car INNER JOIN invoice ON invoice.vin = car.vin"
                 + sorterResult;
 
-        try(Connection con = dataSource.getConnection();
-        PreparedStatement statement = con.prepareStatement(sql);
-        ResultSet resultSet = statement.executeQuery()){
+        try (Connection con = dataSource.getConnection(); PreparedStatement statement = con.prepareStatement(sql); ResultSet resultSet = statement.executeQuery()) {
 
             while (resultSet.next()) {
                 Car car = new Car();
@@ -154,7 +157,7 @@ public class CarRepo {
 
                 mapOfCars.put(car, invoice);
             }
-        } catch(SQLException e) {
+        } catch (SQLException e) {
             e.printStackTrace();
         }
         List<Car> listOfCars = new ArrayList<>(mapOfCars.keySet());
@@ -166,8 +169,7 @@ public class CarRepo {
 
         String sql = "SELECT * FROM car WHERE vin = ?";
 
-        try (Connection con = dataSource.getConnection();
-             PreparedStatement statement = con.prepareStatement(sql)) {
+        try (Connection con = dataSource.getConnection(); PreparedStatement statement = con.prepareStatement(sql)) {
 
             statement.setInt(1, vin);
 
@@ -214,7 +216,7 @@ public class CarRepo {
             statement.setBoolean(9, updatedCar.isDamaged());
             statement.executeUpdate();
 
-        } catch(SQLException e) {
+        } catch (SQLException e) {
             e.printStackTrace();
         }
 

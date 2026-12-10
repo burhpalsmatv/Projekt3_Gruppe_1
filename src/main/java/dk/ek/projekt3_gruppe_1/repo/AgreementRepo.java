@@ -11,15 +11,14 @@ import java.util.List;
 
 @Repository
 public class AgreementRepo {
-     @Autowired
-     private DataSource dataSource;
+    @Autowired
+    private DataSource dataSource;
 
      public void saveAgreement (Agreement agreement){
          String sql = "INSERT INTO agreement (clientId, vin, loanPeriodStart, loanPeriodEnd, isActive) " +
                  "VALUES (?, ?, ?, ?, ?)";
 
-         try (Connection con = dataSource.getConnection();
-              PreparedStatement statement = con.prepareStatement(sql)){
+        try (Connection con = dataSource.getConnection(); PreparedStatement statement = con.prepareStatement(sql)) {
 
              statement.setInt(1, agreement.getClientId());
              statement.setInt(2, agreement.getVin());
@@ -27,45 +26,77 @@ public class AgreementRepo {
              statement.setDate(4, Date.valueOf(agreement.getLoanPeriodEnd()));
              statement.setBoolean(5, agreement.isActive());
 
-             statement.executeUpdate();
+            while (resultSet.next()) {
+                Agreement agreement = new Agreement();
 
-         } catch (SQLException e) {
-             throw new RuntimeException(e);
-         }
+                agreement.setAgreementId(resultSet.getInt("agreementId"));
+                agreement.setClientId(resultSet.getInt("clientId"));
+                agreement.setVehicleNo(resultSet.getInt("vehicleNo"));
+                agreement.setVin(resultSet.getInt("vin"));
+                agreement.setLoanPeriodStart(resultSet.getDate("loanPeriodStart").toLocalDate());
+                agreement.setLoanPeriodEnd(resultSet.getDate("loanPeriodEnd").toLocalDate());
+                agreement.setActive(resultSet.getBoolean("isActive"));
+
+                listOfAgreements.add(agreement);
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+
+        return listOfAgreements;
     }
 
-    public List<Agreement> getAllAgreements(){
-         List<Agreement> listOfAgreements = new ArrayList<>();
-         String sql = "SELECT * FROM agreement";
+    public List<Agreement> getAgreements(String condition) {
+        List<Agreement> listOfAgreements = new ArrayList<>();
+        String conditionResult = "";
 
-         try (Connection con = dataSource.getConnection();
-        PreparedStatement statement = con.prepareStatement(sql);
-        ResultSet resultSet = statement.executeQuery()) {
+        if (condition == null) {
+            condition = "all";
+        }
 
-             while (resultSet.next()) {
-                 Agreement agreement = new Agreement();
+        switch (condition) {
+            case "all":
+                conditionResult = "";
+                break;
+            case "active":
+                conditionResult = " WHERE isActive IS TRUE";
+                break;
+            case "notactive":
+                conditionResult = " WHERE isActive IS FALSE";
+                break;
+            default:
+                conditionResult = "";
+                break;
+        }
 
-                 agreement.setAgreementId(resultSet.getInt("agreementId"));
-                 agreement.setClientId(resultSet.getInt("clientId"));
-                 agreement.setVin(resultSet.getInt("vin"));
-                 agreement.setLoanPeriodStart(resultSet.getDate("loanPeriodStart").toLocalDate());
-                 agreement.setLoanPeriodEnd(resultSet.getDate("loanPeriodEnd").toLocalDate());
-                 agreement.setActive(resultSet.getBoolean("isActive"));
+        String sql = "SELECT * FROM agreement" + conditionResult;
 
-                 listOfAgreements.add(agreement);
-             }
-         } catch (SQLException e) {
-             throw new RuntimeException(e);
-         }
+        try (Connection con = dataSource.getConnection(); PreparedStatement statement = con.prepareStatement(sql); ResultSet resultSet = statement.executeQuery()) {
 
-         return listOfAgreements;
+            while (resultSet.next()) {
+                Agreement agreement = new Agreement();
+
+                agreement.setAgreementId(resultSet.getInt("agreementId"));
+                agreement.setClientId(resultSet.getInt("clientId"));
+                agreement.setVehicleNo(resultSet.getInt("vehicleNo"));
+                agreement.setVin(resultSet.getInt("vin"));
+                agreement.setLoanPeriodStart(resultSet.getDate("loanPeriodStart").toLocalDate());
+                agreement.setLoanPeriodEnd(resultSet.getDate("loanPeriodEnd").toLocalDate());
+                agreement.setActive(resultSet.getBoolean("isActive"));
+
+                listOfAgreements.add(agreement);
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+
+        return listOfAgreements;
     }
 
-    public Agreement getAgreementById (int agreementId) {
-         String sql = "SELECT * FROM agreement WHERE agreementID=?";
+    public Agreement getAgreementById(int agreementId) {
+        String sql = "SELECT * FROM agreement WHERE agreementID=?";
 
-        try (Connection con = dataSource.getConnection();
-             PreparedStatement statement = con.prepareStatement(sql)) {
+        try (Connection con = dataSource.getConnection(); PreparedStatement statement = con.prepareStatement(sql)) {
 
             statement.setInt(1, agreementId);
 
@@ -98,8 +129,7 @@ public class AgreementRepo {
                 "loanPeriodStart = ?, loanPeriodEnd = ?, isActive = ? " +
                 "WHERE agreementId = ?";
 
-        try (Connection con = dataSource.getConnection();
-             PreparedStatement statement = con.prepareStatement(sql)) {
+        try (Connection con = dataSource.getConnection(); PreparedStatement statement = con.prepareStatement(sql)) {
 
             statement.setInt(1, agreement.getClientId());
             statement.setInt(2, agreement.getVin());
@@ -118,8 +148,7 @@ public class AgreementRepo {
     public void deleteAgreement(int agreementId) {
         String sql = "DELETE FROM agreement WHERE agreementId = ?";
 
-        try (Connection con = dataSource.getConnection();
-             PreparedStatement statement = con.prepareStatement(sql)) {
+        try (Connection con = dataSource.getConnection(); PreparedStatement statement = con.prepareStatement(sql)) {
 
             statement.setInt(1, agreementId);
             statement.executeUpdate();

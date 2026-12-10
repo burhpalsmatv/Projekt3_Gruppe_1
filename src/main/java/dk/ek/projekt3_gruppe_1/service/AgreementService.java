@@ -23,6 +23,10 @@ public class AgreementService {
         return agreementRepo.getAllAgreements();
     }
 
+    public List<Agreement> getAgreements(String condition) {
+        return agreementRepo.getAgreements(condition);
+    }
+
     public Agreement getAgreementById(int agreementId) {
         return agreementRepo.getAgreementById(agreementId);
     }
