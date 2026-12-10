@@ -1,5 +1,4 @@
 package dk.ek.projekt3_gruppe_1.model;
-
 import java.time.LocalDate;
 
 public class Agreement {

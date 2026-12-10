@@ -237,6 +237,40 @@ public class CarRepo {
 
     }
 
+    public void setActiveStatus(boolean b, int vin) {
+        String sql1 = "SELECT available FROM car WHERE vin = ? FOR UPDATE";
+        String sql2 = "UPDATE car SET available = ? WHERE vin = ?";
+
+        try (Connection con = dataSource.getConnection()) {
+            try {
+                con.setAutoCommit(false);
+                PreparedStatement ps1 = con.prepareStatement(sql1);
+
+                ps1.setInt(1, vin);
+                ResultSet rs = ps1.executeQuery();
+
+                if(!rs.next()){
+                    throw new SQLException("Car not found " + vin);
+                }
+
+                PreparedStatement ps2 = con.prepareStatement(sql2);
+                ps2.setBoolean(1, b);
+                ps2.setInt(2, vin);
+
+                if(ps2.executeUpdate() == 0) throw new Exception("Failed to update " + vin);
+
+                con.commit();
+                con.setAutoCommit(true);
+            } catch (Exception e) {
+                con.rollback();
+                con.setAutoCommit(true);
+                e.printStackTrace();
+            }
+        } catch(SQLException e) {
+            e.printStackTrace();
+        }
+    }
+
     //TODO check autocommit
     public void setDamaged(boolean b, int vin) {
         String sql1 = "SELECT damaged FROM car WHERE vin = ? FOR UPDATE";
