@@ -45,7 +45,7 @@ public class ConditionReportService {
 
     // Slå de her metoder sammen senere?
     public Car getConnectedCarOnConditionReport(ConditionReport conditionReport) {
-        return carService.getCarByID(conditionReport.getVehicleNo());
+        return carService.getCarByID(conditionReport.getVin());
     }
 
     public Client getConnectedClientOnConditionReport(ConditionReport conditionReport) {

@@ -32,13 +32,13 @@ public class InvoiceService {
         invoiceRepo.saveInvoice(invoice);
     }
 
-    public boolean createAgreement(int clientId, int vehicleNo, LocalDate loanPeriodStart, LocalDate loanPeriodEnd) {
+    public boolean createAgreement(int clientId, int vin, LocalDate loanPeriodStart, LocalDate loanPeriodEnd) {
 
         if (! (clientService.doesClientIdExist(clientId) ) ) {
             return false;
         }
 
-        Car car = carService.getCarByID(vehicleNo);
+        Car car = carService.getCarByID(vin);
 
         if (car == null) {
             return false;
@@ -46,7 +46,7 @@ public class InvoiceService {
 
         Invoice invoice = new Invoice();
         invoice.setClientId(clientId);
-        invoice.setVehicleNo(vehicleNo);
+        invoice.setVin(vin);
         invoice.setVin(car.getVin());
         invoice.setLoanPeriodStart(loanPeriodStart);
         invoice.setLoanPeriodEnd(loanPeriodEnd);

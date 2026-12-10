@@ -26,7 +26,7 @@ public class ConditionReportController {
     CarService carService;
 
     @Autowired
-    private ClientService clientService; // Hvorfor er den her private?
+    ClientService clientService;
 
     @Autowired
     InvoiceService invoiceService;
@@ -51,7 +51,7 @@ public class ConditionReportController {
             carDamageService.addDamagesToConditionReport(conditionReport.getVehicleNo(), generatedConditionReportId, listOfAddedDamagesById, listOfComments);
         } else { */
         int generatedConditionReportId = conditionReportService.createConditionReport(conditionReport);
-        carDamageService.addDamagesToConditionReport(conditionReport.getVehicleNo(), generatedConditionReportId, listOfAddedDamagesById, listOfComments, true);
+        carDamageService.addDamagesToConditionReport(conditionReport.getVin(), generatedConditionReportId, listOfAddedDamagesById, listOfComments, true);
         System.out.println("it worked");
         return "redirect:/showAllConditionReports";
     }
@@ -65,7 +65,7 @@ public class ConditionReportController {
 
         conditionReport.setFDM(true); // hardcoding is bad
         int generatedConditionReportId = conditionReportService.createConditionReportFDM(conditionReport);
-        carDamageService.addDamagesToConditionReport(conditionReport.getVehicleNo(), generatedConditionReportId, listOfAddedDamagesById, listOfComments, true);
+        carDamageService.addDamagesToConditionReport(conditionReport.getVin(), generatedConditionReportId, listOfAddedDamagesById, listOfComments, true);
         System.out.println("it worked");
 
         return "redirect:/showAllConditionReports";
@@ -104,7 +104,7 @@ public class ConditionReportController {
         model.addAttribute("conditionReportConnectedUser", connectedUser);
         model.addAttribute("damagesOnConditionReport", carDamageService.getDamagesOnConditionReport(conditionReportId));
         model.addAttribute("customDamageComment", carDamageService.getCommentOnCarDamage(
-                conditionReportService.getConnectedCarOnConditionReport(conditionReportService.getConditionReportById(conditionReportId)).getVehicleNo(), // vehicleNo
+                conditionReportService.getConnectedCarOnConditionReport(conditionReportService.getConditionReportById(conditionReportId)).getVin(),
                         conditionReportId, // ConditionReportId
                         6) // damageId
 
@@ -134,11 +134,11 @@ public class ConditionReportController {
 
     @GetMapping("/getCreateConditionReport")
     public String getCreateConditionReport(
-            @RequestParam("vehicleNo") int vehicleNo,
+            @RequestParam("vin") int vin,
             Model model) {
 
-        model.addAttribute("vehicleNo", vehicleNo);
-        model.addAttribute("vin", carService.getCarByID(vehicleNo).getVin());
+        model.addAttribute("vin", vin);
+        model.addAttribute("vin", carService.getCarByID(vin).getVin());
         model.addAttribute("clientList", clientService.getAllClients());
         model.addAttribute("damageList", damageService.getDamages());
 
@@ -146,11 +146,11 @@ public class ConditionReportController {
     }
 
     @GetMapping("/getCreateConditionReportFDM")
-    public String getCreateConditionReportFDM(@RequestParam("vehicleNo") int vehicleNo,
+    public String getCreateConditionReportFDM(@RequestParam("vin") int vin,
                                               Model model) {
 
-        model.addAttribute("vehicleNo", vehicleNo);
-        model.addAttribute("vin", carService.getCarByID(vehicleNo).getVin());
+        model.addAttribute("vin", vin);
+        model.addAttribute("vin", carService.getCarByID(vin).getVin());
         model.addAttribute("clientList", clientService.getAllClients());
         model.addAttribute("damageList", damageService.getDamages());
 

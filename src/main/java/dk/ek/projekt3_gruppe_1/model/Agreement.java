@@ -6,7 +6,6 @@ public class Agreement {
 
     private int agreementId;
     private int clientId;
-    private int vehicleNo;
     private int vin;
     private LocalDate loanPeriodStart;
     private LocalDate loanPeriodEnd;
@@ -32,13 +31,6 @@ public class Agreement {
         this.clientId = clientId;
     }
 
-    public int getVehicleNo() {
-        return vehicleNo;
-    }
-
-    public void setVehicleNo(int vehicleNo) {
-        this.vehicleNo = vehicleNo;
-    }
 
     public int getVin() {
         return vin;
