@@ -52,4 +52,8 @@ public class CarService{
     public void setDamagedStatus(boolean b, int vin) {
         carRepo.setDamaged(b, vin);
     }
+
+    public void setIsActiveStatus(boolean b, int vin) {
+        carRepo.setActiveStatus(b, vin);
+    }
 }

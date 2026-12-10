@@ -162,5 +162,6 @@ VALUES
     ('Dæk og hjul'),
     ('Undervogn, styretøj og chassis'),
     ('Udsyn og ruder');
+
 INSERT INTO invoice(clientId, vin, loanPeriodStart, loanPeriodEnd, mileage, sum, isPaid)
-    VALUES (1, 1, '2026-12-07', '2026-12-12', 500, 1000, FALSE)
+    VALUES (1, 1, '2026-12-07', '2026-12-12', 500, 1000, FALSE);

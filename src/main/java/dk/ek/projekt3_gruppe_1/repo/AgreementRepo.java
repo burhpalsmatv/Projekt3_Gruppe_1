@@ -129,4 +129,18 @@ public class AgreementRepo {
         }
     }
 
+    public boolean isActive(int vin) {
+         String sql = "SELECT 1 FROM agreement WHERE vin = ? AND isActive = true";
+
+         try(Connection con = dataSource.getConnection();
+         PreparedStatement ps = con.prepareStatement(sql)) {
+             ps.setInt(1, vin);
+             try (ResultSet rs = ps.executeQuery()) {
+                 return rs.next();
+             }
+         } catch (SQLException e) {
+             e.printStackTrace();
+             throw new IllegalStateException("Could not find car with vehicleNo: " + vin + " ", e);
+         }
+    }
 }

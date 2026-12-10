@@ -13,10 +13,14 @@ public class AgreementService {
     @Autowired
     private AgreementRepo agreementRepo;
 
+    @Autowired
+    CarService carService;
+
     public void saveAgreement(Agreement agreement) {
         validateAgreement(agreement);
         agreement.setActive(true);
         agreementRepo.saveAgreement(agreement);
+        carService.setIsActiveStatus(!agreementRepo.isActive(agreement.getVin()), agreement.getVin());
     }
 
     public List<Agreement> getAllAgreements() {
