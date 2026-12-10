@@ -171,12 +171,11 @@ VALUES ('saul.emma@gmail.com', 'Emma', 'Saul', 'byen 2', '123456789', '00000001'
 
 INSERT INTO damage (title)
 VALUES
+    ('Ukategoriseret skade'),
     ('Lys og lygter'),
     ('Bremser'),
     ('Dæk og hjul'),
     ('Undervogn, styretøj og chassis'),
-    ('Udsyn og ruder'),
-    ('Ukategoriseret skade');
-
+    ('Udsyn og ruder');
 INSERT INTO invoice(clientId, vehicleNo, vin, loanPeriodStart, loanPeriodEnd, mileage, sum, isPaid)
     VALUES (1, 1, 1, '2026-12-07', '2026-12-12', 500, 1000, FALSE)
