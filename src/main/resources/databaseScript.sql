@@ -1,9 +1,9 @@
 DROP
-DATABASE IF EXISTS projekt3_gruppe_1_db;
+    DATABASE IF EXISTS projekt3_gruppe_1_db;
 CREATE
-DATABASE projekt3_gruppe_1_db;
+    DATABASE projekt3_gruppe_1_db;
 use
-projekt3_gruppe_1_db;
+    projekt3_gruppe_1_db;
 
 CREATE TABLE car
 (
@@ -47,12 +47,12 @@ CREATE TABLE client
 CREATE TABLE conditionRep
 (
 
-    conditionRepId     INT AUTO_INCREMENT PRIMARY KEY,
-    clientId  INT NOT NULL,
-    userId    INT NOT NULL,
-    vehicleNo INT NOT NULL,
-    vin       INT NOT NULL,
-    FDM boolean,
+    conditionRepId INT AUTO_INCREMENT PRIMARY KEY,
+    clientId       INT NOT NULL,
+    userId         INT NOT NULL,
+    vehicleNo      INT NOT NULL,
+    vin            INT NOT NULL,
+    FDM            boolean,
 
     CONSTRAINT fk_clientId
         FOREIGN KEY (clientId)
@@ -72,49 +72,23 @@ CREATE TABLE conditionRep
 
 );
 
-CREATE TABLE invoice
+CREATE TABLE agreement
 (
-
-    invoiceId       INT AUTO_INCREMENT PRIMARY KEY,
+    agreementId     INT AUTO_INCREMENT PRIMARY KEY,
     clientId        INT  NOT NULL,
     vehicleNo       INT  NOT NULL,
     vin             INT  NOT NULL,
-    loanPeriodStart date NOT NULL,
-    loanPeriodEnd   date NOT NULL,
-    mileage         FLOAT,
-    sum             FLOAT,
-    isPaid          BOOL,
+    loanPeriodStart DATE NOT NULL,
+    loanPeriodEnd   DATE NOT NULL,
+    isActive        BOOLEAN DEFAULT TRUE,
 
-    CONSTRAINT fk_clientId2
+    CONSTRAINT fk_agreement_client
         FOREIGN KEY (clientId)
             REFERENCES client (clientId),
 
-    CONSTRAINT fk_vehicleNo2
-        FOREIGN KEY (vehicleNo)
-            REFERENCES car (vehicleNo),
-
-    CONSTRAINT fk_vin2
-        FOREIGN KEY (vin)
-            REFERENCES car (vin)
-
-);
-
-CREATE TABLE agreement (
-    agreementId INT AUTO_INCREMENT PRIMARY KEY,
-    clientId INT NOT NULL,
-    vehicleNo INT NOT NULL,
-    vin INT NOT NULL,
-    loanPeriodStart DATE NOT NULL,
-    loanPeriodEnd DATE NOT NULL,
-    isActive BOOLEAN DEFAULT TRUE,
-
-    CONSTRAINT fk_agreement_client
-      FOREIGN KEY (clientId)
-          REFERENCES client(clientId),
-
     CONSTRAINT fk_agreement_car
         FOREIGN KEY (vehicleNo)
-            REFERENCES car(vehicleNo)
+            REFERENCES car (vehicleNo)
 );
 
 
@@ -122,7 +96,7 @@ CREATE TABLE damage
 (
 
     damageId INT AUTO_INCREMENT PRIMARY KEY,
-    title VARCHAR(100),
+    title    VARCHAR(100),
     price    FLOAT
 
 );
@@ -130,11 +104,11 @@ CREATE TABLE damage
 CREATE TABLE carDamage
 (
 
-    vehicleNo INT NOT NULL,
+    vehicleNo      INT NOT NULL,
     conditionRepId INT NOT NULL,
-    damageId INT NOT NULL,
-    active BOOL,
-    comment VARCHAR(1000),
+    damageId       INT NOT NULL,
+    active         BOOL,
+    comment        VARCHAR(1000),
 
     CONSTRAINT fk_vehicleNo3
         FOREIGN KEY (vehicleNo)
@@ -150,6 +124,26 @@ CREATE TABLE carDamage
 
 );
 
+CREATE TABLE invoice AS
+SELECT    client.clientId,
+          car.vin,
+          agreement.agreementId,
+          agreement.loanPeriodStart,
+          agreement.loanPeriodEnd
+FROM
+    client, car, agreement
+WHERE
+    client.clientId = client.clientId AND
+    car.vin = car.vin AND
+    agreement.agreementId = agreement.agreementId AND
+    agreement.loanPeriodStart = agreement.loanPeriodStart AND
+    agreement.loanPeriodEnd = agreement.loanPeriodEnd;
+
+ALTER TABLE invoice
+    ADD invoiceId INT AUTO_INCREMENT PRIMARY KEY,
+    ADD mileage FLOAT,
+    ADD sum FLOAT,
+    ADD isPaid BOOL;
 
 INSERT INTO car (vin, brand, model, color, steelPrice, registryFee, co2Emission, available)
 VALUES (001, 'lightning mcqueen', 'pit cup racer', 'red', 100000, 500, 12000, TRUE);
@@ -163,19 +157,19 @@ VALUES ('admin', 'admin', 'admin'),
        ('batman', '1234', 'admin'),
        ('data', '1234', 'data'),
        ('forretning', '1234', 'business'),
-       ('skade','1234','damage'),
-        ('demo', 'demo', 'admin');
+       ('skade', '1234', 'damage'),
+       ('demo', 'demo', 'admin');
 
 INSERT INTO client (mail, firstName, lastName, adress, phoneNo, cprNo)
 VALUES ('saul.emma@gmail.com', 'Emma', 'Saul', 'byen 2', '123456789', '00000001');
 
 INSERT INTO damage (title)
-VALUES
-    ('Ukategoriseret skade'),
-    ('Lys og lygter'),
-    ('Bremser'),
-    ('Dæk og hjul'),
-    ('Undervogn, styretøj og chassis'),
-    ('Udsyn og ruder');
-INSERT INTO invoice(clientId, vehicleNo, vin, loanPeriodStart, loanPeriodEnd, mileage, sum, isPaid)
-    VALUES (1, 1, 1, '2026-12-07', '2026-12-12', 500, 1000, FALSE)
+VALUES ('Ukategoriseret skade'),
+       ('Lys og lygter'),
+       ('Bremser'),
+       ('Dæk og hjul'),
+       ('Undervogn, styretøj og chassis'),
+       ('Udsyn og ruder');
+
+INSERT INTO invoice(clientId, vin, loanPeriodStart, loanPeriodEnd, mileage, sum, isPaid)
+VALUES (1, 1 , '2026-12-07', '2026-12-12', 500, 1000, FALSE)
