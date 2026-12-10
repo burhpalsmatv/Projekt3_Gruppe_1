@@ -22,7 +22,7 @@ public class CarDamageService {
         carDamageRepo.saveCarDamage(carDamage);
     }
 
-    public void addDamagesToConditionReport(int vehicleNo, int conditionReportId, List<Integer> addedDamagesById, String comments, boolean active) {
+    public void addDamagesToConditionReport(int vin, int conditionReportId, List<Integer> addedDamagesById, String comments, boolean active) {
 
         for (Integer damageId : addedDamagesById) {
 
@@ -32,10 +32,10 @@ public class CarDamageService {
                 comment = comments;
             }
 
-            createCarDamage(new CarDamage(vehicleNo, conditionReportId, damageId, comment, active));
+            createCarDamage(new CarDamage(vin, conditionReportId, damageId, comment, active));
         }
 
-        carService.setDamagedStatus(carDamageRepo.hasDamages(vehicleNo), vehicleNo);
+        carService.setDamagedStatus(carDamageRepo.hasDamages(vin), vin);
     }
 
     // Read
@@ -43,16 +43,16 @@ public class CarDamageService {
         return carDamageRepo.getDamagesOnConditionReport(conditionReportId);
     }
 
-    public List<CarDamage> getCarDamagesByVehicleNo(int vehicleNo) {
-        return carDamageRepo.getCarDamagesByVehicleNo(vehicleNo);
+    public List<CarDamage> getCarDamagesByVin(int vin) {
+        return carDamageRepo.getCarDamagesByVin(vin);
     }
 
-    public void deactivateCarDamage(int vehicleNo, int conditionReportId, int damageId) {
+    public void deactivateCarDamage(int vin, int conditionReportId, int damageId) {
 
-        carDamageRepo.deactivateCarDamage(vehicleNo, conditionReportId, damageId);
+        carDamageRepo.deactivateCarDamage(vin, conditionReportId, damageId);
 
         //Set damage status on car to false depending on if car has any active cardamages
-        carService.setDamagedStatus(carDamageRepo.hasDamages(vehicleNo), vehicleNo);
+        carService.setDamagedStatus(carDamageRepo.hasDamages(vin), vin);
     }
 
     public List<String> getCommentsOnDamages(int damageId) {
@@ -60,8 +60,8 @@ public class CarDamageService {
     }
 
     // Lav til en liste return senere istedet for enkelt String
-    public String getCommentOnCarDamage(int vehicleNo, int conditionReportId, int damageId) {
-        return carDamageRepo.getCommentOnCarDamage(vehicleNo, conditionReportId, damageId);
+    public String getCommentOnCarDamage(int vin, int conditionReportId, int damageId) {
+        return carDamageRepo.getCommentOnCarDamage(vin, conditionReportId, damageId);
     }
 
     // Update

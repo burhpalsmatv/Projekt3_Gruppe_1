@@ -7,7 +7,6 @@ import java.time.Period;
 public class Invoice {
     private int invoiceId;
     private int clientId;
-    private int vehicleNo;
     private int vin;
     private LocalDate loanPeriodStart;
     private LocalDate loanPeriodEnd;
@@ -17,10 +16,9 @@ public class Invoice {
 
     public Invoice(){}
 
-    public Invoice(int invoiceId, int clientId, int vehicleNo, int vin, LocalDate loanPeriodStart, LocalDate loanPeriodEnd, float mileage, float sum, boolean isPaid) {
+    public Invoice(int invoiceId, int clientId, int vin, LocalDate loanPeriodStart, LocalDate loanPeriodEnd, float mileage, float sum, boolean isPaid) {
         this.invoiceId = invoiceId;
         this.clientId = clientId;
-        this.vehicleNo = vehicleNo;
         this.vin = vin;
         this.loanPeriodStart = loanPeriodStart;
         this.loanPeriodEnd = loanPeriodEnd;
@@ -36,10 +34,6 @@ public class Invoice {
 
     public int getClientId() {
         return clientId;
-    }
-
-    public int getVehicleNo() {
-        return vehicleNo;
     }
 
     public int getVin() {
@@ -78,10 +72,6 @@ public class Invoice {
 
     public void setClientId(int clientId) {
         this.clientId = clientId;
-    }
-
-    public void setVehicleNo(int vehicleNo) {
-        this.vehicleNo = vehicleNo;
     }
 
     public void setVin(int vin) {

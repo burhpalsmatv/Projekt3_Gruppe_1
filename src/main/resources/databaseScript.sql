@@ -8,8 +8,7 @@ use
 CREATE TABLE car
 (
 
-    vehicleNo   int AUTO_INCREMENT PRIMARY KEY,
-    vin         INTEGER UNIQUE,
+    vin   int UNIQUE PRIMARY KEY,
     brand       VARCHAR(50),
     model       VARCHAR(50),
     color       VARCHAR(50),
@@ -47,12 +46,11 @@ CREATE TABLE client
 CREATE TABLE conditionRep
 (
 
-    conditionRepId INT AUTO_INCREMENT PRIMARY KEY,
-    clientId       INT NOT NULL,
-    userId         INT NOT NULL,
-    vehicleNo      INT NOT NULL,
-    vin            INT NOT NULL,
-    FDM            boolean,
+    conditionRepId     INT AUTO_INCREMENT PRIMARY KEY,
+    clientId  INT NOT NULL,
+    userId    INT NOT NULL,
+    vin       INT NOT NULL,
+    FDM boolean,
 
     CONSTRAINT fk_clientId
         FOREIGN KEY (clientId)
@@ -61,10 +59,6 @@ CREATE TABLE conditionRep
     CONSTRAINT fk_userId
         FOREIGN KEY (userId)
             REFERENCES user (userId),
-
-    CONSTRAINT fk_vehicleNo
-        FOREIGN KEY (vehicleNo)
-            REFERENCES car (vehicleNo),
 
     CONSTRAINT fk_vin
         FOREIGN KEY (vin)
@@ -76,8 +70,27 @@ CREATE TABLE agreement
 (
     agreementId     INT AUTO_INCREMENT PRIMARY KEY,
     clientId        INT  NOT NULL,
-    vehicleNo       INT  NOT NULL,
     vin             INT  NOT NULL,
+    loanPeriodStart date NOT NULL,
+    loanPeriodEnd   date NOT NULL,
+    mileage         FLOAT,
+    sum             FLOAT,
+    isPaid          BOOL,
+
+    CONSTRAINT fk_clientId2
+        FOREIGN KEY (clientId)
+            REFERENCES client (clientId),
+
+    CONSTRAINT fk_vin2
+        FOREIGN KEY (vin)
+            REFERENCES car (vin)
+
+);
+
+CREATE TABLE agreement (
+    agreementId INT AUTO_INCREMENT PRIMARY KEY,
+    clientId INT NOT NULL,
+    vin INT NOT NULL,
     loanPeriodStart DATE NOT NULL,
     loanPeriodEnd   DATE NOT NULL,
     isActive        BOOLEAN DEFAULT TRUE,
@@ -87,8 +100,8 @@ CREATE TABLE agreement
             REFERENCES client (clientId),
 
     CONSTRAINT fk_agreement_car
-        FOREIGN KEY (vehicleNo)
-            REFERENCES car (vehicleNo)
+        FOREIGN KEY (vin)
+            REFERENCES car(vin)
 );
 
 
@@ -104,15 +117,15 @@ CREATE TABLE damage
 CREATE TABLE carDamage
 (
 
-    vehicleNo      INT NOT NULL,
+    vin INT NOT NULL,
     conditionRepId INT NOT NULL,
     damageId       INT NOT NULL,
     active         BOOL,
     comment        VARCHAR(1000),
 
-    CONSTRAINT fk_vehicleNo3
-        FOREIGN KEY (vehicleNo)
-            REFERENCES car (vehicleNo),
+    CONSTRAINT fk_vin3
+        FOREIGN KEY (vin)
+            REFERENCES car (vin),
 
     CONSTRAINT fk_conditionRepId
         FOREIGN KEY (conditionRepId)
@@ -163,12 +176,12 @@ INSERT INTO client (mail, firstName, lastName, adress, phoneNo, cprNo)
 VALUES ('saul.emma@gmail.com', 'Emma', 'Saul', 'byen 2', '123456789', '00000001');
 
 INSERT INTO damage (title)
-VALUES ('Ukategoriseret skade'),
-       ('Lys og lygter'),
-       ('Bremser'),
-       ('Dæk og hjul'),
-       ('Undervogn, styretøj og chassis'),
-       ('Udsyn og ruder');
-
+VALUES
+    ('Ukategoriseret skade'),
+    ('Lys og lygter'),
+    ('Bremser'),
+    ('Dæk og hjul'),
+    ('Undervogn, styretøj og chassis'),
+    ('Udsyn og ruder');
 INSERT INTO invoice(clientId, vin, loanPeriodStart, loanPeriodEnd, mileage, sum, isPaid)
-VALUES (1, 1 , '2026-12-07', '2026-12-12', 500, 1000, FALSE)
+    VALUES (1, 1, '2026-12-07', '2026-12-12', 500, 1000, FALSE)

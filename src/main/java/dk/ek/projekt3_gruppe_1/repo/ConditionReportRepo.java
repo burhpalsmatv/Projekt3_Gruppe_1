@@ -23,16 +23,15 @@ public class ConditionReportRepo {
 
     // Create
     public int saveConditionReport(ConditionReport conditionReport) {
-        String sql = "INSERT INTO conditionRep(clientId, userId, vehicleNo, vin, fdm)"
-                + " VALUES(?, ?, ?, ?, ?)";
+        String sql = "INSERT INTO conditionRep(clientId, userId, vin, fdm)"
+                + " VALUES(?, ?, ?, ?)";
 
         try(Connection con = dataSource.getConnection();
             PreparedStatement statement = con.prepareStatement(sql, PreparedStatement.RETURN_GENERATED_KEYS)) {
             statement.setInt(1, conditionReport.getClientId());
             statement.setInt(2, conditionReport.getUserId());
-            statement.setInt(3, conditionReport.getVehicleNo());
-            statement.setInt(4, conditionReport.getVin());
-            statement.setBoolean(5, conditionReport.getIsFDM());
+            statement.setInt(3, conditionReport.getVin());
+            statement.setBoolean(4, conditionReport.getIsFDM());
 
             statement.executeUpdate();
 
@@ -65,7 +64,6 @@ public class ConditionReportRepo {
                 conditionReport.setConditionRepId(resultSet.getInt("conditionRepId"));
                 conditionReport.setClientId(resultSet.getInt("clientId"));
                 conditionReport.setUserId(resultSet.getInt("userId"));
-                conditionReport.setVehicleNo(resultSet.getInt("vehicleNo"));
                 conditionReport.setVin(resultSet.getInt("vin"));
 
                 listOfConditionReports.add(conditionReport);
@@ -91,7 +89,6 @@ public class ConditionReportRepo {
                     conditionReport.setConditionRepId(resultSet.getInt("conditionRepId"));
                     conditionReport.setClientId(resultSet.getInt("clientId"));
                     conditionReport.setUserId(resultSet.getInt("userId"));
-                    conditionReport.setVehicleNo(resultSet.getInt("vehicleNo"));
                     conditionReport.setVin(resultSet.getInt("vin"));
 
                     return conditionReport;

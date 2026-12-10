@@ -18,7 +18,7 @@
         <h1>Opret Tilsynsrapport - FDM</h1>
 
         <div>
-            <input type="checkbox" id="conditionReport" name="conditionReport" class="onoffswitch-checkbox" checked="checked" th:onclick="|location.href='@{/getCreateConditionReport(vehicleNo=${vehicleNo})}'|" />
+            <input type="checkbox" id="conditionReport" name="conditionReport" class="onoffswitch-checkbox" checked="checked" th:onclick="|location.href='@{/getCreateConditionReport(vin=${vin})}'|" />
             <label for="conditionReport">FDM Rapport?</label>
         </div>
 
@@ -67,7 +67,7 @@
                        placeholder="Indtast bilnummer"
                        required>
                        -->
-                <input type="hidden" id="vehicleNo" name="vehicleNo" th:value="${param.vehicleNo}"> <!-- automatisk -->
+                <input type="hidden" id="vin" name="vin" th:value="${param.vin}"> <!-- automatisk -->
 
                 <br>
                 <br>

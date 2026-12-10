@@ -32,12 +32,12 @@
                 </div>
 <br>
                 <div>
-                <select id="vehicleNo" name="vehicleNo" required onchange = "setVin(this)"> <!-- "onchange = ..." en del af JavaScript, se videre i Script -->
+                <select id="vin" name="vin" required onchange = "setVin(this)"> <!-- "onchange = ..." en del af JavaScript, se videre i Script -->
                     <option value="" disabled selected>Vælg bil</option>
                     <option th:each = "car : ${cars}"
-                            th:value = "${car.vehicleNo}"
+                            th:value = "${car.vin}"
                             th:attr="data-vin=${car.vin}"
-                            th:text = "|${car.vehicleNo} - ${car.brand}|">
+                            th:text = "|${car.vin} - ${car.brand}|">
                     </option>
                 </select>
                 </div>

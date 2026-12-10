@@ -61,16 +61,16 @@
                     <!-- VÆLG BIL -->
                     <div class="form-field">
 
-                        <label for="vehicleNo">Bil:</label>
+                        <label for="vin">Bil:</label>
 
-                        <select id="vehicleNo" name="vehicleNo" required>
+                        <select id="vin" name="vin" required>
 
                             <option value="" disabled selected>
                                 Vælg en bil
                             </option>
 
                             <option th:each="car : ${cars}"
-                                    th:value="${car.vehicleNo}"
+                                    th:value="${car.vin}"
                                     th:text="${car.vin + ' ' + car.brand + ' ' + car.model + ' ' + car.color}">
                                 Bilens info
                             </option>
