@@ -66,27 +66,6 @@ CREATE TABLE conditionRep
 
 );
 
-CREATE TABLE agreement
-(
-    agreementId     INT AUTO_INCREMENT PRIMARY KEY,
-    clientId        INT  NOT NULL,
-    vin             INT  NOT NULL,
-    loanPeriodStart date NOT NULL,
-    loanPeriodEnd   date NOT NULL,
-    mileage         FLOAT,
-    sum             FLOAT,
-    isPaid          BOOL,
-
-    CONSTRAINT fk_clientId2
-        FOREIGN KEY (clientId)
-            REFERENCES client (clientId),
-
-    CONSTRAINT fk_vin2
-        FOREIGN KEY (vin)
-            REFERENCES car (vin)
-
-);
-
 CREATE TABLE agreement (
     agreementId INT AUTO_INCREMENT PRIMARY KEY,
     clientId INT NOT NULL,
