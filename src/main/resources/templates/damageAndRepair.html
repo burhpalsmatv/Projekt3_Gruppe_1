@@ -19,7 +19,7 @@
             <div class="square" th:each="car : ${carList}"
                  style="border: 1px solid black; padding: 10px; margin: 10px; width: 200px;"> <!-- Midlertidig CSS -->
 
-                <a th:href="@{/showCar(vehicleNo=${car.vehicleNo})}" class="btn">
+                <a th:href="@{/showCar(vin=${car.vin})}" class="btn">
                     <div>
                         <label>VIN:</label>
                         <span th:text="${car.vin}">VIN</span>
@@ -45,7 +45,7 @@
             <div>
                 <!-- "Filter" + Det her kunne være sejt at lave som en tjekliste eller et andet sejt design. Lige nu er den bare funktional-->
                 <h3>Filter</h3>
-                <form action="/skadeogudbedring" method="get">
+                <form action="/damageAndRepair" method="get">
                     <label>
                         <select name="filter" onchange="this.form.submit()">
                             <!-- "onchange="this.form.submit()" er JavaScript som gør at vi ikke behøver have en SUBMIT knap, og den gør det automatisk når man trykker på en ny. Slet senere hvis der er problemer, fordi det er ikke en del af pensum :) -->

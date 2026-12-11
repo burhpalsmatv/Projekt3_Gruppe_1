@@ -1,12 +1,10 @@
 package dk.ek.projekt3_gruppe_1.model;
-
 import java.time.LocalDate;
 
 public class Agreement {
 
     private int agreementId;
     private int clientId;
-    private int vehicleNo;
     private int vin;
     private LocalDate loanPeriodStart;
     private LocalDate loanPeriodEnd;
@@ -14,6 +12,15 @@ public class Agreement {
 
     // Constructor
     public Agreement() {}
+
+    public Agreement(int agreementId, int clientId, int vin, LocalDate loanPeriodStart, LocalDate loanPeriodEnd, boolean isActive) {
+        this.agreementId = agreementId;
+        this.clientId = clientId;
+        this.vin = vin;
+        this.loanPeriodStart = loanPeriodStart;
+        this.loanPeriodEnd = loanPeriodEnd;
+        this.isActive = isActive;
+    }
 
     // Getters and setters
     public int getAgreementId() {
@@ -32,13 +39,6 @@ public class Agreement {
         this.clientId = clientId;
     }
 
-    public int getVehicleNo() {
-        return vehicleNo;
-    }
-
-    public void setVehicleNo(int vehicleNo) {
-        this.vehicleNo = vehicleNo;
-    }
 
     public int getVin() {
         return vin;

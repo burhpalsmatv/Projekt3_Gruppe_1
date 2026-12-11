@@ -1,6 +1,7 @@
 package dk.ek.projekt3_gruppe_1.controller;
 
 import dk.ek.projekt3_gruppe_1.model.Car;
+import dk.ek.projekt3_gruppe_1.service.AgreementService;
 import dk.ek.projekt3_gruppe_1.service.CarDamageService;
 import dk.ek.projekt3_gruppe_1.service.CarService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -19,6 +20,8 @@ public class CarController {
 
     @Autowired
     CarDamageService carDamageService;
+    @Autowired
+    private AgreementService agreementService;
 
     // Create
     @PostMapping ("/createCar")
@@ -37,22 +40,39 @@ public class CarController {
         return "showAllCars";
     }
 
+    //Lav måske en business controller
+    @GetMapping ("/business")
+    public String showAllActiveAgreements(Model model){
+        model.addAttribute("carListUnavailable", carService.getCars("unavailableAndNotDamaged"));
+        model.addAttribute("carListAll", carService.getCars(""));
+        model.addAttribute("carListAvailable", carService.getCars("available"));
+        model.addAttribute("carListUnavailable", carService.getCars("unavailable"));
+        model.addAttribute("carListDamaged", carService.getCars("damaged"));
+
+        model.addAttribute("agreementListActive", agreementService.getAgreements("active"));
+        model.addAttribute("agreementListNotActive", agreementService.getAgreements("notactive"));
+
+        return "business";
+        // Model model bruges til at sende informationer fra controller til HTML siden
+
+    }
+
     @GetMapping("/showCar")
     public String showCar(
-            @RequestParam(required = true) int vehicleNo,
+            @RequestParam(required = true) int vin,
             Model model) {
 
-        model.addAttribute("car", carService.getCarByID(vehicleNo));
-        model.addAttribute("carDamageList", carDamageService.getCarDamagesByVehicleNo(vehicleNo));
+        model.addAttribute("car", carService.getCarByID(vin));
+        model.addAttribute("carDamageList", carDamageService.getCarDamagesByVin(vin));
         return "showCar";
     }
 
     @PostMapping("/deactivateCarDamage")
-    public String deactivateCarDamage(@RequestParam int vehicleNo,
+    public String deactivateCarDamage(@RequestParam int vin,
                                       @RequestParam int conditionReportId,
                                       @RequestParam int damageId) {
-        carDamageService.deactivateCarDamage(vehicleNo, conditionReportId, damageId);
-        return "redirect:/showCar?vehicleNo=" + vehicleNo;
+        carDamageService.deactivateCarDamage(vin, conditionReportId, damageId);
+        return "redirect:/showCar?vin=" + vin;
     }
 
     @GetMapping("/sortCars")
@@ -75,13 +95,13 @@ public class CarController {
 
     // Delete
     @PostMapping ("/deleteCar")
-    public String deleteCar(@RequestParam int vehicleNo) {
-        carService.deleteCar(vehicleNo);
+    public String deleteCar(@RequestParam int vin) {
+        carService.deleteCar(vin);
         return "redirect:/cars";
     }
 
     // Sites
-    @GetMapping("/skadeogudbedring")
+    @GetMapping("/damageAndRepair")
     public String showDamageAndRepairPage(
             @RequestParam(required = false) String filter,
             Model model) {
@@ -92,7 +112,7 @@ public class CarController {
 
         model.addAttribute("carList", carService.getCars(filter));
         model.addAttribute("filter", filter); // Så den husker hvilket filter den stod på i HTML siden.
-        model.addAttribute("module", "skadeogudbedring");
-        return "skadeogudbedring";
+        model.addAttribute("module", "damageAndRepair");
+        return "damageAndRepair";
     }
 }

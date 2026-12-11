@@ -35,8 +35,8 @@ public class CarService{
         return carRepo.listOfCarByDate(sorter);
     }
 
-    public Car getCarByID(int vehicleNo) {
-        return carRepo.getCarByID(vehicleNo);
+    public Car getCarByID(int vin) {
+        return carRepo.getCarByID(vin);
     }
 
     // Update
@@ -45,11 +45,15 @@ public class CarService{
     }
 
     // Delete
-    public void deleteCar(int vehicleNo) {
-        carRepo.deleteCar(vehicleNo);
+    public void deleteCar(int vin) {
+        carRepo.deleteCar(vin);
     }
 
-    public void setDamagedStatus(boolean b, int vehicleNo) {
-        carRepo.setDamaged(b, vehicleNo);
+    public void setDamagedStatus(boolean b, int vin) {
+        carRepo.setDamaged(b, vin);
+    }
+
+    public void setIsActiveStatus(boolean b, int vin) {
+        carRepo.setActiveStatus(b, vin);
     }
 }

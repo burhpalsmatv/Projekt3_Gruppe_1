@@ -22,21 +22,20 @@ public class CarRepo {
 
     // Create
     public void saveCar(Car car) {
-        String sql = "INSERT INTO car(vehicleNo, vin, brand, model, color, steelPrice, registryFee, co2Emission, available, damaged)"
-                + "VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+        String sql = "INSERT INTO car(vin, brand, model, color, steelPrice, registryFee, co2Emission, available, damaged)"
+                + "VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?)";
 
         try(Connection con = dataSource.getConnection();
             PreparedStatement statement = con.prepareStatement(sql)) {
-            statement.setInt(1, car.getVehicleNo());
-            statement.setInt(2, car.getVin());
-            statement.setString(3, car.getBrand());
-            statement.setString(4, car.getModel());
-            statement.setString(5, car.getColor());
-            statement.setFloat(6, car.getSteelPrice());
-            statement.setFloat(7, car.getRegistryPrice());
-            statement.setFloat(8, car.getCo2Emission());
-            statement.setBoolean(9, car.isAvailable());
-            statement.setBoolean(10, car.isDamaged());
+            statement.setInt(1, car.getVin());
+            statement.setString(2, car.getBrand());
+            statement.setString(3, car.getModel());
+            statement.setString(4, car.getColor());
+            statement.setFloat(5, car.getSteelPrice());
+            statement.setFloat(6, car.getRegistryPrice());
+            statement.setFloat(7, car.getCo2Emission());
+            statement.setBoolean(8, car.isAvailable());
+            statement.setBoolean(9, car.isDamaged());
 
             statement.executeUpdate();
 
@@ -58,7 +57,7 @@ public class CarRepo {
 
         switch (filter) {
             // Switch case er til at undgå SQL injection, og så vi ikke blir hacket.
-            // Man kan kun vælge mellem 3 muligheder lige nu, og det er i en dropdown (Se skadeogudbedring.html og CarController ("/skadeogudbedring") ) )
+            // Man kan kun vælge mellem 3 muligheder lige nu, og det er i en dropdown (Se damageAndRepair.html og CarController ("/damageAndRepair") ) )
             case "all":
                 filterResult = "";
                 break;
@@ -70,21 +69,25 @@ public class CarRepo {
             case "unavailable":
                 filterResult = " WHERE available IS FALSE";
                 break;
+            case "unavailableAndNotDamaged":
+                filterResult = " WHERE available IS FALSE AND damaged IS NOT TRUE";
+                break;
 
-            default: // Ved ikke hvad gør, intelliJ foreslog.
+            case "damaged":
+                filterResult = " WHERE damaged IS TRUE";
+                break;
+
+            default: // Ved ikke hvad gør, intelliJ foreslog. lol
                 filterResult = "";
                 break;
         }
 
         String sql = "SELECT * FROM car" + filterResult;
 
-        try (Connection con = dataSource.getConnection();
-             PreparedStatement statement = con.prepareStatement(sql);
-             ResultSet resultSet = statement.executeQuery()) {
+        try (Connection con = dataSource.getConnection(); PreparedStatement statement = con.prepareStatement(sql); ResultSet resultSet = statement.executeQuery()) {
 
             while (resultSet.next()) {
                 Car car = new Car();
-                car.setVehicleNo(resultSet.getInt("VehicleNo"));
                 car.setVin(resultSet.getInt("vin"));
                 car.setBrand(resultSet.getString("brand"));
                 car.setModel(resultSet.getString("model"));
@@ -132,16 +135,13 @@ public class CarRepo {
                 sorterResult = " ORDER BY loanPeriodEnd DESC";
         }
 
-        String sql = "SELECT car.vehicleNo, car.vin, brand, model, color, steelPrice, registryFee, co2Emission, available, invoice.loanPeriodStart, invoice.loanPeriodEnd FROM car INNER JOIN invoice ON invoice.vehicleNo = car.vehicleNo AND invoice.vin = car.vin"
+        String sql = "SELECT car.vin, brand, model, color, steelPrice, registryFee, co2Emission, available, invoice.loanPeriodStart, invoice.loanPeriodEnd FROM car INNER JOIN invoice ON invoice.vin = car.vin"
                 + sorterResult;
 
-        try(Connection con = dataSource.getConnection();
-        PreparedStatement statement = con.prepareStatement(sql);
-        ResultSet resultSet = statement.executeQuery()){
+        try (Connection con = dataSource.getConnection(); PreparedStatement statement = con.prepareStatement(sql); ResultSet resultSet = statement.executeQuery()) {
 
             while (resultSet.next()) {
                 Car car = new Car();
-                car.setVehicleNo(resultSet.getInt("vehicleNo"));
                 car.setVin(resultSet.getInt("vin"));
                 car.setBrand(resultSet.getString("brand"));
                 car.setModel(resultSet.getString("model"));
@@ -157,7 +157,7 @@ public class CarRepo {
 
                 mapOfCars.put(car, invoice);
             }
-        } catch(SQLException e) {
+        } catch (SQLException e) {
             e.printStackTrace();
         }
         List<Car> listOfCars = new ArrayList<>(mapOfCars.keySet());
@@ -165,21 +165,19 @@ public class CarRepo {
     }
 
     // This is a midlertidig metode. Delete it when the real one is added
-    public Car getCarByID(int vehicleNo) {
+    public Car getCarByID(int vin) {
 
-        String sql = "SELECT * FROM car WHERE vehicleNo = ?";
+        String sql = "SELECT * FROM car WHERE vin = ?";
 
-        try (Connection con = dataSource.getConnection();
-             PreparedStatement statement = con.prepareStatement(sql)) {
+        try (Connection con = dataSource.getConnection(); PreparedStatement statement = con.prepareStatement(sql)) {
 
-            statement.setInt(1, vehicleNo);
+            statement.setInt(1, vin);
 
             ResultSet resultSet = statement.executeQuery();
 
             if (resultSet.next()) {
                 Car car = new Car();
 
-                car.setVehicleNo(resultSet.getInt("vehicleNo"));
                 car.setVin(resultSet.getInt("vin"));
                 car.setBrand(resultSet.getString("brand"));
                 car.setModel(resultSet.getString("model"));
@@ -203,35 +201,19 @@ public class CarRepo {
 
     // Update
     public void updateCar(Car updatedCar) {
-        String sql = "UPDATE car SET vin = ?, brand = ?, model = ?, color = ?, steelPrice = ?, registryFee = ?, co2Emission = ?, available = ?, damaged = ? WHERE vehicleNo = ?";
+        String sql = "UPDATE car SET brand = ?, model = ?, color = ?, steelPrice = ?, registryFee = ?, co2Emission = ?, available = ?, damaged = ? WHERE vin = ?";
 
         try(Connection con = dataSource.getConnection();
             PreparedStatement statement = con.prepareStatement(sql)) {
-            statement.setInt(1, updatedCar.getVin());
-            statement.setString(2, updatedCar.getBrand());
-            statement.setString(3, updatedCar.getModel());
-            statement.setString(4, updatedCar.getColor());
-            statement.setFloat(5, updatedCar.getSteelPrice());
-            statement.setFloat(6, updatedCar.getRegistryPrice());
-            statement.setFloat(7, updatedCar.getCo2Emission());
-            statement.setBoolean(8, updatedCar.isAvailable());
-            statement.setInt(9, updatedCar.getVehicleNo());
-            statement.setBoolean(10, updatedCar.isDamaged());
-            statement.executeUpdate();
-
-        } catch(SQLException e) {
-            e.printStackTrace();
-        }
-
-    }
-
-    // Delete
-    public void deleteCar(int vehicleNo) {
-        String sql = "DELETE FROM car WHERE vehicleNo = ?";
-
-        try (Connection con = dataSource.getConnection();
-             PreparedStatement statement = con.prepareStatement(sql)) {
-            statement.setInt(1, vehicleNo);
+            statement.setString(1, updatedCar.getBrand());
+            statement.setString(2, updatedCar.getModel());
+            statement.setString(3, updatedCar.getColor());
+            statement.setFloat(4, updatedCar.getSteelPrice());
+            statement.setFloat(5, updatedCar.getRegistryPrice());
+            statement.setFloat(6, updatedCar.getCo2Emission());
+            statement.setBoolean(7, updatedCar.isAvailable());
+            statement.setInt(8, updatedCar.getVin());
+            statement.setBoolean(9, updatedCar.isDamaged());
             statement.executeUpdate();
 
         } catch (SQLException e) {
@@ -240,28 +222,77 @@ public class CarRepo {
 
     }
 
-    //TODO check autocommit
-    public void setDamaged(boolean b, int vehicleNo) {
-        String sql1 = "SELECT damaged FROM car WHERE vehicleNo = ? FOR UPDATE";
-        String sql2 = "UPDATE car SET damaged = ? WHERE vehicleNo = ?";
+    // Delete
+    public void deleteCar(int vin) {
+        String sql = "DELETE FROM car WHERE vin = ?";
+
+        try (Connection con = dataSource.getConnection();
+             PreparedStatement statement = con.prepareStatement(sql)) {
+            statement.setInt(1, vin);
+            statement.executeUpdate();
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+
+    }
+
+    public void setActiveStatus(boolean b, int vin) {
+        String sql1 = "SELECT available FROM car WHERE vin = ? FOR UPDATE";
+        String sql2 = "UPDATE car SET available = ? WHERE vin = ?";
 
         try (Connection con = dataSource.getConnection()) {
             try {
                 con.setAutoCommit(false);
                 PreparedStatement ps1 = con.prepareStatement(sql1);
 
-                ps1.setInt(1, vehicleNo);
+                ps1.setInt(1, vin);
                 ResultSet rs = ps1.executeQuery();
 
-                if (!rs.next()) {
-                    throw new SQLException("Car not found " + vehicleNo);
+                if(!rs.next()){
+                    throw new SQLException("Car not found " + vin);
                 }
 
                 PreparedStatement ps2 = con.prepareStatement(sql2);
                 ps2.setBoolean(1, b);
-                ps2.setInt(2, vehicleNo);
+                ps2.setInt(2, vin);
 
-                if (ps2.executeUpdate() == 0) throw new Exception("Failed to update " + vehicleNo);
+                if(ps2.executeUpdate() == 0) throw new Exception("Failed to update " + vin);
+
+                con.commit();
+                con.setAutoCommit(true);
+            } catch (Exception e) {
+                con.rollback();
+                con.setAutoCommit(true);
+                e.printStackTrace();
+            }
+        } catch(SQLException e) {
+            e.printStackTrace();
+        }
+    }
+
+    //TODO check autocommit
+    public void setDamaged(boolean b, int vin) {
+        String sql1 = "SELECT damaged FROM car WHERE vin = ? FOR UPDATE";
+        String sql2 = "UPDATE car SET damaged = ? WHERE vin = ?";
+
+        try (Connection con = dataSource.getConnection()) {
+            try {
+                con.setAutoCommit(false);
+                PreparedStatement ps1 = con.prepareStatement(sql1);
+
+                ps1.setInt(1, vin);
+                ResultSet rs = ps1.executeQuery();
+
+                if (!rs.next()) {
+                    throw new SQLException("Car not found " + vin);
+                }
+
+                PreparedStatement ps2 = con.prepareStatement(sql2);
+                ps2.setBoolean(1, b);
+                ps2.setInt(2, vin);
+
+                if (ps2.executeUpdate() == 0) throw new Exception("Failed to update " + vin);
 
                 con.commit();
                 con.setAutoCommit(true);

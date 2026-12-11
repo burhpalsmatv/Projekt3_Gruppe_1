@@ -4,24 +4,21 @@ public class ConditionReport {
     private int conditionRepId;
     private int clientId;
     private int userId;
-    private int vehicleNo;
     private int vin;
     private boolean fdm;
 
     public ConditionReport(){}
 
-    public ConditionReport(int clientId, int userId, int vehicleNo, int vin) {
+    public ConditionReport(int clientId, int userId, int vin) {
         this.clientId = clientId;
         this.userId = userId;
-        this.vehicleNo = vehicleNo;
         this.vin = vin;
         this.fdm = false;
     }
 
-    public ConditionReport(int clientId, int userId, int vehicleNo, int vin, boolean fdm) {
+    public ConditionReport(int clientId, int userId, int vin, boolean fdm) {
         this.clientId = clientId;
         this.userId = userId;
-        this.vehicleNo = vehicleNo;
         this.vin = vin;
         this.fdm = fdm;
     }
@@ -37,10 +34,6 @@ public class ConditionReport {
 
     public int getUserId() {
         return this.userId;
-    }
-
-    public int getVehicleNo() {
-        return this.vehicleNo;
     }
 
     public int getVin() {
@@ -62,10 +55,6 @@ public class ConditionReport {
 
     public void setUserId(int userId) {
         this.userId = userId;
-    }
-
-    public void setVehicleNo(int vehicleNo) {
-        this.vehicleNo = vehicleNo;
     }
 
     public void setVin(int vin) {

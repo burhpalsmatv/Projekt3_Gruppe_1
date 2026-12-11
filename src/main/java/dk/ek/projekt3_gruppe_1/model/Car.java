@@ -1,7 +1,6 @@
 package dk.ek.projekt3_gruppe_1.model;
 
 public class Car {
-    private int vehicleNo;
     private int vin;
     private String brand;
     private String model;
@@ -14,8 +13,7 @@ public class Car {
 
     public Car(){}
 
-    public Car(int vehicleNo, int vin, String brand, String model, String color, float steelPrice, float registryPrice, float co2Emission, boolean available, boolean damaged) {
-        this.vehicleNo = vehicleNo;
+    public Car(int vin, String brand, String model, String color, float steelPrice, float registryPrice, float co2Emission, boolean available, boolean damaged) {
         this.vin = vin;
         this.brand = brand;
         this.model = model;
@@ -28,9 +26,6 @@ public class Car {
     }
 
     // Getters
-    public int getVehicleNo() {
-        return vehicleNo;
-    }
 
     public int getVin() {
         return vin;
@@ -69,9 +64,6 @@ public class Car {
     }
 
     // Setters
-    public void setVehicleNo(int vehicleNo) {
-        this.vehicleNo = vehicleNo;
-    }
 
     public void setVin(int vin) {
         this.vin = vin;

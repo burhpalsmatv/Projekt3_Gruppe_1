@@ -1,9 +1,6 @@
 package dk.ek.projekt3_gruppe_1.repo;
 
-import dk.ek.projekt3_gruppe_1.model.Car;
-import dk.ek.projekt3_gruppe_1.model.Client;
-import dk.ek.projekt3_gruppe_1.model.ConditionReport;
-import dk.ek.projekt3_gruppe_1.model.Invoice;
+import dk.ek.projekt3_gruppe_1.model.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 
@@ -21,19 +18,18 @@ public class InvoiceRepo {
 
     // Create
     public void saveInvoice(Invoice invoice) {
-        String sql = "INSERT INTO invoice(clientId, vehicleNo, vin, loanPeriodStart, loanPeriodEnd, mileage, sum, isPaid)"
-                + "VALUES(?, ?, ?, ?, ?, ?, ?, ?)";
+        String sql = "INSERT INTO invoice(clientId, vin, loanPeriodStart, loanPeriodEnd, mileage, sum, isPaid)"
+                + "VALUES (?, ?, ?, ?, ?, ?, ?)";
         try(Connection con = dataSource.getConnection();
             PreparedStatement statement = con.prepareStatement(sql)) {
 
             statement.setInt(1, invoice.getClientId());
-            statement.setInt(2, invoice.getVehicleNo());
-            statement.setInt(3, invoice.getVin());
-            statement.setDate(4, Date.valueOf(invoice.getLoanPeriodStart()));
-            statement.setDate(5, Date.valueOf(invoice.getLoanPeriodEnd()));
-            statement.setFloat(6, invoice.getMileage());
-            statement.setFloat(7, invoice.getSum());
-            statement.setBoolean(8, invoice.isPaid());
+            statement.setInt(2, invoice.getVin());
+            statement.setDate(3, Date.valueOf(invoice.getLoanPeriodStart()));
+            statement.setDate(4, Date.valueOf(invoice.getLoanPeriodEnd()));
+            statement.setFloat(5, invoice.getMileage());
+            statement.setFloat(6, invoice.getSum());
+            statement.setBoolean(7, invoice.isPaid());
 
             statement.executeUpdate();
 
@@ -86,7 +82,6 @@ public class InvoiceRepo {
 
                     invoice.setInvoiceId(resultSet.getInt("invoiceId"));
                     invoice.setClientId(resultSet.getInt("clientId"));
-                    invoice.setVehicleNo(resultSet.getInt("vehicleNo"));
                     invoice.setVin(resultSet.getInt("vin"));
                     invoice.setLoanPeriodStart(resultSet.getDate("loanPeriodStart").toLocalDate());
                     invoice.setLoanPeriodEnd(resultSet.getDate("loanPeriodEnd").toLocalDate());
@@ -105,6 +100,20 @@ public class InvoiceRepo {
     }
 
     // Update
+
+    public void updateInvoicePaid (Invoice invoice) {
+        String sql = "UPDATE invoice SET isPaid = ? WHERE invoiceId = ?";
+        try (Connection con = dataSource.getConnection();
+             PreparedStatement statement = con.prepareStatement(sql)) {
+
+            statement.setBoolean(1, invoice.isPaid());
+            statement.setInt(2, invoice.getInvoiceId());
+            statement.executeUpdate();
+
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+    }
 
     // Delete
     public void deleteInvoice(int invoiceId) {

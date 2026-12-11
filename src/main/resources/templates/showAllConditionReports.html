@@ -23,19 +23,19 @@
             <!-- Vælg bil -->
             <form method = "get" th:action = "@{/getCreateConditionReport}">
 
-                <label for = "vehicleNo" > Vælg bil: </label>
+                <label for = "vin" > Vælg bil: </label>
 
                 <!-- dropdown menu -->
-                <select id = "vehicleNo"
-                        name = "vehicleNo"
+                <select id = "vin"
+                        name = "vin"
                         onchange = "this.form.submit()">
 
                     <option value = "" > Vælg en bil </option>
 
                     <option th:each = "car : ${carList}"
-                            th:value = "${car.vehicleNo}"
-                            th:text = "${car.vehicleNo + ' - ' + car.brand + ' - ' + car.model}"
-                            th:selected = "${selectedCar != null and selectedCar.vehicleNo == car.vehicleNo}">
+                            th:value = "${car.vin}"
+                            th:text = "${car.vin + ' - ' + car.brand + ' - ' + car.model}"
+                            th:selected = "${selectedCar != null and selectedCar.vin == car.vin}">
                     </option>
 
                 </select>
@@ -57,11 +57,6 @@
                 <p>
                     <strong> Bruger ID: </strong>
                     <span th:text = "${selectedCar.userId}" ></span>
-                </p>
-
-                <p>
-                    <strong> Bilnummer: </strong>
-                    <span th:text = "${selectedCar.vehicleNo}" ></span>
                 </p>
 
                 <p>
@@ -104,10 +99,6 @@
             <form th:if = "${selectedCar != null}"
                   th:action = "@{/saveConditionReport}"
                   method = "post">
-
-                <input type = "hidden"
-                       name = "vehicleNo"
-                       th:value = "${selectedCar.vehicleNo}">
 
                 <input type = "hidden"
                        name = "vin"
@@ -163,7 +154,6 @@
                     <td th:text = "${report.conditionRepId}"></td>
                     <td th:text = "${report.clientId}"></td>
                     <td th:text = "${report.userId}"></td>
-                    <td th:text = "${report.vehicleNo}"></td>
                     <td th:text = "${report.vin}"></td>
                     <td>
                         <a th:href = "@{/showConditionReport(conditionReportId=${report.conditionRepId})}">
@@ -207,66 +197,13 @@
                 </p>
 
                 <p>
-                    <strong> Bilnummer: </strong>
-                    <span th:text = "${selectedReport.vehicleNo}"></span>
-                </p>
-
-                <p>
                     <strong> Stelnummer: </strong>
                     <span th:text = "${selectedReport.vin}"></span>
                 </p>
 
             </div>
         </div>
-
-        <!-- TABLE OF EXISTING INVOICES -->
-        <div class = "report-section">
-
-            <h2> Fakturaer </h2>
-
-            <a href="/createInvoice">Opret faktura</a>
-
-            <table class = "report-table">
-
-                <thead>
-                <tr>
-                    <th> Faktura ID </th>
-                    <th> Kunde ID </th>
-                    <th> Stelnummer </th>
-                    <th> Lejeperiode i dage </th>
-                    <th> Betalingsstatus </th>
-                    <th> Handling </th>
-                </tr>
-                </thead>
-
-                <tbody>
-                <tr th:each = "invoice : ${invoices}">
-                    <td th:text = "${invoice.invoiceId}"></td>
-                    <td th:text = "${invoice.clientId}"></td>
-                    <td th:text = "${invoice.vin}"></td>
-                    <td th:text = "${invoice.loanPeriodInDays}"></td>
-                    <td th:text="${invoice.isPaid} ? 'Betalt' : 'Ikke betalt'"></td>
-                    <td>
-                        <a th:href = "@{/showInvoice(invoiceId=${invoice.invoiceId})}">
-                            Åbn faktura
-                        </a>
-                    </td>
-                </tr>
-
-                </tbody>
-
-            </table>
-
-            <p th:if = "${invoices == null or invoices.isEmpty()}"
-               class = "report-no-data">
-                Ingen registrerede fakturaer.
-            </p>
-
-        </div>
-
     </div>
-
-
 </main>
 
 </body>

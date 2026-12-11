@@ -19,22 +19,22 @@ public class CarDamageRepo {
     @Autowired
     DataSource dataSource;
 
-    public List<CarDamage> getCarDamagesByVehicleNo(int vehicleNo) {
+    public List<CarDamage> getCarDamagesByVin(int vin) {
         List<CarDamage> listOfCarDamages = new ArrayList<>();
 
         String sql = "SELECT carDamage.*, damage.title AS damageTitle FROM carDamage "
                 + "JOIN damage ON carDamage.damageId = damage.damageId "
-                + "WHERE carDamage.vehicleNo = ? AND carDamage.active = true";
+                + "WHERE carDamage.vin = ? AND carDamage.active = true";
 
         try (Connection con = dataSource.getConnection();
              PreparedStatement statement = con.prepareStatement(sql)) {
 
-            statement.setInt(1, vehicleNo);
+            statement.setInt(1, vin);
 
             try (ResultSet resultSet = statement.executeQuery()) {
                 while (resultSet.next()) {
                     CarDamage carDamage = new CarDamage();
-                    carDamage.setVehicleNo(resultSet.getInt("vehicleNo"));
+                    carDamage.setVin(resultSet.getInt("vin"));
                     carDamage.setConditionReportId(resultSet.getInt("conditionRepId"));
                     carDamage.setDamageId(resultSet.getInt("damageId"));
                     carDamage.setDamageTitle(resultSet.getString("damageTitle"));
@@ -53,12 +53,12 @@ public class CarDamageRepo {
         return listOfCarDamages;
     }
 
-    public void deactivateCarDamage(int vehicleNo, int conditionReportId, int damageId) {
-        String sql = "UPDATE carDamage SET active = false WHERE vehicleNo = ? AND conditionRepId = ? AND damageId = ? AND active = true";
+    public void deactivateCarDamage(int vin, int conditionReportId, int damageId) {
+        String sql = "UPDATE carDamage SET active = false WHERE vin = ? AND conditionRepId = ? AND damageId = ? AND active = true";
 
         try (Connection con = dataSource.getConnection();
              PreparedStatement statement = con.prepareStatement(sql)) {
-            statement.setInt(1, vehicleNo);
+            statement.setInt(1, vin);
             statement.setInt(2, conditionReportId);
             statement.setInt(3, damageId);
 
@@ -76,12 +76,12 @@ public class CarDamageRepo {
             carDamage.setComment("");
         }
 
-        String sql = "INSERT INTO carDamage(vehicleNo, conditionRepId, damageId, comment, active)"
+        String sql = "INSERT INTO carDamage(vin, conditionRepId, damageId, comment, active)"
                 + " VALUES(?, ?, ?, ?, ?)";
 
         try(Connection con = dataSource.getConnection();
             PreparedStatement statement = con.prepareStatement(sql)) {
-            statement.setInt(1, carDamage.getVehicleNo());
+            statement.setInt(1, carDamage.getVin());
             statement.setInt(2, carDamage.getConditionReportId());
             statement.setInt(3, carDamage.getDamageId());
             statement.setString(4, carDamage.getComment());
@@ -129,14 +129,14 @@ public class CarDamageRepo {
         return listOfDamages;
     }
 
-    public String getCommentOnCarDamage(int vehicleNo, int conditionReportId, int damageId) {
+    public String getCommentOnCarDamage(int vin, int conditionReportId, int damageId) {
         String comment = "";
-        String sql = "SELECT comment FROM carDamage WHERE vehicleNo = ? AND conditionRepId = ? AND damageId = ?";
+        String sql = "SELECT comment FROM carDamage WHERE vin = ? AND conditionRepId = ? AND damageId = ?";
 
         try (Connection con = dataSource.getConnection();
              PreparedStatement statement = con.prepareStatement(sql)) {
 
-            statement.setInt(1, vehicleNo);
+            statement.setInt(1, vin);
             statement.setInt(2, conditionReportId);
             statement.setInt(3, damageId);
 
@@ -175,17 +175,17 @@ public class CarDamageRepo {
         return listOfComments;
     }
 
-    public boolean hasDamages(int vehicleNo) {
-        String sql = "SELECT 1 FROM carDamage WHERE vehicleNo = ? AND active = true";
+    public boolean hasDamages(int vin) {
+        String sql = "SELECT 1 FROM carDamage WHERE vin = ? AND active = true";
         try (Connection con = dataSource.getConnection();
              PreparedStatement ps = con.prepareStatement(sql)) {
-            ps.setInt(1, vehicleNo);
+            ps.setInt(1, vin);
             try (ResultSet rs = ps.executeQuery()) {
                 return rs.next();
             }
 
         } catch (SQLException e) {
-            throw new IllegalStateException("Could not find car with vehicleNo: " + vehicleNo + " ", e);
+            throw new IllegalStateException("Could not find car with vehicleNo: " + vin + " ", e);
         }
 
     }

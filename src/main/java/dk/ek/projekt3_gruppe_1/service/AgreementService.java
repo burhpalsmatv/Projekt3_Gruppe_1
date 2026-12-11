@@ -13,14 +13,22 @@ public class AgreementService {
     @Autowired
     private AgreementRepo agreementRepo;
 
+    @Autowired
+    CarService carService;
+
     public void saveAgreement(Agreement agreement) {
         validateAgreement(agreement);
         agreement.setActive(true);
         agreementRepo.saveAgreement(agreement);
+        carService.setIsActiveStatus(!agreementRepo.isActive(agreement.getVin()), agreement.getVin());
     }
 
     public List<Agreement> getAllAgreements() {
-        return agreementRepo.getAllAgreements();
+        return agreementRepo.getAgreements("");
+    }
+
+    public List<Agreement> getAgreements(String condition) {
+        return agreementRepo.getAgreements(condition);
     }
 
     public Agreement getAgreementById(int agreementId) {
@@ -43,7 +51,7 @@ public class AgreementService {
             throw new IllegalArgumentException("Du skal vælge en kunde.");
         }
 
-        if (agreement.getVehicleNo() <= 0) {
+        if (agreement.getVin() <= 0) {
             throw new IllegalArgumentException("Du skal vælge en bil.");
         }
 

@@ -20,7 +20,6 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.redirectedUrl;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 @WebMvcTest(CarDamageController.class)
 @Import({CarDamageService.class, CarService.class})
@@ -37,14 +36,14 @@ class CarDamageControllerTests {
 
     @Test
     void addingDamageToCarSavesDamageAndMarksCarAsDamaged() throws Exception {
-        int vehicleNo = 5;
+        int vin = 5;
         int conditionReportId = 12;
         int damageId = 1;
-        when(carDamageRepo.hasDamages(vehicleNo)).thenReturn(true);
+        when(carDamageRepo.hasDamages(vin)).thenReturn(true);
 
         // post request that submits/adds an entry in the cardamage table 
         mockMvc.perform(post("/addDamages")
-                        .param("vehicleNo", String.valueOf(vehicleNo))
+                        .param("vin", String.valueOf(vin))
                         .param("conditionReportId", String.valueOf(conditionReportId))
                         .param("listOfAddedDamagesById", String.valueOf(damageId))
                         .param("listOfComments", ""))
@@ -57,10 +56,10 @@ class CarDamageControllerTests {
         //retrieve the entry
         CarDamage savedDamage = damageCaptor.getValue();
         //evaluate entry
-        assertEquals(vehicleNo, savedDamage.getVehicleNo());
+        assertEquals(vin, savedDamage.getVin());
         assertEquals(conditionReportId, savedDamage.getConditionReportId());
         assertEquals(damageId, savedDamage.getDamageId());
         assertTrue(savedDamage.getActive());
-        verify(carRepo).setDamaged(true, vehicleNo);
+        verify(carRepo).setDamaged(true, vin);
     }
 }

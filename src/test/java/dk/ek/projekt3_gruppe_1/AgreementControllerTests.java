@@ -1,10 +1,10 @@
 package dk.ek.projekt3_gruppe_1;
 
 import dk.ek.projekt3_gruppe_1.controller.AgreementController;
+import dk.ek.projekt3_gruppe_1.controller.CarController;
+import dk.ek.projekt3_gruppe_1.controller.CarDamageController;
 import dk.ek.projekt3_gruppe_1.model.Agreement;
-import dk.ek.projekt3_gruppe_1.service.AgreementService;
-import dk.ek.projekt3_gruppe_1.service.CarService;
-import dk.ek.projekt3_gruppe_1.service.ClientService;
+import dk.ek.projekt3_gruppe_1.service.*;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
@@ -20,20 +20,21 @@ import java.util.Arrays;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
-@WebMvcTest (AgreementController.class)
+@WebMvcTest({AgreementController.class, CarController.class, CarDamageController.class})
 public class AgreementControllerTests {
 
     @Autowired
     private MockMvc mockMvc;
-
     @MockitoBean
     private AgreementService agreementService;
-
     @MockitoBean
     private ClientService clientService;
-
     @MockitoBean
     private CarService carService;
+    @MockitoBean
+    private InvoiceService invoiceService;
+    @MockitoBean
+    private CarDamageService carDamageService;
 
     @Test
     public void showAgreements() throws Exception {
@@ -41,7 +42,6 @@ public class AgreementControllerTests {
         Agreement a1 = new Agreement();
         a1.setAgreementId(1);
         a1.setClientId(3);
-        a1.setVehicleNo(5);
         a1.setVin(79);
         a1.setLoanPeriodStart(LocalDate.of(2026, 1, 1));
         a1.setLoanPeriodEnd(LocalDate.of(2026, 12, 31));
@@ -50,7 +50,6 @@ public class AgreementControllerTests {
         Agreement a2 = new Agreement();
         a2.setAgreementId(2);
         a2.setClientId(4);
-        a2.setVehicleNo(6);
         a2.setVin(80);
         a2.setLoanPeriodStart(LocalDate.of(2026, 5, 1));
         a2.setLoanPeriodEnd(LocalDate.of(2027, 11, 30));
@@ -72,12 +71,11 @@ public class AgreementControllerTests {
     public void createAgreement() throws Exception {
 
         mockMvc.perform(post("/postCreateAgreement")
-                .param("clientId", "3")
-                .param("vehicleNo", "5")
-                .param("vin", "79")
-                .param("loanPeriodStart", "2026-01-01")
-                .param("loanPeriodEnd", "2026-12-31")
-                .param("active", "true"))
+                        .param("clientId", "3")
+                        .param("vin", "79")
+                        .param("loanPeriodStart", "2026-01-01")
+                        .param("loanPeriodEnd", "2026-12-31")
+                        .param("active", "true"))
 
                 .andExpect(status().is3xxRedirection())
                 .andExpect(redirectedUrl("/agreements"));
@@ -85,9 +83,6 @@ public class AgreementControllerTests {
         verify(agreementService, times(1)).saveAgreement(any(Agreement.class));
 
     }
-
-
-
 
 
 }

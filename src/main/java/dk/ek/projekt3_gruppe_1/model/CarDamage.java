@@ -1,22 +1,22 @@
 package dk.ek.projekt3_gruppe_1.model;
 
 public class CarDamage {
-    private int vehicleNo;
+    private int vin;
     private int conditionReportId;
     private int damageId;
     private String damageTitle;
     private String comment;
     private boolean active;
 
-    public CarDamage(int vehicleNo, int conditionReportId, int damageId, String comment, boolean active) {
-        this.vehicleNo = vehicleNo;
+    public CarDamage(int vin, int conditionReportId, int damageId, String comment, boolean active) {
+        this.vin = vin;
         this.conditionReportId = conditionReportId;
         this.damageId = damageId;
         this.comment = comment;
         this.active = active;
     }
-    public CarDamage(int vehicleNo, int conditionReportId, int damageId, String comment) {
-        this.vehicleNo = vehicleNo;
+    public CarDamage(int vin, int conditionReportId, int damageId, String comment) {
+        this.vin = vin;
         this.conditionReportId = conditionReportId;
         this.damageId = damageId;
         this.comment = comment;
@@ -27,8 +27,8 @@ public class CarDamage {
     }
 
     // Getters
-    public int getVehicleNo() {
-        return this.vehicleNo;
+    public int getVin() {
+        return this.vin;
     }
 
     public int getConditionReportId() {
@@ -52,8 +52,8 @@ public class CarDamage {
     }
 
     // Setters
-    public void setVehicleNo(int vehicleNo) {
-        this.vehicleNo = vehicleNo;
+    public void setVin(int vin) {
+        this.vin = vin;
     }
 
     public void setConditionReportId(int conditionReportId) {

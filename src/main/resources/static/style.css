@@ -305,6 +305,14 @@ main {
     border-radius: 10px;
     padding: 25px;
     margin-bottom: 25px;
+    background-color: whitesmoke;
+}
+
+.form-section-small {
+    border-radius: 5px;
+    padding: 25px;
+    margin-bottom: 25px;
+    width: 20%;
 }
 
 /* Baggrund og afstand omkring bil- og rapportoplysninger */
