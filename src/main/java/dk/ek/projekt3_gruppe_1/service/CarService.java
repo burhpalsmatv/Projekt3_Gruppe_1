@@ -40,8 +40,8 @@ public class CarService{
     }
 
     // Update
-    public void editCar(Car car){
-        carRepo.updateCar(car);
+    public void editCar(int vin, String brand, String model, String color, float steelPrice, float registryFee, float co2Emission, boolean available, boolean damaged){
+        carRepo.updateCar(vin, brand, model, color, steelPrice, registryFee, co2Emission, available, damaged);
     }
 
     // Delete

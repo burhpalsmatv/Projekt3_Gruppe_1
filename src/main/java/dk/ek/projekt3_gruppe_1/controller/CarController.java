@@ -27,7 +27,7 @@ public class CarController {
     @PostMapping ("/createCar")
     public String createCar(@ModelAttribute Car car){
         carService.createCar(car);
-        return "redirect:/cars";
+        return "redirect:/showAllCars";
     // @ModelAttribute Car car bruges fordi en bil indeholder flere oplysninger
     // som vi gerne vil modtage samlet i ét Car-objekt i stedet for at modtage hver oplysning separat.
     }
@@ -87,17 +87,38 @@ public class CarController {
     }
 
     // Update
+    @GetMapping("/getEditCar")
+    public String editCar(@RequestParam("vin") int vin, @RequestParam("brand") String brand, @RequestParam("model") String model,
+                          @RequestParam("color") String color, @RequestParam("steelPrice") float steelPrice,
+                          @RequestParam("registryPrice") float registryPrice, @RequestParam("co2Emission") float co2Emission,
+                          @RequestParam(value="available", required = false) boolean available, @RequestParam(value="damaged", required = false) boolean damaged, Model car) {
+
+        car.addAttribute("vin", vin);
+        car.addAttribute("brand", brand);
+        car.addAttribute("model", model);
+        car.addAttribute("color", color);
+        car.addAttribute("steelPrice", steelPrice);
+        car.addAttribute("registryPrice", registryPrice);
+        car.addAttribute("co2Emission", co2Emission);
+        car.addAttribute("available", available);
+        car.addAttribute("damaged", damaged);
+        return "editCar";
+    }
+
     @PostMapping ("/editCar")
-    public String editCar(@ModelAttribute Car car){
-        carService.editCar(car);
-        return "redirect:/cars";
+    public String editCar(@RequestParam("vin") int vin, @RequestParam("brand") String brand, @RequestParam("model") String model,
+                          @RequestParam("color") String color, @RequestParam("steelPrice") float steelPrice,
+                          @RequestParam("registryPrice") float registryPrice, @RequestParam("co2Emission") float co2Emission,
+                          @RequestParam(value="available", required = false) boolean available, @RequestParam(value="damaged", required = false) boolean damaged){
+        carService.editCar(vin, brand, model, color, steelPrice, registryPrice, co2Emission, available, damaged);
+        return "redirect:/showCar?vin=" + vin;
     }
 
     // Delete
     @PostMapping ("/deleteCar")
     public String deleteCar(@RequestParam int vin) {
         carService.deleteCar(vin);
-        return "redirect:/cars";
+        return "redirect:/showAllCars";
     }
 
     // Sites
