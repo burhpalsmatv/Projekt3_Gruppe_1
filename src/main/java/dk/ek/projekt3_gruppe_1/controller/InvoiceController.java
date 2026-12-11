@@ -1,5 +1,6 @@
 package dk.ek.projekt3_gruppe_1.controller;
 
+import dk.ek.projekt3_gruppe_1.model.Client;
 import dk.ek.projekt3_gruppe_1.model.Invoice;
 import dk.ek.projekt3_gruppe_1.service.CarService;
 import dk.ek.projekt3_gruppe_1.service.ClientService;
@@ -50,6 +51,7 @@ import org.springframework.web.bind.annotation.RequestParam;
             @RequestParam int invoiceId,
             Model model) {
         model.addAttribute("invoice", invoiceService.getInvoiceById(invoiceId));
+        model.addAttribute("connectedClient", invoiceService.getConnectedClientOnInvoice(invoiceService.getInvoiceById(invoiceId)));
 
         return "invoice&clients/showInvoice";
     }
@@ -64,6 +66,10 @@ import org.springframework.web.bind.annotation.RequestParam;
     }
 
     // Delete
-
+    @PostMapping ("/deleteInvoice")
+    public String deleteInvoice(@RequestParam int invoiceId) {
+        invoiceService.deleteInvoice(invoiceId);
+        return "redirect:/agreements";
+    }
 
 }

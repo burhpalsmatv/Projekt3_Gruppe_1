@@ -22,19 +22,56 @@
 
             <h2> Detaljer </h2>
 
+            <p>
+                <strong> kunde: </strong>
+                <span th:text = "${invoice.clientId + ' - ' + connectedClient?.lastName}" ></span>
+            </p>
+
+            <p>
+                <strong> stelnummer for bil: </strong>
+                <span th:text = "${invoice.vin}" ></span>
+            </p>
+
+            <p>
+                <strong> Startdato for lejeperiode: </strong>
+                <span th:text = "${invoice.loanPeriodStart}" ></span>
+            </p>
+
+            <p>
+                <strong> Slutdato for lejeperiode: </strong>
+                <span th:text = "${invoice.loanPeriodEnd}" ></span>
+            </p>
+
+            <p>
+                <strong> Lejeperiode i dage: </strong>
+                <span th:text = "${invoice.loanPeriodInDays}" ></span>
+            </p>
+
+            <p>
+                <strong> Mileage(?) </strong>
+                <span th:text = "${invoice.mileage}" ></span>
+            </p>
+
+            <p>
+                <strong> total sum: </strong>
+                <span th:text = "${invoice.sum + ' DKK'}" ></span>
+            </p>
+
+            <p>
+                <strong> Betalingsstatus: </strong>
+                <span th:text="${invoice.isPaid} ? 'Betalt' : 'Ikke betalt'"></span>
+            </p>
+
             <form th:action = "@{/updateInvoicePaid}"
                   th:object = "${invoice}"
                   method = "post">
 
                 <input type = "hidden" th:field = "*{invoiceId}">
 
-                <button type = "submit" name="paid" value="true" class = "agreement-button">
+                <button type = "submit" name="paid" value="true" th:unless= "${invoice.paid}" class = "agreement-button">
                     Markér betalt
                 </button>
 
-                <button type = "submit" class = "agreement-button">
-                    Gem ændringer
-                </button>
 
             </form>
 
@@ -43,9 +80,8 @@
         <!-- SLET LEJEAFTALE -->
         <div class = "agreement-section">
 
-            <form th:action = "@{/deleteInvoice/{invoiceId}(invoiceId=${invoice.invoiceId})}"
-                  method = "post">
-
+            <form th:action="@{/deleteInvoice}" method="post">
+                <input type="hidden" name="invoiceId" th:value="${invoice.getInvoiceId()}">
                 <button type = "submit" class = "cancelbutton">
                     Slet Faktura
                 </button>
