@@ -72,5 +72,7 @@ public class InvoiceService {
     }
 
     // Delete
-    public void deleteInvoice() {}
+    public void deleteInvoice(int invoiceId) {
+        invoiceRepo.deleteInvoice(invoiceId);
+    }
 }

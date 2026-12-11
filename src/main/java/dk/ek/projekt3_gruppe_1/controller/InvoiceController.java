@@ -51,9 +51,7 @@ import org.springframework.web.bind.annotation.RequestParam;
             @RequestParam int invoiceId,
             Model model) {
         model.addAttribute("invoice", invoiceService.getInvoiceById(invoiceId));
-
-        Client connectedClient =
-                invoiceService.getConnectedClientOnInvoice(invoiceService.getInvoiceById(invoiceId));
+        model.addAttribute("connectedClient", invoiceService.getConnectedClientOnInvoice(invoiceService.getInvoiceById(invoiceId)));
 
         return "invoice&clients/showInvoice";
     }
@@ -68,6 +66,10 @@ import org.springframework.web.bind.annotation.RequestParam;
     }
 
     // Delete
-
+    @PostMapping ("/deleteInvoice")
+    public String deleteInvoice(@RequestParam int invoiceId) {
+        invoiceService.deleteInvoice(invoiceId);
+        return "redirect:/agreements";
+    }
 
 }
