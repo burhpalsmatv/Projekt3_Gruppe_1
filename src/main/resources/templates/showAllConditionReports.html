@@ -143,21 +143,21 @@
                     <th> Rapport ID </th>
                     <th> Kunde ID </th>
                     <th> Bruger ID </th>
-                    <th> Bilnummer </th>
                     <th> Stelnummer </th>
-                    <th> Handling </th>
+                    <th> Tilsynsrapport </th>
                 </tr>
                 </thead>
 
                 <tbody>
                 <tr th:each = "report : ${reports}">
+
                     <td th:text = "${report.conditionRepId}"></td>
                     <td th:text = "${report.clientId}"></td>
                     <td th:text = "${report.userId}"></td>
                     <td th:text = "${report.vin}"></td>
                     <td>
-                        <a th:href = "@{/showConditionReport(conditionReportId=${report.conditionRepId})}">
-                            Åbn rapport
+                        <a class = "button" th:href = "@{/showConditionReport(conditionReportId=${report.conditionRepId})}">
+                            Vis
                         </a>
                     </td>
 

@@ -32,8 +32,18 @@ public class AgreementService {
     }
 
     public Agreement getAgreementById(int agreementId) {
+
         return agreementRepo.getAgreementById(agreementId);
     }
+
+    public List<Agreement> getAgreementsByClientId(int clientId){
+        return agreementRepo.getAgreementByClientId(clientId);
+    }
+
+    public int getTotalAgreementsByClientId(int clientId){
+        return agreementRepo.getAgreementByClientId(clientId).size();
+    }
+
 
     public void updateAgreement(Agreement agreement) {
         validateAgreement(agreement);

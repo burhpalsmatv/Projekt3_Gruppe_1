@@ -25,6 +25,10 @@
                     <a th:href="@{/showAllCars}">Biler</a>
                 </li>
 
+                <li th:classappend="${module == 'showAllClients' ? 'active' : ''}">
+                    <a th:href="@{/showAllClients}">Kunder</a>
+                </li>
+
                 <li th:classappend="${module == 'damageAndRepair' ? 'active' : ''}">
                     <a th:href="@{/damageAndRepair}">Skade og Udbedring</a>
                 </li>

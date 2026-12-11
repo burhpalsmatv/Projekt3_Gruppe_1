@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="da" xmlns:th="https://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title> Lejeaftale </title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+
+<body>
+
+<div th:replace = "~{fragments/header :: header}"></div>
+
+<main>
+
+    <div class = "form-container">
+        <h1> Kundens lejehistorik</h1>
+
+        <!-- KUNDEOPLYSNINGER-->
+        <div class = "form-section">
+            <h2>Kundeoplysninger</h2>
+
+            <p>Kunde ID: <span th:text="${client.clientId}"></span></p>
+            <p>Fornavn: <span th:text="${client.firstName}"></span></p>
+            <p>Efternavn: <span th:text="${client.lastName}"></span></p>
+            <p>Mail: <span th:text="${client.mail}"></span></p>
+            <p>Telefonnummer: <span th:text="${client.phoneNo}"></span></p>
+
+        </div>
+
+        <!-- LEJEHISTORIK-->
+        <div class = "form-section">
+            <h2>Lejehistorik</h2>
+            <table class="agreement-table">
+
+                <thead>
+                <tr>
+                    <th>Aftale ID</th>
+                    <th>Stelnummer</th>
+                    <th>Startdato</th>
+                    <th>Slutdato</th>
+                    <th>Status</th>
+                </tr>
+                </thead>
+
+                <tbody>
+                <tr th:each="agreement : ${agreementList}">
+
+                    <td th:text="${agreement.agreementId}"></td>
+                    <td th:text="${agreement.vin}"></td>
+                    <td th:text="${agreement.loanPeriodStart}"></td>
+                    <td th:text="${agreement.loanPeriodEnd}"></td>
+                    <td th:text="${agreement.active ? 'Aktiv' : 'Afsluttet'}"></td>
+                </tr>
+
+                <tr th:if="${#lists.isEmpty(agreementList)}">
+                    <td colspan="5">Kunden har ingen lejeaftaler.</td>
+                </tr>
+
+                </tbody>
+            </table>
+
+            <p>
+                <strong> Samlet antal lejede biler: </strong>
+                <span th:text="${totalAgreements}"></span>
+            </p>
+    </div>
+        <a th:href="@{/showAllClients}">Tilbage til alle kunder</a>
+    </div>
+
+</main>
+</body>
+</html>

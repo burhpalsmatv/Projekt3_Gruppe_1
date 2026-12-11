@@ -1,7 +1,6 @@
 package dk.ek.projekt3_gruppe_1.repo;
 
-import dk.ek.projekt3_gruppe_1.enums.ClientFilter;
-import dk.ek.projekt3_gruppe_1.model.Car;
+
 import dk.ek.projekt3_gruppe_1.model.Client;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -24,7 +23,6 @@ public class ClientRepo {
     // Create
 
     // Read
-
 
     public List<Client> getClients(String filter) {
 
@@ -66,13 +64,64 @@ public class ClientRepo {
                 client.setMail(resultSet.getString("mail"));
                 client.setFirstName(resultSet.getString("firstName"));
                 client.setLastName(resultSet.getString("lastName"));
-                client.setAddress(resultSet.getString("address"));
+                client.setAddress(resultSet.getString("adress"));
                 client.setPhoneNo(resultSet.getString("phoneNo"));
                 client.setCprNo(resultSet.getString("cprNo"));
 
                 listOfClients.add(client);
             }
 
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+
+        return listOfClients;
+    }
+
+    public List<Client> getClients(String filter, String search){
+        List<Client> listOfClients = new ArrayList<>();
+
+        if(filter == null){
+            filter = "all";
+        }
+
+        StringBuilder sql = new StringBuilder("SELECT * FROM client WHERE 1=1");
+
+        if (filter.equals("male")) {
+            sql.append(" AND CAST(RIGHT(cprNo, 1) AS UNSIGNED) % 2 = 1");
+        } else if (filter.equals("female")) {
+            sql.append(" AND CAST(RIGHT(cprNo, 1) AS UNSIGNED) % 2 = 0");
+        }
+
+        if (search != null && !search.isBlank()) {
+            sql.append(" AND (firstName LIKE ? OR lastName LIKE ?)");
+        }
+
+        try (Connection con = dataSource.getConnection();
+             PreparedStatement statement = con.prepareStatement(sql.toString())) {
+
+            if (search != null && !search.isBlank()) {
+                String searchValue = "%" + search + "%";
+
+                statement.setString(1, searchValue);
+                statement.setString(2, searchValue);
+            }
+
+            try (ResultSet resultSet = statement.executeQuery()) {
+
+                while (resultSet.next()) {
+                    Client client = new Client();
+                    client.setClientId(resultSet.getInt("clientId"));
+                    client.setMail(resultSet.getString("mail"));
+                    client.setFirstName(resultSet.getString("firstName"));
+                    client.setLastName(resultSet.getString("lastName"));
+                    client.setAddress(resultSet.getString("adress"));
+                    client.setPhoneNo(resultSet.getString("phoneNo"));
+                    client.setCprNo(resultSet.getString("cprNo"));
+
+                    listOfClients.add(client);
+                }
+            }
         } catch (SQLException e) {
             throw new RuntimeException(e);
         }
@@ -95,7 +144,7 @@ public class ClientRepo {
                     client.setMail(resultSet.getString("mail"));
                     client.setFirstName(resultSet.getString("firstName"));
                     client.setLastName(resultSet.getString("lastName"));
-                    client.setAddress(resultSet.getString("address"));
+                    client.setAddress(resultSet.getString("adress"));
                     client.setPhoneNo(resultSet.getString("phoneNo"));
                     client.setCprNo(resultSet.getString("cprNo"));
 

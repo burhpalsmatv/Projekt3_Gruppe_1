@@ -80,10 +80,46 @@ public class AgreementRepo {
         return listOfAgreements;
     }
 
+    public List<Agreement> getAgreementByClientId(int clientId) {
+        List<Agreement> listOfAgreements = new ArrayList<>();
+
+        String sql = "SELECT * FROM agreement WHERE clientId=?";
+
+        try (Connection con = dataSource.getConnection();
+             PreparedStatement statement = con.prepareStatement(sql)) {
+
+            statement.setInt(1, clientId);
+
+
+            try (ResultSet resultSet = statement.executeQuery()) {
+
+                while (resultSet.next()) {
+                    Agreement agreement = new Agreement();
+
+                    agreement.setAgreementId(resultSet.getInt("agreementId"));
+                    agreement.setClientId(resultSet.getInt("clientId"));
+                    agreement.setVin(resultSet.getInt("vin"));
+                    agreement.setLoanPeriodStart(resultSet.getDate("loanPeriodStart").toLocalDate());
+                    agreement.setLoanPeriodEnd(resultSet.getDate("loanPeriodEnd").toLocalDate());
+                    agreement.setActive(resultSet.getBoolean("isActive"));
+
+                    listOfAgreements.add(agreement);
+                }
+            }
+
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+
+        return listOfAgreements;
+
+    }
+
     public Agreement getAgreementById(int agreementId) {
         String sql = "SELECT * FROM agreement WHERE agreementID=?";
 
-        try (Connection con = dataSource.getConnection(); PreparedStatement statement = con.prepareStatement(sql)) {
+        try (Connection con = dataSource.getConnection();
+             PreparedStatement statement = con.prepareStatement(sql)) {
 
             statement.setInt(1, agreementId);
 
@@ -110,6 +146,8 @@ public class AgreementRepo {
         return null;
 
     }
+
+
 
     public void updateAgreement (Agreement agreement) {
         String sql = "UPDATE agreement SET clientId = ?, vin = ?, " +
