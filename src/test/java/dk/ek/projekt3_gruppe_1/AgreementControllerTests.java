@@ -1,10 +1,10 @@
 package dk.ek.projekt3_gruppe_1;
 
 import dk.ek.projekt3_gruppe_1.controller.AgreementController;
+import dk.ek.projekt3_gruppe_1.controller.CarController;
+import dk.ek.projekt3_gruppe_1.controller.CarDamageController;
 import dk.ek.projekt3_gruppe_1.model.Agreement;
-import dk.ek.projekt3_gruppe_1.service.AgreementService;
-import dk.ek.projekt3_gruppe_1.service.CarService;
-import dk.ek.projekt3_gruppe_1.service.ClientService;
+import dk.ek.projekt3_gruppe_1.service.*;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
@@ -20,20 +20,21 @@ import java.util.Arrays;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
-@WebMvcTest(AgreementController.class)
+@WebMvcTest({AgreementController.class, CarController.class, CarDamageController.class})
 public class AgreementControllerTests {
 
     @Autowired
     private MockMvc mockMvc;
-
     @MockitoBean
     private AgreementService agreementService;
-
     @MockitoBean
     private ClientService clientService;
-
     @MockitoBean
     private CarService carService;
+    @MockitoBean
+    private InvoiceService invoiceService;
+    @MockitoBean
+    private CarDamageService carDamageService;
 
     @Test
     public void showAgreements() throws Exception {
