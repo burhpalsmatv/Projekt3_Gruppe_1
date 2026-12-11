@@ -22,6 +22,18 @@
 
             <h2> Detaljer </h2>
 
+            <p>
+                <strong> kunde: </strong>
+                <span th:text = "${invoiceConnectedClient.lastName}" ></span>
+            </p>
+            private int invoiceId;
+            private int clientId;
+            private int vin;
+            private LocalDate loanPeriodStart;
+            private LocalDate loanPeriodEnd;
+            private float mileage;
+            private float sum;
+            private boolean isPaid;
             <form th:action = "@{/updateInvoicePaid}"
                   th:object = "${invoice}"
                   method = "post">

@@ -1,6 +1,8 @@
 package dk.ek.projekt3_gruppe_1.service;
 
 import dk.ek.projekt3_gruppe_1.model.Car;
+import dk.ek.projekt3_gruppe_1.model.Client;
+import dk.ek.projekt3_gruppe_1.model.ConditionReport;
 import dk.ek.projekt3_gruppe_1.model.Invoice;
 import dk.ek.projekt3_gruppe_1.repo.InvoiceRepo;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -58,6 +60,10 @@ public class InvoiceService {
 
     public Invoice getInvoiceById(int invoiceId) {
         return invoiceRepo.getInvoiceById(invoiceId);
+    }
+
+    public Client getConnectedClientOnInvoice(Invoice invoice) {
+        return clientService.getClientById(invoice.getClientId());
     }
 
     // Update
