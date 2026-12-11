@@ -59,7 +59,7 @@ public class AgreementControllerTests {
 
         mockMvc.perform(get("/agreements"))
                 .andExpect(status().isOk())
-                .andExpect(view().name("showAllAgreements"))
+                .andExpect(view().name("agreement/showAllAgreements"))
                 .andExpect(model().attribute("agreements", org.hamcrest.Matchers.hasSize(2)))
                 .andExpect(model().attributeExists("clients"))
                 .andExpect(model().attributeExists("cars"));
