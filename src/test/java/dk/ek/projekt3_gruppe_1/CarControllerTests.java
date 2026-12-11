@@ -52,7 +52,7 @@ public class CarControllerTests {
         Agreement a = new Agreement(2, cl1.getClientId(), c1.getVin(), LocalDate.of(2002, 12, 12), LocalDate.of(2030, 12, 12), true);
 
         when(carService.getCars("all")).thenReturn(Arrays.asList(c1));
-        when(clientService.getAllClients()).thenReturn(Arrays.asList(cl1));
+        when(clientService.getClients("all")).thenReturn(Arrays.asList(cl1));
         when(agreementService.getAllAgreements()).thenReturn(Arrays.asList(a));
 
         mockMvc.perform(post("/postCreateAgreement").flashAttr("agreement", a))
@@ -81,7 +81,7 @@ public class CarControllerTests {
         when(carService.sortedCarsListByDate("ascendingByPeriodEnd"))
                 .thenReturn(Arrays.asList(c3, c4));
 
-        when(clientService.getAllClients()).
+        when(clientService.getClients("all")).
                 thenReturn(Arrays.asList(cl1, cl2));
 
         when(invoiceService.getAllInvoices())
