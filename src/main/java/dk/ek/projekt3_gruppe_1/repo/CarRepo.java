@@ -57,7 +57,7 @@ public class CarRepo {
 
         switch (filter) {
             // Switch case er til at undgå SQL injection, og så vi ikke blir hacket.
-            // Man kan kun vælge mellem 3 muligheder lige nu, og det er i en dropdown (Se skadeogudbedring.html og CarController ("/skadeogudbedring") ) )
+            // Man kan kun vælge mellem 3 muligheder lige nu, og det er i en dropdown (Se damageAndRepair.html og CarController ("/damageAndRepair") ) )
             case "all":
                 filterResult = "";
                 break;

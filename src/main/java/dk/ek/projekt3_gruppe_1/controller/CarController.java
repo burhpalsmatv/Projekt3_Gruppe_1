@@ -103,7 +103,7 @@ public class CarController {
     }
 
     // Sites
-    @GetMapping("/skadeogudbedring")
+    @GetMapping("/damageAndRepair")
     public String showDamageAndRepairPage(
             @RequestParam(required = false) String filter,
             Model model) {
@@ -114,7 +114,7 @@ public class CarController {
 
         model.addAttribute("carList", carService.getCars(filter));
         model.addAttribute("filter", filter); // Så den husker hvilket filter den stod på i HTML siden.
-        model.addAttribute("module", "skadeogudbedring");
-        return "skadeogudbedring";
+        model.addAttribute("module", "damageAndRepair");
+        return "damageAndRepair";
     }
 }
