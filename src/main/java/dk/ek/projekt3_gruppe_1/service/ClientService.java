@@ -18,8 +18,8 @@ public class ClientService {
     public void createClient() {}
 
     // Read
-    public List<Client> getAllClients() {
-        return clientRepo.getAllClients();
+    public List<Client> getClients(String filter) {
+        return clientRepo.getClients(filter);
     }
 
     public Client getClientById(int clientId) {

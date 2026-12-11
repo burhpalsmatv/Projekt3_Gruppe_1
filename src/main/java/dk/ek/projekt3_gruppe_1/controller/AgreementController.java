@@ -27,7 +27,7 @@ public class AgreementController {
     @GetMapping ("/agreements")
     public String showAgreements (Model model) {
         model.addAttribute("agreements", agreementService.getAllAgreements());
-        model.addAttribute("clients", clientService.getAllClients());
+        model.addAttribute("clients", clientService.getClients("all"));
         model.addAttribute("cars", carService.getCars("all"));
         model.addAttribute("module", "showAllAgreements");
         return "showAllAgreements";
@@ -48,7 +48,7 @@ public class AgreementController {
     @GetMapping("/createAgreement")
     public String createAgreement(Model model) {
 
-        model.addAttribute("clients", clientService.getAllClients());
+        model.addAttribute("clients", clientService.getClients("all"));
         model.addAttribute("cars", carService.getCars("all"));
 
         return "createAgreement";

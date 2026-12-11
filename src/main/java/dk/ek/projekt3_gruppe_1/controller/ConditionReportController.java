@@ -139,7 +139,7 @@ public class ConditionReportController {
 
         model.addAttribute("vehicleNo", vehicleNo);
         model.addAttribute("vin", carService.getCarByID(vehicleNo).getVin());
-        model.addAttribute("clientList", clientService.getAllClients());
+        model.addAttribute("clientList", clientService.getClients("all"));
         model.addAttribute("damageList", damageService.getDamages());
 
         return "createConditionReport";
@@ -151,7 +151,7 @@ public class ConditionReportController {
 
         model.addAttribute("vehicleNo", vehicleNo);
         model.addAttribute("vin", carService.getCarByID(vehicleNo).getVin());
-        model.addAttribute("clientList", clientService.getAllClients());
+        model.addAttribute("clientList", clientService.getClients("all"));
         model.addAttribute("damageList", damageService.getDamages());
 
         return "createConditionReportFDM";
