@@ -21,7 +21,7 @@ public class InvoiceService {
     @Autowired
     ClientService clientService;
 
-    // Hvad er forskel på Invoice og Agreement??? <- invoice er en faktura, agreement er lejekontrakt
+    // Hvad er forskel på Invoice og Agreement??? <- invoice&clients er en faktura, agreement er lejekontrakt
 
     // Create
     public void createInvoice (Invoice invoice) {

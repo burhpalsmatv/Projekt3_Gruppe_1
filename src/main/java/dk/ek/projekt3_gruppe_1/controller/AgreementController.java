@@ -35,7 +35,7 @@ public class AgreementController {
         model.addAttribute("cars", carService.getCars("all"));
         model.addAttribute("module", "showAllAgreements");
         model.addAttribute("invoices", invoiceService.getAllInvoices());
-        return "showAllAgreements";
+        return "agreement/showAllAgreements";
     }
 
     @GetMapping ("/agreements/{agreementId}")
@@ -47,7 +47,7 @@ public class AgreementController {
         }
 
         model.addAttribute("agreement", agreement);
-        return "showAgreement";
+        return "agreement/showAgreement";
     }
 
     @GetMapping("/createAgreement")
@@ -56,7 +56,7 @@ public class AgreementController {
         model.addAttribute("clients", clientService.getClients("all"));
         model.addAttribute("cars", carService.getCars("all"));
 
-        return "createAgreement";
+        return "agreement/createAgreement";
     }
 
     @PostMapping("/postCreateAgreement")

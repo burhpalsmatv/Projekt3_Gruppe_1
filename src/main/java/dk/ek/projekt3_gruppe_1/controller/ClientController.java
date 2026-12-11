@@ -22,7 +22,7 @@ public class ClientController {
         model.addAttribute("clientList", clientService.getClients(filter));
         model.addAttribute("filter", filter);
         model.addAttribute("module", "showAllClient");
-        return "showAllClients";
+        return "invoice&clients/showAllClients";
     }
 
 }

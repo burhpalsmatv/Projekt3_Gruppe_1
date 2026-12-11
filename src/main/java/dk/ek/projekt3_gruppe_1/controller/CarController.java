@@ -27,7 +27,7 @@ public class CarController {
     @PostMapping ("/createCar")
     public String createCar(@ModelAttribute Car car){
         carService.createCar(car);
-        return "redirect:/showAllCars";
+        return "redirect:car/showAllCars";
     // @ModelAttribute Car car bruges fordi en bil indeholder flere oplysninger
     // som vi gerne vil modtage samlet i ét Car-objekt i stedet for at modtage hver oplysning separat.
     }
@@ -37,7 +37,7 @@ public class CarController {
     public String showAllCars(Model model){
         model.addAttribute("carList", carService.getCars("all"));
         model.addAttribute("module", "showAllCars");
-        return "showAllCars";
+        return "car/showAllCars";
     }
 
     //Lav måske en business controller
@@ -64,7 +64,7 @@ public class CarController {
 
         model.addAttribute("car", carService.getCarByID(vin));
         model.addAttribute("carDamageList", carDamageService.getCarDamagesByVin(vin));
-        return "showCar";
+        return "car/showCar";
     }
 
     @PostMapping("/deactivateCarDamage")
@@ -83,7 +83,7 @@ public class CarController {
 
         model.addAttribute("carList", carService.sortedCarsListByDate(sorter));
         model.addAttribute("sorter", sorter);
-        return "showAllCars";
+        return "car/showAllCars";
     }
 
     // Update
@@ -102,7 +102,7 @@ public class CarController {
         car.addAttribute("co2Emission", co2Emission);
         car.addAttribute("available", available);
         car.addAttribute("damaged", damaged);
-        return "editCar";
+        return "car/editCar";
     }
 
     @PostMapping ("/editCar")
@@ -119,21 +119,5 @@ public class CarController {
     public String deleteCar(@RequestParam int vin) {
         carService.deleteCar(vin);
         return "redirect:/showAllCars";
-    }
-
-    // Sites
-    @GetMapping("/damageAndRepair")
-    public String showDamageAndRepairPage(
-            @RequestParam(required = false) String filter,
-            Model model) {
-
-        if (filter == null) {
-            filter = "all";
-        }
-
-        model.addAttribute("carList", carService.getCars(filter));
-        model.addAttribute("filter", filter); // Så den husker hvilket filter den stod på i HTML siden.
-        model.addAttribute("module", "damageAndRepair");
-        return "damageAndRepair";
     }
 }

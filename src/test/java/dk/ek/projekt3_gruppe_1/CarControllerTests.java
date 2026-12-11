@@ -89,7 +89,7 @@ public class CarControllerTests {
 
         mockMvc.perform(get("/sortCars").param("sorter", "ascendingByPeriodEnd"))
                 .andExpect(status().isOk())
-                .andExpect(view().name("showAllCars"))
+                .andExpect(view().name("car/showAllCars"))
                 .andExpect(model().attribute("carList", hasSize(2)))
 
                 .andExpect(model().attribute("carList", hasItem(
@@ -141,7 +141,7 @@ public class CarControllerTests {
 
         mockMvc.perform(get("/showAllCars"))
                 .andExpect(status().isOk())
-                .andExpect(view().name("showAllCars"))
+                .andExpect(view().name("car/showAllCars"))
                 .andExpect(model().attribute("carList", hasSize(2)))
 
                 .andExpect(model().attribute("carList", hasItem(
