@@ -1,5 +1,6 @@
 package dk.ek.projekt3_gruppe_1.repo;
 
+import dk.ek.projekt3_gruppe_1.enums.ClientFilter;
 import dk.ek.projekt3_gruppe_1.model.Car;
 import dk.ek.projekt3_gruppe_1.model.Client;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -23,9 +24,37 @@ public class ClientRepo {
     // Create
 
     // Read
-    public List<Client> getAllClients() {
+
+
+    public List<Client> getClients(String filter) {
+
         List<Client> listOfClients = new ArrayList<>();
-        String sql = "SELECT * FROM client";
+        String filterResult = "";
+
+        if (filter == null) { // Tjek for null før switch case
+            filter = "all";
+        }
+
+        switch (filter) {
+
+            case "all":
+                filterResult = "";
+                break;
+
+            case "male":
+                filterResult = " WHERE CAST(RIGHT(cprNo, 1) AS UNSIGNED) % 2 = 1";
+                break;
+
+            case "female":
+                filterResult = " WHERE CAST(RIGHT(cprNo, 1) AS UNSIGNED) % 2 = 0";
+                break;
+
+            default:
+                filterResult = "";
+                break;
+        }
+
+        String sql = "SELECT * FROM client" + filterResult;
 
         try (Connection con = dataSource.getConnection();
              PreparedStatement statement = con.prepareStatement(sql);
@@ -37,7 +66,7 @@ public class ClientRepo {
                 client.setMail(resultSet.getString("mail"));
                 client.setFirstName(resultSet.getString("firstName"));
                 client.setLastName(resultSet.getString("lastName"));
-                client.setAddress(resultSet.getString("adress"));
+                client.setAddress(resultSet.getString("address"));
                 client.setPhoneNo(resultSet.getString("phoneNo"));
                 client.setCprNo(resultSet.getString("cprNo"));
 
@@ -66,7 +95,7 @@ public class ClientRepo {
                     client.setMail(resultSet.getString("mail"));
                     client.setFirstName(resultSet.getString("firstName"));
                     client.setLastName(resultSet.getString("lastName"));
-                    client.setAddress(resultSet.getString("adress"));
+                    client.setAddress(resultSet.getString("address"));
                     client.setPhoneNo(resultSet.getString("phoneNo"));
                     client.setCprNo(resultSet.getString("cprNo"));
 

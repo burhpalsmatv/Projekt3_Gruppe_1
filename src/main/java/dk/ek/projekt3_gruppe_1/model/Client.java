@@ -9,7 +9,7 @@ public class Client {
     private String phoneNo;
     private String cprNo;
 
-    public Client(){}
+    public Client() {}
 
     public Client(int clientId, String mail, String firstName, String lastName, String address, String phoneNo, String cprNo) {
         this.clientId = clientId;

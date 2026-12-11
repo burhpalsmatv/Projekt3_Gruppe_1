@@ -239,6 +239,7 @@ main {
 .button {
     padding: .75rem 1.5rem;
     background-color: var(--color-5);
+    box-shadow: 0 0 2px var(--color-1);
     transition: filter 0.2s, box-shadow 0.2s;
     color: var(--color-1);
     border-radius: 12px;
@@ -305,6 +306,14 @@ main {
     border-radius: 10px;
     padding: 25px;
     margin-bottom: 25px;
+    background-color: whitesmoke;
+}
+
+.form-section-small {
+    border-radius: 5px;
+    padding: 25px;
+    margin-bottom: 25px;
+    width: 20%;
 }
 
 /* Baggrund og afstand omkring bil- og rapportoplysninger */

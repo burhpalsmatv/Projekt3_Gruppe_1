@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="da" xmlns:th="https://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Vis bil</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+
+<body>
+
+<header class="header">
+    <div th:replace="~{fragments/header :: header}">Header</div>
+</header>
+
+<main>
+    <div class="form-container">
+        <h1>Bil</h1>
+        <div class="form-section">
+            <form th:action="@{/showAllCars}" method="get">
+                <button class="button" type="submit">
+                    <a th:action="@{/showAllCars}"><-- GÅ TIL ALLE BILER</a>
+                </button>
+            <div>
+                <label>VIN:</label>
+                <span th:text="${car.vin}">VIN</span>
+            </div>
+            <div>
+                <label>Brand:</label>
+                <span th:text="${car.brand}">CarID</span>
+            </div>
+            <div>
+                <label>Model:</label>
+                <span th:text="${car.model}">Model</span>
+            </div>
+            <div>
+                <label>Farve:</label>
+                <span th:text="${car.color}">Color</span>
+            </div>
+            <div>
+                <label>Ledighedsstatus:</label>
+                <span th:text="${car.available}">available</span>
+            </div>
+            <div>
+                <label>Skade:</label>
+                <span th:text="${car.damaged}">damaged</span>
+            </div>
+            </form>
+    </div>
+        <div>
+            <form th:action="@{/getEditCar}" method="get">
+                <input type="hidden" name="vin" th:value="${car.getVin()}">
+                <input type="hidden" name="brand" th:value="${car.getBrand()}">
+                <input type="hidden" name="model" th:value="${car.getModel()}">
+                <input type="hidden" name="color" th:value="${car.getColor()}">
+                <input type="hidden" name="steelPrice" th:value="${car.getSteelPrice()}">
+                <input type="hidden" name="registryPrice" th:value="${car.getRegistryPrice()}">
+                <input type="hidden" name="co2Emission" th:value="${car.getCo2Emission()}">
+                <input type="hidden" name="available" th:value="${car.isAvailable()}">
+                <input type="hidden" name="damaged" th:value="${car.isDamaged()}">
+
+                <button class="button" type="submit">REDIGER BIL</button>
+            </form>
+
+            <form th:action="@{/deleteCar}" method="post">
+                <input type="hidden" name="vin" th:value="${car.getVin()}">
+                <button class="button" type="submit">
+                    <a th:action="@{/deleteCar}">SLET BIL</a>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <div class="report-section">
+        <h2>Aktive skader</h2>
+        <table class="report-table">
+
+            <thead>
+            <tr>
+                <th>Skade</th>
+                <th>Skade ID</th>
+                <th>Rapport ID</th>
+                <th>Kommentar</th>
+                <th>Handling</th>
+            </tr>
+            </thead>
+
+            <tbody>
+            <tr th:each="line : ${carDamageList}">
+                <td th:text="${line.damageTitle}"></td>
+                <td th:text="${line.damageId}"></td>
+                <td>
+                    <span th:text="${line.conditionReportId}"></span>
+                </td>
+                <td th:text="${line.comment}"></td>
+                <td>
+                    <form th:action="@{/deactivateCarDamage}" method="post">
+                        <input type="hidden" name="vin" th:value="${line.vin}">
+                        <input type="hidden" name="conditionReportId" th:value="${line.conditionReportId}">
+                        <input type="hidden" name="damageId" th:value="${line.damageId}">
+                        <button class="button" type="submit">Slet skade</button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+
+        </table>
+
+        <p th:if="${#lists.isEmpty(carDamageList)}"
+           class="report-no-data">
+            Bilen har ingen aktive skader.
+        </p>
+
+    </div>
+
+
+    <!-- This button reads vin from url, so if the url gets changed, remember to change this too! -->
+    <a class="button" th:href="@{/getCreateConditionReport(vin=${param.vin})}">
+        Opret tilstandsrapport
+    </a>
+</main>
+</body>
+</html>

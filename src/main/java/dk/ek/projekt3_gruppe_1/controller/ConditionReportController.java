@@ -75,7 +75,7 @@ public class ConditionReportController {
         model.addAttribute("reports", conditionReportService.getAllConditionReports());
         model.addAttribute("carList", carService.getCars("all"));
         model.addAttribute("module", "showAllConditionReports");
-        return "showAllConditionReports";
+        return "conditionReport/showAllConditionReports";
     }
 
 
@@ -108,7 +108,7 @@ public class ConditionReportController {
 
         );
 
-        return "showConditionReport";
+        return "conditionReport/showConditionReport";
     }
 
 
@@ -124,7 +124,7 @@ public class ConditionReportController {
         }
         model.addAttribute("conditionReport", conditionReport);
 
-        return "conditionReportDetails";
+        return "conditionReport/showConditionReport";
     }
 
 
@@ -134,11 +134,10 @@ public class ConditionReportController {
             Model model) {
 
         model.addAttribute("vin", vin);
-        model.addAttribute("vin", carService.getCarByID(vin).getVin());
-        model.addAttribute("clientList", clientService.getAllClients());
+        model.addAttribute("clientList", clientService.getClients("all"));
         model.addAttribute("damageList", damageService.getDamages());
 
-        return "createConditionReport";
+        return "conditionReport/createConditionReport";
     }
 
     @GetMapping("/getCreateConditionReportFDM")
@@ -146,11 +145,10 @@ public class ConditionReportController {
                                               Model model) {
 
         model.addAttribute("vin", vin);
-        model.addAttribute("vin", carService.getCarByID(vin).getVin());
-        model.addAttribute("clientList", clientService.getAllClients());
+        model.addAttribute("clientList", clientService.getClients("all"));
         model.addAttribute("damageList", damageService.getDamages());
 
-        return "createConditionReportFDM";
+        return "conditionReport/createConditionReportFDM";
     }
 
     // Update

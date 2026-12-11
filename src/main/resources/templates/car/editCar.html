@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="da" xmlns:th="https://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Rediger Bil</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+
+<body>
+<header class="header">
+    <div th:replace="~{fragments/header :: header}">Header</div>
+</header>
+
+<div class = "container">
+    <div class="form-container">
+        <div class="form-section">
+            <h1>REDIGER BIL</h1>
+            <form th:action="@{/editCar}" method="post">
+
+                <input type="hidden" id="vin" name="vin" th:value="${vin}" required>
+
+                <label for="brand">Mærke: </label>
+                <input type="text" id="brand" name="brand" th:value="${brand}" required>
+
+                <label for="model">Model: </label>
+                <input type="text" id="model" name="model" th:value="${model}" required>
+
+                <label for="color">Farve: </label>
+                <input type="text" id="color" name="color" th:value="${color}" required>
+
+                <label for="steelPrice">Stålpris: </label>
+                <input type="number" id="steelPrice" name="steelPrice" th:value="${steelPrice}" required>
+
+                <label for="registryPrice">Registreringsafgift: </label>
+                <input type="number" id="registryPrice" name="registryPrice" th:value="${registryPrice}" required>
+
+                <label for="co2Emission">CO2 Udledning: </label>
+                <input type="number" id="co2Emission" name="co2Emission" th:value="${co2Emission}" required>
+
+                <label for="available">Markér som ledig</label>
+                <input type="checkbox" id="available" name="available" th:value="true" th:checked="${available}">
+
+                <label for="damaged">Markér som skadet</label>
+                <input type="checkbox" id="damaged" name="damaged" th:value="true" th:checked="${damaged}">
+                <button class="button" type="submit">ACCEPTER ÆNDRING</button>
+
+                <form th:action="@{/showCar}" method="get">
+                    <input type="hidden" name="vin" th:value="${vin}">
+                    <button class="button" type="submit">
+                        <a th:action="@{/showCar}">ANNULÉR</a>
+                    </button>
+                </form>
+            </form>
+
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

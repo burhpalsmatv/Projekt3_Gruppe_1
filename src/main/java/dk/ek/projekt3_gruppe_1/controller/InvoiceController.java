@@ -33,9 +33,9 @@ import org.springframework.web.bind.annotation.RequestParam;
     public String showCreateInvoice (Model model) {
         model.addAttribute("invoice", new Invoice());
         model.addAttribute("cars", carService.getCars("all"));
-        model.addAttribute("clients", clientService.getAllClients());
+        model.addAttribute("clients", clientService.getClients("all"));
 
-        return "createInvoice";
+        return "invoice&clients/createInvoice";
     }
 
     @PostMapping ("/createInvoice")
@@ -55,8 +55,7 @@ import org.springframework.web.bind.annotation.RequestParam;
         Client connectedClient =
                 invoiceService.getConnectedClientOnInvoice(invoiceService.getInvoiceById(invoiceId));
 
-
-        return "showinvoice";
+        return "invoice&clients/showInvoice";
     }
 
 

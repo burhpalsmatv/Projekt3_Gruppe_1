@@ -1,7 +1,5 @@
 package dk.ek.projekt3_gruppe_1.controller;
-import dk.ek.projekt3_gruppe_1.model.Car;
 import dk.ek.projekt3_gruppe_1.model.Damage;
-import dk.ek.projekt3_gruppe_1.repo.DamageRepo;
 import dk.ek.projekt3_gruppe_1.service.DamageService;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -33,14 +31,14 @@ public class DamageController {
     // Read
     @GetMapping("/createDamageType")
     public String createDamageType(Model model) {
-        return "createDamageType";
+        return "damage/createDamageType";
     }
 
     @GetMapping("/showDamageTypes")
     public String showDamageTypes (Model model){
         model.addAttribute("listOfDamages", damageService.getDamages());
 
-        return "showDamageTypes";
+        return "damage/showDamageTypes";
     }
 
     @GetMapping("/showDamageDetails")
@@ -51,7 +49,7 @@ public class DamageController {
 
         model.addAttribute("damage", damageService.getDamageById(damageId));
 
-        return "ShowDamageDetails";
+        return "damage/ShowDamageDetails";
     }
 
     // Update

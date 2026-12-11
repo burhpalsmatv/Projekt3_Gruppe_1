@@ -37,9 +37,9 @@ CREATE TABLE client
     mail      VARCHAR(100) NOT NULL,
     firstName VARCHAR(50)  NOT NULL,
     lastName  VARCHAR(50)  NOT NULL,
-    adress    VARCHAR(150) NOT NULL,
+    address    VARCHAR(150) NOT NULL,
     phoneNo   VARCHAR(50)  NOT NULL,
-    cprNo     VARCHAR(50)  NOT NULL
+    cprNo     VARCHAR(10)  NOT NULL
 
 );
 
@@ -141,7 +141,13 @@ INSERT INTO car (vin, brand, model, color, steelPrice, registryFee, co2Emission,
 VALUES (001, 'lightning mcqueen', 'pit cup racer', 'red', 100000, 500, 12000, TRUE);
 
 INSERT INTO car (vin, brand, model, color, steelPrice, registryFee, co2Emission, available)
-VALUES (002, 'Ronny ræs', 'pit cup racer', 'green', 90000, 450, 21000, TRUE);
+VALUES (002, 'Ronny ræs', 'pit cup racer', 'green', 90000, 450, 21000, TRUE),
+       (003, 'Tesla', 'x', 'blå', 90000, 450, 21000, FALSE),
+       (004, 'Tesla2', 'x', 'blå', 90000, 450, 21000, FALSE),
+       (005, 'Tesla3', 'x', 'rød', 90000, 450, 21000, FALSE),
+       (006, 'Tesla4', 'x', 'grøn', 90000, 450, 21000, FALSE),
+       (007, 'Tesla5', 'x', 'pink', 90000, 450, 21000, FALSE),
+       (008, 'Tesla6', 'x', 'babyblå', 90000, 450, 21000, FALSE);
 
 INSERT INTO user (username, password, role)
 VALUES ('admin', 'admin', 'admin'),
@@ -151,8 +157,8 @@ VALUES ('admin', 'admin', 'admin'),
        ('skade', '1234', 'damage'),
        ('demo', 'demo', 'admin');
 
-INSERT INTO client (mail, firstName, lastName, adress, phoneNo, cprNo)
-VALUES ('saul.emma@gmail.com', 'Emma', 'Saul', 'byen 2', '123456789', '00000001');
+INSERT INTO client (mail, firstName, lastName, address, phoneNo, cprNo)
+VALUES ('saul.emma@gmail.com', 'Emma', 'Saul', 'byen 2', '123456789', '0705922194');
 
 INSERT INTO damage (title)
 VALUES
@@ -162,5 +168,6 @@ VALUES
     ('Dæk og hjul'),
     ('Undervogn, styretøj og chassis'),
     ('Udsyn og ruder');
+
 INSERT INTO invoice(clientId, vin, loanPeriodStart, loanPeriodEnd, mileage, sum, isPaid)
-    VALUES (1, 1, '2026-12-07', '2026-12-12', 500, 1000, FALSE)
+    VALUES (1, 1, '2026-12-07', '2026-12-12', 500, 1000, FALSE);

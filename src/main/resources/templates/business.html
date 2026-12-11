@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="da" xmlns:th="https://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Forretningsudvikling</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+
+<body>
+
+<header class="header">
+    <div th:replace="~{fragments/header :: header}">Header</div>
+</header>
+
+<div class="form-container"> <!-- "Vis udlejede biler" -->
+    <h1>Lejeaftaler</h1>
+    <div class="form-section">
+        <table class="report-table">
+
+            <thead>
+            <tr>
+                <th>Antal</th>
+                <th>Aktive</th>
+                <th>Inaktive</th>
+            </tr>
+            </thead>
+
+            <tbody>
+            <td th:text="${agreementListActive.size()} + ${agreementListNotActive.size()}"></td>
+            <td th:text="${agreementListActive.size()}"></td>
+            <td th:text="${agreementListNotActive.size()}"></td>
+
+            </tbody>
+
+        </table>
+    </div>
+
+    <h1>Biler</h1>
+
+    <div class="form-section">
+        <table class="report-table">
+
+            <thead>
+            <tr>
+                <th>Antal</th>
+                <th>Tilgængelige</th>
+                <th>Utilgængelige</th>
+            </tr>
+            </thead>
+
+            <tbody>
+            <td th:text="${carListAll.size()}"></td>
+            <td th:text="${carListAvailable.size()}"></td>
+            <td th:text="${carListUnavailable.size()}"></td>
+
+
+            </tbody>
+
+        </table>
+        <h1>Tilgængelige biler</h1>
+        <table class="report-table">
+
+            <thead>
+            <tr>
+                <th>VIN</th>
+                <th>Mærke</th>
+                <th>Model</th>
+                <th>Farve</th>
+                <th>Ledighedsstatus</th>
+                <th>Skade</th>
+
+            </tr>
+            </thead>
+
+            <tbody>
+            <tr th:each="car : ${carListAvailable}">
+                <td th:text="${car.vin}"></td>
+                <td th:text="${car.brand}"></td>
+                <td th:text="${car.model}"></td>
+                <td th:text="${car.color}"></td>
+                <td th:text="${car.available}"></td>
+                <td th:text="${car.damaged}"></td>
+            </tr>
+            </tbody>
+        </table>
+        <h1>Utilgængelige biler</h1>
+        <table class="report-table">
+
+            <thead>
+            <tr>
+                <th>VIN</th>
+                <th>Mærke</th>
+                <th>Model</th>
+                <th>Farve</th>
+                <th>Ledighedsstatus</th>
+                <th>Skade</th>
+
+            </tr>
+            </thead>
+
+            <tbody>
+            <tr th:each="car : ${carListUnavailable}">
+                <td th:text="${car.vin}"></td>
+                <td th:text="${car.brand}"></td>
+                <td th:text="${car.model}"></td>
+                <td th:text="${car.color}"></td>
+                <td th:text="${car.available}"></td>
+                <td th:text="${car.damaged}"></td>
+            </tr>
+            </tbody>
+        </table>
+        <h1>Biler med skader</h1>
+        <table class="report-table">
+
+            <thead>
+            <tr>
+                <th>VIN</th>
+                <th>Mærke</th>
+                <th>Model</th>
+                <th>Farve</th>
+                <th>Ledighedsstatus</th>
+                <th>Skade</th>
+
+            </tr>
+            </thead>
+
+            <tbody>
+            <tr th:each="car : ${carListDamaged}">
+                <td th:text="${car.vin}"></td>
+                <td th:text="${car.brand}"></td>
+                <td th:text="${car.model}"></td>
+                <td th:text="${car.color}"></td>
+                <td th:text="${car.available}"></td>
+                <td th:text="${car.damaged}"></td>
+            </tr>
+            </tbody>
+
+        </table>
+    </div>
+
+</div>
+
+</body>
+</html>
