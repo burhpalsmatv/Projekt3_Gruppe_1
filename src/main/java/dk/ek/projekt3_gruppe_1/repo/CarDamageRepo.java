@@ -158,14 +158,16 @@ public class CarDamageRepo {
         String sql = "SELECT comment FROM carDamage WHERE damageId = ?";
 
         try (Connection con = dataSource.getConnection();
-             PreparedStatement statement = con.prepareStatement(sql);
-             ResultSet resultSet = statement.executeQuery()) {
+             PreparedStatement statement = con.prepareStatement(sql)) {
 
             statement.setInt(1, damageId);
 
-            while (resultSet.next()) {
-                String comment = (resultSet.getString("comment"));
-                listOfComments.add(comment);
+            try(ResultSet resultSet = statement.executeQuery()) {
+
+                while (resultSet.next()) {
+                    String comment = (resultSet.getString("comment"));
+                    listOfComments.add(comment);
+                }
             }
 
         } catch (SQLException e) {

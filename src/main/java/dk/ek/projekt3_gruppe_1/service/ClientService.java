@@ -19,8 +19,17 @@ public class ClientService {
 
     // Read
     public List<Client> getClients(String filter) {
+
         return clientRepo.getClients(filter);
     }
+
+
+    public List<Client> getAllClients(String filter, String search) {
+
+        return clientRepo.getClients(filter, search);
+    }
+
+
 
     public Client getClientById(int clientId) {
         return clientRepo.getClientById(clientId);

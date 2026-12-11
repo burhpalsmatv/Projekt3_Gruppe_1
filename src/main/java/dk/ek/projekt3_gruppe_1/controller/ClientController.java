@@ -1,5 +1,6 @@
 package dk.ek.projekt3_gruppe_1.controller;
 
+import dk.ek.projekt3_gruppe_1.service.AgreementService;
 import dk.ek.projekt3_gruppe_1.service.ClientService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
@@ -13,16 +14,32 @@ public class ClientController {
     @Autowired
     ClientService clientService;
 
+    @Autowired
+    AgreementService agreementService;
+
     @GetMapping("/showAllClients")
     public String showClientList(Model model,
-                                 @RequestParam(required = false) String filter) {
+                                 @RequestParam(required = false) String filter,
+                                 @RequestParam(required = false) String search) {
         if (filter == null) {
             filter = "all";
         }
-        model.addAttribute("clientList", clientService.getClients(filter));
+        model.addAttribute("clientList", clientService.getAllClients(filter, search));
         model.addAttribute("filter", filter);
+        model.addAttribute("search", search);
         model.addAttribute("module", "showAllClient");
         return "invoice&clients/showAllClients";
+    }
+
+    @GetMapping ("/showClient")
+    public String showClient(@RequestParam int clientId, Model model){
+        model.addAttribute("client", clientService.getClientById(clientId));
+        model.addAttribute("agreementList", agreementService.getAgreementsByClientId(clientId));
+        model.addAttribute("totalAgreements",agreementService.getTotalAgreementsByClientId(clientId));
+
+        model.addAttribute("module", "showClient");
+
+        return "showClient";
     }
 
 }

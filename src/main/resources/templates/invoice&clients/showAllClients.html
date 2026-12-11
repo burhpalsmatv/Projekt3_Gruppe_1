@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Vis kunder</title>
+  <title>Kunder</title>
   <link rel="stylesheet" th:href="@{/style.css}">
 </head>
 
@@ -13,8 +13,21 @@
   <div th:replace="~{fragments/header :: header}">Header</div>
 </header>
 
-<div class="form-container"> <!-- "Vis kunder" -->
+<div class="form-container">
+  <!-- "Vis kunder" -->
   <h1>Kunder</h1>
+  <form action="/showAllClients" method="get">
+    <label for = "search" >Søg efter kunde:</label>
+    <input type="text"
+           id="search"
+           name="search"
+           placeholder="Søg på for- eller efternavn"
+           th:value="${search}">
+
+    <button type="submit">Søg</button>
+
+  </form>
+
 
   <div class="form-section">
     <table class="report-table">
@@ -26,7 +39,7 @@
         <th>Efternavn</th>
         <th>Mail</th>
         <th>Telefonnummer</th>
-        <th>Link</th>
+        <th>Historik</th>
 
       </tr>
       </thead>
@@ -53,6 +66,7 @@
     <!-- "Filter" + Det her kunne være sejt at lave som en tjekliste eller et andet sejt design. Lige nu er den bare funktional??-->
     <h3>Filtrér</h3>
     <form action="/showAllClients" method="get">
+      <input type = "hidden" name = "search" th:value = "${search}">
       <label>
         <select name="filter" onchange="this.form.submit()">
           <!-- "onchange="this.form.submit()" er JavaScript som gør at vi ikke behøver have en SUBMIT knap, og den gør det automatisk når man trykker på en ny. Slet senere hvis der er problemer, fordi det er ikke en del af pensum :) -->
@@ -64,8 +78,6 @@
       </label>
     </form>
   </div>
-</div>
-
 </div>
 
 </body>
