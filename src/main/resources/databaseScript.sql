@@ -37,9 +37,9 @@ CREATE TABLE client
     mail      VARCHAR(100) NOT NULL,
     firstName VARCHAR(50)  NOT NULL,
     lastName  VARCHAR(50)  NOT NULL,
-    adress    VARCHAR(150) NOT NULL,
+    address    VARCHAR(150) NOT NULL,
     phoneNo   VARCHAR(50)  NOT NULL,
-    cprNo     VARCHAR(50)  NOT NULL
+    cprNo     VARCHAR(10)  NOT NULL
 
 );
 
@@ -157,8 +157,8 @@ VALUES ('admin', 'admin', 'admin'),
        ('skade', '1234', 'damage'),
        ('demo', 'demo', 'admin');
 
-INSERT INTO client (mail, firstName, lastName, adress, phoneNo, cprNo)
-VALUES ('saul.emma@gmail.com', 'Emma', 'Saul', 'byen 2', '123456789', '00000001');
+INSERT INTO client (mail, firstName, lastName, address, phoneNo, cprNo)
+VALUES ('saul.emma@gmail.com', 'Emma', 'Saul', 'byen 2', '123456789', '0705922194');
 
 INSERT INTO damage (title)
 VALUES

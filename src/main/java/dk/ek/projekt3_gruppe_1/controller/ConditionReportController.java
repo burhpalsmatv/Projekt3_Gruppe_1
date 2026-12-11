@@ -134,7 +134,6 @@ public class ConditionReportController {
             Model model) {
 
         model.addAttribute("vin", vin);
-        model.addAttribute("vin", carService.getCarByID(vin).getVin());
         model.addAttribute("clientList", clientService.getAllClients());
         model.addAttribute("damageList", damageService.getDamages());
 
@@ -146,7 +145,6 @@ public class ConditionReportController {
                                               Model model) {
 
         model.addAttribute("vin", vin);
-        model.addAttribute("vin", carService.getCarByID(vin).getVin());
         model.addAttribute("clientList", clientService.getAllClients());
         model.addAttribute("damageList", damageService.getDamages());
 

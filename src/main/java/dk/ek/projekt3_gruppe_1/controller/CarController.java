@@ -38,8 +38,6 @@ public class CarController {
         model.addAttribute("carList", carService.getCars("all"));
         model.addAttribute("module", "showAllCars");
         return "showAllCars";
-        // Model model bruges til at sende informationer fra controller til HTML siden
-
     }
 
     //Lav måske en business controller

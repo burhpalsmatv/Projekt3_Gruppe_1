@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="da" xmlns:th="https://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Vis kunder</title>
+  <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+
+<body>
+
+<header class="header">
+  <div th:replace="~{fragments/header :: header}">Header</div>
+</header>
+
+<div class="form-container"> <!-- "Vis kunder" -->
+  <h1>Kunder</h1>
+
+  <div class="form-section">
+    <table class="report-table">
+
+      <thead>
+      <tr>
+        <th>Kunde-ID</th>
+        <th>Fornavn</th>
+        <th>Efternavn</th>
+        <th>Mail</th>
+        <th>Telefonnummer</th>
+        <th>Link</th>
+
+      </tr>
+      </thead>
+
+      <tbody>
+      <tr th:each="client : ${clientList}">
+        <td th:text="${client.clientId}"></td>
+        <td th:text="${client.firstName}"></td>
+        <td th:text="${client.lastName}"></td>
+        <td th:text="${client.mail}"></td>
+        <td th:text="${client.phoneNo}"></td>
+
+        <td>
+          <a class="button" th:href="@{/showClient(clientId=${client.clientId})}">
+            vis
+          </a>
+        </td>
+      </tr>
+      </tbody>
+
+    </table>
+  </div>
+  <div>
+    <!-- "Filter" + Det her kunne være sejt at lave som en tjekliste eller et andet sejt design. Lige nu er den bare funktional??-->
+    <h3>Filtrér</h3>
+    <form action="/showAllClients" method="get">
+      <label>
+        <select name="filter" onchange="this.form.submit()">
+          <!-- "onchange="this.form.submit()" er JavaScript som gør at vi ikke behøver have en SUBMIT knap, og den gør det automatisk når man trykker på en ny. Slet senere hvis der er problemer, fordi det er ikke en del af pensum :) -->
+          <option value="all" th:selected="${filter == 'all'}">Alle kunder</option>
+          <option value="male" th:selected="${filter == 'male'}">Mænd</option>
+          <option value="female" th:selected="${filter == 'female'}">Kvinder</option>
+          <!-- "th:selected="${filter == unavailable" er så den husker hvilken filter den stod på. Dette er kommentar til dig der tester siden-->
+        </select>
+      </label>
+    </form>
+  </div>
+</div>
+
+</div>
+
+</body>
+</html>
