@@ -200,26 +200,42 @@ public class CarRepo {
     // This is a midlertidig metode. Delete it when the real one is added
 
     // Update
-    public void updateCar(Car updatedCar) {
-        String sql = "UPDATE car SET brand = ?, model = ?, color = ?, steelPrice = ?, registryFee = ?, co2Emission = ?, available = ?, damaged = ? WHERE vin = ?";
+    public void updateCar(int vin, String brand, String model, String color, float steelPrice, float registryPrice,
+                          float co2Emission, boolean available, boolean damaged) {
+        String sql1 = "SELECT brand, model, color, steelPrice, registryFee, co2Emission, available, damaged FROM car WHERE vin = ? FOR UPDATE";
+        String sql2 = "UPDATE car SET brand = ?, model = ?, color = ?, steelPrice = ?, registryFee =?, co2Emission=?, available = ?, damaged = ? WHERE vin = ?";
 
-        try(Connection con = dataSource.getConnection();
-            PreparedStatement statement = con.prepareStatement(sql)) {
-            statement.setString(1, updatedCar.getBrand());
-            statement.setString(2, updatedCar.getModel());
-            statement.setString(3, updatedCar.getColor());
-            statement.setFloat(4, updatedCar.getSteelPrice());
-            statement.setFloat(5, updatedCar.getRegistryPrice());
-            statement.setFloat(6, updatedCar.getCo2Emission());
-            statement.setBoolean(7, updatedCar.isAvailable());
-            statement.setInt(8, updatedCar.getVin());
-            statement.setBoolean(9, updatedCar.isDamaged());
-            statement.executeUpdate();
+        try (Connection con = dataSource.getConnection()) {
+            try {
+                con.setAutoCommit(false);
+                PreparedStatement ps1 = con.prepareStatement(sql1);
+
+                ps1.setInt(1, vin);
+                ResultSet rs = ps1.executeQuery();
+                con.commit();
+
+                PreparedStatement ps2 = con.prepareStatement(sql2);
+                ps2.setString(1, brand);
+                ps2.setString(2, model);
+                ps2.setString(3, color);
+                ps2.setFloat(4, steelPrice);
+                ps2.setFloat(5, registryPrice);
+                ps2.setFloat(6, co2Emission);
+                ps2.setBoolean(7, available);
+                ps2.setBoolean(8, damaged);
+                ps2.setInt(9, vin);
+                if (ps2.executeUpdate() == 0) throw new Exception("Failed Unknown Car " + vin);
+
+                // Commit and unlock row
+                con.commit();
+
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
 
         } catch (SQLException e) {
             e.printStackTrace();
         }
-
     }
 
     // Delete
