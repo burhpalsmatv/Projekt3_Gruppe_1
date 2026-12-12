@@ -21,6 +21,15 @@ public class Client {
         this.cprNo = cprNo;
     }
 
+    public Client(String mail, String firstName, String lastName, String address, String phoneNo, String cprNo) {
+        this.mail = mail;
+        this.firstName = firstName;
+        this.lastName = lastName;
+        this.address = address;
+        this.phoneNo = phoneNo;
+        this.cprNo = cprNo;
+    }
+
     // Getters
     public int getClientId() {
         return clientId;

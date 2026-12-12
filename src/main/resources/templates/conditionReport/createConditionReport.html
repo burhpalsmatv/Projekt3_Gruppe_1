@@ -34,12 +34,11 @@
 
                     <option th:each = "client : ${clientList}"
                             th:value = "${client.clientId}"
-                            th:text = "|${client.clientId} - ${client.lastName}|">
+                            th:text = "|${client.clientId} - ${client.firstName} ${client.lastName}|">
                     </option>
 
                 </select>
-            <br>
-            <br>
+            
                 <input type="hidden"
                        id="userId"
                        name="userId"

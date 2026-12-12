@@ -22,6 +22,34 @@ public class ClientRepo {
 
     // Create
 
+    public void saveClient(Client client) {
+        String sql = "INSERT INTO client(mail, firstName, lastName, address, phoneNo, cprNo)"
+                + " VALUES(?, ?, ?, ?, ?, ?)";
+
+        try (Connection con = dataSource.getConnection()) {
+            con.setAutoCommit(false);
+            try {
+                try (PreparedStatement statement = con.prepareStatement(sql)) {
+                    statement.setString(1, client.getMail());
+                    statement.setString(2, client.getFirstName());
+                    statement.setString(3, client.getLastName());
+                    statement.setString(4, client.getAddress());
+                    statement.setString(5, client.getPhoneNo());
+                    statement.setString(6, client.getCprNo());
+                    statement.executeUpdate();
+                }
+                con.commit();
+            } catch (Exception e) {
+                con.rollback();
+                throw new RuntimeException(e);
+            } finally {
+                con.setAutoCommit(true);
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
     // Read
 
     public List<Client> getClients(String filter) {
