@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="da" xmlns:th="https://www.thymeleaf.org">
+<body>
+<nav class="business-nav" th:fragment="navigation" aria-label="Forretningsoversigter">
+    <a class="button" th:href="@{/business}">Oversigt</a>
+    <a class="button" th:href="@{/business/invoices}">Fakturaer</a>
+    <a class="button" th:href="@{/business/cars}">Biler</a>
+    <a class="button" th:href="@{/business/condition-reports}">Tilsynsrapporter</a>
+    <a class="button" th:href="@{/business/agreements}">Lejeaftaler</a>
+</nav>
+</body>
+</html>

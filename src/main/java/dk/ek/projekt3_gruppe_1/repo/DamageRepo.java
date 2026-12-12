@@ -1,10 +1,7 @@
 package dk.ek.projekt3_gruppe_1.repo;
-
-import dk.ek.projekt3_gruppe_1.model.Car;
 import dk.ek.projekt3_gruppe_1.model.Damage;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
-
 import javax.sql.DataSource;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -24,16 +21,23 @@ public class DamageRepo {
         String sql = "INSERT INTO damage(title, price)"
                 + "VALUES(?, ?)";
 
-        try(Connection con = dataSource.getConnection();
-            PreparedStatement statement = con.prepareStatement(sql)) {
-            statement.setString(1, damage.getTitle());
-            statement.setDouble(2, damage.getPrice());
-
-
-            statement.executeUpdate();
-
+        try (Connection con = dataSource.getConnection()) {
+            con.setAutoCommit(false);
+            try {
+                try (PreparedStatement statement = con.prepareStatement(sql)) {
+                    statement.setString(1, damage.getTitle());
+                    statement.setDouble(2, damage.getPrice());
+                    statement.executeUpdate();
+                }
+                con.commit();
+            } catch (Exception e) {
+                con.rollback();
+                throw new RuntimeException(e);
+            } finally {
+                con.setAutoCommit(true);
+            }
         } catch (SQLException e) {
-            e.printStackTrace();
+            throw new RuntimeException(e);
         }
 
     }
@@ -94,36 +98,38 @@ public class DamageRepo {
     // Update
     public void updateDamageType(int damageId, String title, double price) {
 
-        String sql1 = "SELECT title, price FROM damage WHERE damageId = ? FOR UPDATE";
-        String sql2 = "UPDATE damage SET title = ?, price = ? WHERE damageId = ?";
+        String selectSql = "SELECT damageId FROM damage WHERE damageId = ? FOR UPDATE";
+        String updateSql = "UPDATE damage SET title = ?, price = ? WHERE damageId = ?";
 
         try (Connection con = dataSource.getConnection()) {
+            con.setAutoCommit(false);
             try {
-                con.setAutoCommit(false);
-                PreparedStatement ps1 = con.prepareStatement(sql1);
-
-                ps1.setInt(1, damageId);
-                ResultSet rs = ps1.executeQuery();
-
-                if (!rs.next()) {
-                    throw new SQLException("Damage type not found " + damageId);
+                try (PreparedStatement selectStatement = con.prepareStatement(selectSql)) {
+                    selectStatement.setInt(1, damageId);
+                    try (ResultSet resultSet = selectStatement.executeQuery()) {
+                        if (!resultSet.next()) {
+                            throw new SQLException("Damage type not found: " + damageId);
+                        }
+                    }
                 }
 
-                PreparedStatement ps2 = con.prepareStatement(sql2);
-                ps2.setString(1, title);
-                ps2.setDouble(2, price);
-                ps2.setInt(3, damageId);
-                if (ps2.executeUpdate() == 0) throw new Exception("Failed to update " + damageId);
-
+                try (PreparedStatement updateStatement = con.prepareStatement(updateSql)) {
+                    updateStatement.setString(1, title);
+                    updateStatement.setDouble(2, price);
+                    updateStatement.setInt(3, damageId);
+                    if (updateStatement.executeUpdate() == 0) {
+                        throw new SQLException("Failed to update damage type: " + damageId);
+                    }
+                }
                 con.commit();
-
             } catch (Exception e) {
                 con.rollback();
-                e.printStackTrace();
+                throw new RuntimeException(e);
+            } finally {
+                con.setAutoCommit(true);
             }
-
         } catch (SQLException e) {
-            e.printStackTrace();
+            throw new RuntimeException(e);
         }
     }
 
@@ -131,13 +137,22 @@ public class DamageRepo {
     public void deleteDamage(int damageId) {
         String sql = "DELETE FROM damage WHERE damageId = ?";
 
-        try (Connection con = dataSource.getConnection();
-             PreparedStatement statement = con.prepareStatement(sql)) {
-            statement.setInt(1, damageId);
-            statement.executeUpdate();
-
+        try (Connection con = dataSource.getConnection()) {
+            con.setAutoCommit(false);
+            try {
+                try (PreparedStatement statement = con.prepareStatement(sql)) {
+                    statement.setInt(1, damageId);
+                    statement.executeUpdate();
+                }
+                con.commit();
+            } catch (Exception e) {
+                con.rollback();
+                throw new RuntimeException(e);
+            } finally {
+                con.setAutoCommit(true);
+            }
         } catch (SQLException e) {
-            e.printStackTrace();
+            throw new RuntimeException(e);
         }
 
     }

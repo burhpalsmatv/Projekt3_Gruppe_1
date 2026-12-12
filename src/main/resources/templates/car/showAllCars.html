@@ -38,9 +38,9 @@
                 <td th:text="${car.brand}"></td>
                 <td th:text="${car.model}"></td>
                 <td th:text="${car.color}"></td>
-                <td th:text="${car.available}"></td>
-                <td th:text="${car.damaged}"></td>
-
+                <td th:text="${car.available} ? 'Ja' : 'Nej'"></td>
+                <td th:text="${car.damaged} ? 'Ja' : 'Nej'"></td>
+                
 
                 <td>
                     <a class="button" th:href="@{/showCar(vin=${car.vin})}">

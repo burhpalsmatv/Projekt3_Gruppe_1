@@ -34,13 +34,10 @@
 
                     <option th:each = "client : ${clientList}"
                             th:value = "${client.clientId}"
-                            th:text = "|${client.clientId} - ${client.lastName}|">
+                            th:text = "|${client.clientId} - ${client.firstName} ${client.lastName}|">
                     </option>
 
                 </select>
-                <br>
-                <br>
-
                 <!-- Den gamle manuel indtastning
                 <label for="userId">Bruger ID:</label>
                 <input type="text"
@@ -56,8 +53,6 @@
                        th:value="${session.userID}"
                        required>
                 <!-- automatisk -->
-                <br>
-                <br>
 
                 <!-- Den gamle manuel indtastning
                 <label for = "vehicleNo" > Bilnummer: </label>
@@ -68,9 +63,6 @@
                        required>
                        -->
                 <input type="hidden" id="vin" name="vin" th:value="${param.vin}"> <!-- automatisk -->
-
-                <br>
-                <br>
 
                 <!-- Den gamle manuel indtastning
                 <label for="vin">Stelnummer: </label>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="da" xmlns:th="https://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Opret kunde</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+
+<body>
+
+<div th:replace = "~{fragments/header :: header}"></div>
+
+<main>
+<div class="report-container">
+
+    <h1>Opret kunde</h1>
+
+    <div class="report-section">
+        <h2>Opret en ny kunde</h2>
+
+        <form th:action="@{/createClient}" method="post">
+            <div class="form-field">
+                <label for="firstName">Fornavn: </label>
+                <input id="firstName" name="firstName" type="text" required>
+            </div>
+
+            <div class="form-field">
+                <label for="lastName">Efternavn: </label>
+                <input id="lastName" name="lastName" type="text" required>
+            </div>
+
+            <div class="form-field">
+                <label for="mail">Email: </label>
+                <input id="mail" name="mail" type="email" required>
+            </div>
+
+            <div class="form-field">
+                <label for="address">Adresse: </label>
+                <input id="address" name="address" type="text" required>
+            </div>
+
+            <div class="form-field">
+                <label for="phoneNo">Telefonnummer: </label>
+                <input id="phoneNo" name="phoneNo" type="text" required>
+            </div>
+
+            <div class="form-field">
+                <label for="cprNo">CPR-nummer: </label>
+                <input id="cprNo" name="cprNo" type="text" required>
+            </div>
+
+            <button class="button" type="submit">
+                Gem kunde
+            </button>
+        </form>
+    </div>
+</div>
+</main>
+</body>
+</html>

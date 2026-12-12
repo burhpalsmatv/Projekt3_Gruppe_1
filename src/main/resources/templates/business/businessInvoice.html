@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="da" xmlns:th="https://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Fakturaoversigt</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+
+<div th:replace="~{fragments/header :: header}"></div>
+
+<main>
+    <div class="report-container">
+        <h1>Fakturaer</h1>
+        <div th:replace="~{fragments/businessNavigation :: navigation}"></div>
+
+        <div class="report-section">
+            <p><a th:href="@{/createInvoice}">Opret faktura</a></p>
+            <table class="report-table">
+                <thead>
+                <tr>
+                    <th>Faktura ID</th>
+                    <th>Kunde ID</th>
+                    <th>Stelnummer</th>
+                    <th>Startdato</th>
+                    <th>Slutdato</th>
+                    <th>Beløb</th>
+                    <th>Betalingsstatus</th>
+                    <th>Faktura</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="invoice : ${invoices}">
+                    <td th:text="${invoice.invoiceId}"></td>
+                    <td th:text="${invoice.clientId}"></td>
+                    <td th:text="${invoice.vin}"></td>
+                    <td th:text="${invoice.loanPeriodStart}"></td>
+                    <td th:text="${invoice.loanPeriodEnd}"></td>
+                    <td th:text="${invoice.sum + ' DKK'}"></td>
+                    <td th:text="${invoice.isPaid} ? 'Betalt' : 'Ikke betalt'"></td>
+                    <td><a th:href="@{/showInvoice(invoiceId=${invoice.invoiceId})}">Åbn</a></td>
+                </tr>
+                <tr th:if="${invoices == null or invoices.isEmpty()}">
+                    <td colspan="8">Der er ingen fakturaer endnu.</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</main>
+
+</body>
+</html>

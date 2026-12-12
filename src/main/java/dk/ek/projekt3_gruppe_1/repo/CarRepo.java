@@ -4,7 +4,6 @@ import dk.ek.projekt3_gruppe_1.model.Car;
 import dk.ek.projekt3_gruppe_1.model.Invoice;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
-import org.springframework.transaction.annotation.Transactional;
 
 import javax.sql.DataSource;
 import java.sql.Connection;
@@ -25,22 +24,30 @@ public class CarRepo {
         String sql = "INSERT INTO car(vin, brand, model, color, steelPrice, registryFee, co2Emission, available, damaged)"
                 + "VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?)";
 
-        try(Connection con = dataSource.getConnection();
-            PreparedStatement statement = con.prepareStatement(sql)) {
-            statement.setInt(1, car.getVin());
-            statement.setString(2, car.getBrand());
-            statement.setString(3, car.getModel());
-            statement.setString(4, car.getColor());
-            statement.setFloat(5, car.getSteelPrice());
-            statement.setFloat(6, car.getRegistryPrice());
-            statement.setFloat(7, car.getCo2Emission());
-            statement.setBoolean(8, car.isAvailable());
-            statement.setBoolean(9, car.isDamaged());
-
-            statement.executeUpdate();
-
+        try (Connection con = dataSource.getConnection()) {
+            con.setAutoCommit(false);
+            try {
+                try (PreparedStatement statement = con.prepareStatement(sql)) {
+                    statement.setInt(1, car.getVin());
+                    statement.setString(2, car.getBrand());
+                    statement.setString(3, car.getModel());
+                    statement.setString(4, car.getColor());
+                    statement.setFloat(5, car.getSteelPrice());
+                    statement.setFloat(6, car.getRegistryPrice());
+                    statement.setFloat(7, car.getCo2Emission());
+                    statement.setBoolean(8, car.isAvailable());
+                    statement.setBoolean(9, car.isDamaged());
+                    statement.executeUpdate();
+                }
+                con.commit();
+            } catch (Exception e) {
+                con.rollback();
+                throw new RuntimeException(e);
+            } finally {
+                con.setAutoCommit(true);
+            }
         } catch (SQLException e) {
-            e.printStackTrace();
+            throw new RuntimeException(e);
         }
 
     }
@@ -202,39 +209,44 @@ public class CarRepo {
     // Update
     public void updateCar(int vin, String brand, String model, String color, float steelPrice, float registryPrice,
                           float co2Emission, boolean available, boolean damaged) {
-        String sql1 = "SELECT brand, model, color, steelPrice, registryFee, co2Emission, available, damaged FROM car WHERE vin = ? FOR UPDATE";
-        String sql2 = "UPDATE car SET brand = ?, model = ?, color = ?, steelPrice = ?, registryFee =?, co2Emission=?, available = ?, damaged = ? WHERE vin = ?";
+        String selectSql = "SELECT vin FROM car WHERE vin = ? FOR UPDATE";
+        String updateSql = "UPDATE car SET brand = ?, model = ?, color = ?, steelPrice = ?, registryFee = ?, co2Emission = ?, available = ?, damaged = ? WHERE vin = ?";
 
         try (Connection con = dataSource.getConnection()) {
+            con.setAutoCommit(false);
             try {
-                con.setAutoCommit(false);
-                PreparedStatement ps1 = con.prepareStatement(sql1);
+                try (PreparedStatement selectStatement = con.prepareStatement(selectSql)) {
+                    selectStatement.setInt(1, vin);
+                    try (ResultSet resultSet = selectStatement.executeQuery()) {
+                        if (!resultSet.next()) {
+                            throw new SQLException("Car not found: " + vin);
+                        }
+                    }
+                }
 
-                ps1.setInt(1, vin);
-                ResultSet rs = ps1.executeQuery();
+                try (PreparedStatement updateStatement = con.prepareStatement(updateSql)) {
+                    updateStatement.setString(1, brand);
+                    updateStatement.setString(2, model);
+                    updateStatement.setString(3, color);
+                    updateStatement.setFloat(4, steelPrice);
+                    updateStatement.setFloat(5, registryPrice);
+                    updateStatement.setFloat(6, co2Emission);
+                    updateStatement.setBoolean(7, available);
+                    updateStatement.setBoolean(8, damaged);
+                    updateStatement.setInt(9, vin);
+                    if (updateStatement.executeUpdate() == 0) {
+                        throw new SQLException("Failed to update car: " + vin);
+                    }
+                }
                 con.commit();
-
-                PreparedStatement ps2 = con.prepareStatement(sql2);
-                ps2.setString(1, brand);
-                ps2.setString(2, model);
-                ps2.setString(3, color);
-                ps2.setFloat(4, steelPrice);
-                ps2.setFloat(5, registryPrice);
-                ps2.setFloat(6, co2Emission);
-                ps2.setBoolean(7, available);
-                ps2.setBoolean(8, damaged);
-                ps2.setInt(9, vin);
-                if (ps2.executeUpdate() == 0) throw new Exception("Failed Unknown Car " + vin);
-
-                // Commit and unlock row
-                con.commit();
-
             } catch (Exception e) {
-                e.printStackTrace();
+                con.rollback();
+                throw new RuntimeException(e);
+            } finally {
+                con.setAutoCommit(true);
             }
-
         } catch (SQLException e) {
-            e.printStackTrace();
+            throw new RuntimeException(e);
         }
     }
 
@@ -242,85 +254,94 @@ public class CarRepo {
     public void deleteCar(int vin) {
         String sql = "DELETE FROM car WHERE vin = ?";
 
-        try (Connection con = dataSource.getConnection();
-             PreparedStatement statement = con.prepareStatement(sql)) {
-            statement.setInt(1, vin);
-            statement.executeUpdate();
-
+        try (Connection con = dataSource.getConnection()) {
+            con.setAutoCommit(false);
+            try {
+                try (PreparedStatement statement = con.prepareStatement(sql)) {
+                    statement.setInt(1, vin);
+                    statement.executeUpdate();
+                }
+                con.commit();
+            } catch (Exception e) {
+                con.rollback();
+                throw new RuntimeException(e);
+            } finally {
+                con.setAutoCommit(true);
+            }
         } catch (SQLException e) {
-            e.printStackTrace();
+            throw new RuntimeException(e);
         }
 
     }
 
     public void setActiveStatus(boolean b, int vin) {
-        String sql1 = "SELECT available FROM car WHERE vin = ? FOR UPDATE";
-        String sql2 = "UPDATE car SET available = ? WHERE vin = ?";
+        String selectSql = "SELECT vin FROM car WHERE vin = ? FOR UPDATE";
+        String updateSql = "UPDATE car SET available = ? WHERE vin = ?";
 
         try (Connection con = dataSource.getConnection()) {
+            con.setAutoCommit(false);
             try {
-                con.setAutoCommit(false);
-                PreparedStatement ps1 = con.prepareStatement(sql1);
-
-                ps1.setInt(1, vin);
-                ResultSet rs = ps1.executeQuery();
-
-                if(!rs.next()){
-                    throw new SQLException("Car not found " + vin);
+                try (PreparedStatement selectStatement = con.prepareStatement(selectSql)) {
+                    selectStatement.setInt(1, vin);
+                    try (ResultSet resultSet = selectStatement.executeQuery()) {
+                        if (!resultSet.next()) {
+                            throw new SQLException("Car not found: " + vin);
+                        }
+                    }
                 }
 
-                PreparedStatement ps2 = con.prepareStatement(sql2);
-                ps2.setBoolean(1, b);
-                ps2.setInt(2, vin);
-
-                if(ps2.executeUpdate() == 0) throw new Exception("Failed to update " + vin);
-
+                try (PreparedStatement updateStatement = con.prepareStatement(updateSql)) {
+                    updateStatement.setBoolean(1, b);
+                    updateStatement.setInt(2, vin);
+                    if (updateStatement.executeUpdate() == 0) {
+                        throw new SQLException("Failed to update car: " + vin);
+                    }
+                }
                 con.commit();
-                con.setAutoCommit(true);
             } catch (Exception e) {
                 con.rollback();
+                throw new RuntimeException(e);
+            } finally {
                 con.setAutoCommit(true);
-                e.printStackTrace();
             }
         } catch(SQLException e) {
-            e.printStackTrace();
+            throw new RuntimeException(e);
         }
     }
 
     //TODO check autocommit
     public void setDamaged(boolean b, int vin) {
-        String sql1 = "SELECT damaged FROM car WHERE vin = ? FOR UPDATE";
-        String sql2 = "UPDATE car SET damaged = ? WHERE vin = ?";
+        String selectSql = "SELECT vin FROM car WHERE vin = ? FOR UPDATE";
+        String updateSql = "UPDATE car SET damaged = ? WHERE vin = ?";
 
         try (Connection con = dataSource.getConnection()) {
+            con.setAutoCommit(false);
             try {
-                con.setAutoCommit(false);
-                PreparedStatement ps1 = con.prepareStatement(sql1);
-
-                ps1.setInt(1, vin);
-                ResultSet rs = ps1.executeQuery();
-
-                if (!rs.next()) {
-                    throw new SQLException("Car not found " + vin);
+                try (PreparedStatement selectStatement = con.prepareStatement(selectSql)) {
+                    selectStatement.setInt(1, vin);
+                    try (ResultSet resultSet = selectStatement.executeQuery()) {
+                        if (!resultSet.next()) {
+                            throw new SQLException("Car not found: " + vin);
+                        }
+                    }
                 }
 
-                PreparedStatement ps2 = con.prepareStatement(sql2);
-                ps2.setBoolean(1, b);
-                ps2.setInt(2, vin);
-
-                if (ps2.executeUpdate() == 0) throw new Exception("Failed to update " + vin);
-
+                try (PreparedStatement updateStatement = con.prepareStatement(updateSql)) {
+                    updateStatement.setBoolean(1, b);
+                    updateStatement.setInt(2, vin);
+                    if (updateStatement.executeUpdate() == 0) {
+                        throw new SQLException("Failed to update car damage status: " + vin);
+                    }
+                }
                 con.commit();
-                con.setAutoCommit(true);
-
             } catch (Exception e) {
                 con.rollback();
+                throw new RuntimeException(e);
+            } finally {
                 con.setAutoCommit(true);
-                e.printStackTrace();
             }
-
         } catch (SQLException e) {
-            e.printStackTrace();
+            throw new RuntimeException(e);
         }
     }
 }

@@ -56,16 +56,24 @@ public class CarDamageRepo {
     public void deactivateCarDamage(int vin, int conditionReportId, int damageId) {
         String sql = "UPDATE carDamage SET active = false WHERE vin = ? AND conditionRepId = ? AND damageId = ? AND active = true";
 
-        try (Connection con = dataSource.getConnection();
-             PreparedStatement statement = con.prepareStatement(sql)) {
-            statement.setInt(1, vin);
-            statement.setInt(2, conditionReportId);
-            statement.setInt(3, damageId);
-
-            statement.executeUpdate();
-            
+        try (Connection con = dataSource.getConnection()) {
+            con.setAutoCommit(false);
+            try {
+                try (PreparedStatement statement = con.prepareStatement(sql)) {
+                    statement.setInt(1, vin);
+                    statement.setInt(2, conditionReportId);
+                    statement.setInt(3, damageId);
+                    statement.executeUpdate();
+                }
+                con.commit();
+            } catch (Exception e) {
+                con.rollback();
+                throw new RuntimeException(e);
+            } finally {
+                con.setAutoCommit(true);
+            }
         } catch (SQLException e) {
-            e.printStackTrace();
+            throw new RuntimeException(e);
         }
     }
 
@@ -79,20 +87,26 @@ public class CarDamageRepo {
         String sql = "INSERT INTO carDamage(vin, conditionRepId, damageId, comment, active)"
                 + " VALUES(?, ?, ?, ?, ?)";
 
-        try(Connection con = dataSource.getConnection();
-            PreparedStatement statement = con.prepareStatement(sql)) {
-            statement.setInt(1, carDamage.getVin());
-            statement.setInt(2, carDamage.getConditionReportId());
-            statement.setInt(3, carDamage.getDamageId());
-            statement.setString(4, carDamage.getComment());
-            statement.setBoolean(5, carDamage.getActive());
-
-            statement.executeUpdate();
-
-            System.out.println("CAR DAMAGE SAVED"); // test halløj. Slet senere
-
+        try (Connection con = dataSource.getConnection()) {
+            con.setAutoCommit(false);
+            try {
+                try (PreparedStatement statement = con.prepareStatement(sql)) {
+                    statement.setInt(1, carDamage.getVin());
+                    statement.setInt(2, carDamage.getConditionReportId());
+                    statement.setInt(3, carDamage.getDamageId());
+                    statement.setString(4, carDamage.getComment());
+                    statement.setBoolean(5, carDamage.getActive());
+                    statement.executeUpdate();
+                }
+                con.commit();
+            } catch (Exception e) {
+                con.rollback();
+                throw new RuntimeException(e);
+            } finally {
+                con.setAutoCommit(true);
+            }
         } catch (SQLException e) {
-            e.printStackTrace();
+            throw new RuntimeException(e);
         }
 
     }
@@ -191,8 +205,4 @@ public class CarDamageRepo {
         }
 
     }
-
-    // Update
-
-    // Delete
 }

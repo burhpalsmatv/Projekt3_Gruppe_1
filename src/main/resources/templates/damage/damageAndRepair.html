@@ -38,7 +38,7 @@
                     </div>
                     <div>
                         <label>Ledighedsstatus:</label>
-                        <span th:text="${car.available}">available</span>
+                        <span th:text="${car.available} ? 'Ja' : 'Nej' ">available</span>
                     </div>
                 </a>
             </div>

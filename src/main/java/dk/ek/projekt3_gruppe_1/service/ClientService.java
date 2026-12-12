@@ -15,7 +15,10 @@ public class ClientService {
 
 
     // Create
-    public void createClient() {}
+    public void createClient(String mail, String firstName, String lastName, String address, String phoneNo, String cprNo) {
+        Client client = new Client(mail, firstName, lastName, address, phoneNo, cprNo);
+        clientRepo.saveClient(client);
+    }
 
     // Read
     public List<Client> getClients(String filter) {

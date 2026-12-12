@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="da" xmlns:th="https://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Forretningsoversigt</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+
+<div th:replace="~{fragments/header :: header}"></div>
+
+<main>
+    <div class="report-container">
+        <h1>Forretningsoversigt</h1>
+        <div th:replace="~{fragments/businessNavigation :: navigation}"></div>
+
+        <div class="report-section">
+            <h2>Nøgletal</h2>
+            <table class="report-table">
+                <thead>
+                <tr>
+                    <th>Område</th>
+                    <th>Antal</th>
+                    <th>Detaljer</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <td>Biler</td>
+                    <td th:text="${carListAll.size()}"></td>
+                    <td><a th:href="@{/business/cars}">Se detaljer</a></td>
+                </tr>
+                <tr>
+                    <td>Lejeaftaler</td>
+                    <td th:text="${agreementListActive.size() + agreementListNotActive.size()}"></td>
+                    <td><a th:href="@{/business/agreements}">Se detaljer</a></td>
+                </tr>
+                <tr>
+                    <td>Fakturaer</td>
+                    <td th:text="${invoiceList.size()}"></td>
+                    <td><a th:href="@{/business/invoices}">Se detaljer</a></td>
+                </tr>
+                <tr>
+                    <td>Tilsynsrapporter</td>
+                    <td th:text="${reportList.size()}"></td>
+                    <td><a th:href="@{/business/condition-reports}">Se detaljer</a></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</main>
+
+</body>
+</html>
