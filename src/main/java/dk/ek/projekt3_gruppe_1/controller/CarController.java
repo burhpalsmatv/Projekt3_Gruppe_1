@@ -24,6 +24,14 @@ public class CarController {
     private AgreementService agreementService;
 
     // Create
+
+    @GetMapping ("/createCar")
+    public String createCar(Model model) {
+        model.addAttribute("car", new Car());
+
+        return "createCar";
+    }
+
     @PostMapping ("/createCar")
     public String createCar(@ModelAttribute Car car){
         carService.createCar(car);
