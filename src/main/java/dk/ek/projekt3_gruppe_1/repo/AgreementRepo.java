@@ -18,17 +18,24 @@ public class AgreementRepo {
         String sql = "INSERT INTO agreement (clientId, vin, loanPeriodStart, loanPeriodEnd, isActive) " +
                 "VALUES (?, ?, ?, ?, ?)";
 
-        try (Connection con = dataSource.getConnection();
-             PreparedStatement statement = con.prepareStatement(sql)){
-
-            statement.setInt(1, agreement.getClientId());
-            statement.setInt(2, agreement.getVin());
-            statement.setDate(3, Date.valueOf(agreement.getLoanPeriodStart()));
-            statement.setDate(4, Date.valueOf(agreement.getLoanPeriodEnd()));
-            statement.setBoolean(5, agreement.isActive());
-
-            statement.executeUpdate();
-
+        try (Connection con = dataSource.getConnection()) {
+            con.setAutoCommit(false);
+            try {
+                try (PreparedStatement ps = con.prepareStatement(sql)) {
+                    ps.setInt(1, agreement.getClientId());
+                    ps.setInt(2, agreement.getVin());
+                    ps.setDate(3, Date.valueOf(agreement.getLoanPeriodStart()));
+                    ps.setDate(4, Date.valueOf(agreement.getLoanPeriodEnd()));
+                    ps.setBoolean(5, agreement.isActive());
+                    ps.executeUpdate();
+                }
+                con.commit();
+            } catch (Exception e) {
+                con.rollback();
+                throw new RuntimeException(e);
+            } finally {
+                con.setAutoCommit(true);
+            }
         } catch (SQLException e) {
             throw new RuntimeException(e);
         }
@@ -59,7 +66,7 @@ public class AgreementRepo {
 
         String sql = "SELECT * FROM agreement" + conditionResult;
 
-        try (Connection con = dataSource.getConnection(); PreparedStatement statement = con.prepareStatement(sql); ResultSet resultSet = statement.executeQuery()) {
+        try (Connection con = dataSource.getConnection(); PreparedStatement ps = con.prepareStatement(sql); ResultSet resultSet = ps.executeQuery()) {
 
             while (resultSet.next()) {
                 Agreement agreement = new Agreement();
@@ -86,12 +93,12 @@ public class AgreementRepo {
         String sql = "SELECT * FROM agreement WHERE clientId=?";
 
         try (Connection con = dataSource.getConnection();
-             PreparedStatement statement = con.prepareStatement(sql)) {
+             PreparedStatement ps = con.prepareStatement(sql)) {
 
-            statement.setInt(1, clientId);
+            ps.setInt(1, clientId);
 
 
-            try (ResultSet resultSet = statement.executeQuery()) {
+            try (ResultSet resultSet = ps.executeQuery()) {
 
                 while (resultSet.next()) {
                     Agreement agreement = new Agreement();
@@ -119,12 +126,12 @@ public class AgreementRepo {
         String sql = "SELECT * FROM agreement WHERE agreementID=?";
 
         try (Connection con = dataSource.getConnection();
-             PreparedStatement statement = con.prepareStatement(sql)) {
+             PreparedStatement ps = con.prepareStatement(sql)) {
 
-            statement.setInt(1, agreementId);
+            ps.setInt(1, agreementId);
 
 
-            try (ResultSet resultSet = statement.executeQuery()) {
+            try (ResultSet resultSet = ps.executeQuery()) {
                 if (resultSet.next()) {
                     Agreement agreement = new Agreement();
 
@@ -154,17 +161,25 @@ public class AgreementRepo {
                 "loanPeriodStart = ?, loanPeriodEnd = ?, isActive = ? " +
                 "WHERE agreementId = ?";
 
-        try (Connection con = dataSource.getConnection(); PreparedStatement statement = con.prepareStatement(sql)) {
-
-            statement.setInt(1, agreement.getClientId());
-            statement.setInt(2, agreement.getVin());
-            statement.setDate(3, Date.valueOf(agreement.getLoanPeriodStart()));
-            statement.setDate(4, Date.valueOf(agreement.getLoanPeriodEnd()));
-            statement.setBoolean(5, agreement.isActive());
-            statement.setInt(6, agreement.getAgreementId());
-
-            statement.executeUpdate();
-
+        try (Connection con = dataSource.getConnection()) {
+            con.setAutoCommit(false);
+            try {
+                try (PreparedStatement ps = con.prepareStatement(sql)) {
+                    ps.setInt(1, agreement.getClientId());
+                    ps.setInt(2, agreement.getVin());
+                    ps.setDate(3, Date.valueOf(agreement.getLoanPeriodStart()));
+                    ps.setDate(4, Date.valueOf(agreement.getLoanPeriodEnd()));
+                    ps.setBoolean(5, agreement.isActive());
+                    ps.setInt(6, agreement.getAgreementId());
+                    ps.executeUpdate();
+                }
+                con.commit();
+            } catch (Exception e) {
+                con.rollback();
+                throw new RuntimeException(e);
+            } finally {
+                con.setAutoCommit(true);
+            }
         } catch (SQLException e) {
             throw new RuntimeException(e);
         }
@@ -173,11 +188,20 @@ public class AgreementRepo {
     public void deleteAgreement(int agreementId) {
         String sql = "DELETE FROM agreement WHERE agreementId = ?";
 
-        try (Connection con = dataSource.getConnection(); PreparedStatement statement = con.prepareStatement(sql)) {
-
-            statement.setInt(1, agreementId);
-            statement.executeUpdate();
-
+        try (Connection con = dataSource.getConnection()) {
+            con.setAutoCommit(false);
+            try {
+                try (PreparedStatement ps = con.prepareStatement(sql)) {
+                    ps.setInt(1, agreementId);
+                    ps.executeUpdate();
+                }
+                con.commit();
+            } catch (Exception e) {
+                con.rollback();
+                throw new RuntimeException(e);
+            } finally {
+                con.setAutoCommit(true);
+            }
         } catch (SQLException e) {
             throw new RuntimeException(e);
         }

@@ -34,6 +34,8 @@ public class AgreementControllerTests {
     @MockitoBean
     private InvoiceService invoiceService;
     @MockitoBean
+    private ConditionReportService conditionReportService;
+    @MockitoBean
     private CarDamageService carDamageService;
 
     @Test

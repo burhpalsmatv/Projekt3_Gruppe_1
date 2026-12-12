@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="da" xmlns:th="https://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Tilsynsrapporter</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+
+<div th:replace="~{fragments/header :: header}"></div>
+
+<main>
+    <div class="report-container">
+        <h1>Tilsynsrapporter</h1>
+        <div th:replace="~{fragments/businessNavigation :: navigation}"></div>
+
+        <div class="report-section">
+            <table class="report-table">
+                <thead>
+                <tr>
+                    <th>Rapport ID</th>
+                    <th>Kunde ID</th>
+                    <th>Bruger ID</th>
+                    <th>Stelnummer</th>
+                    <th>Rapport</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="report : ${reports}">
+                    <td th:text="${report.conditionRepId}"></td>
+                    <td th:text="${report.clientId}"></td>
+                    <td th:text="${report.userId}"></td>
+                    <td th:text="${report.vin}"></td>
+                    <td>
+                        <a th:href="@{/showConditionReport(conditionReportId=${report.conditionRepId})}">Åbn</a>
+                    </td>
+                </tr>
+                <tr th:if="${reports == null or reports.isEmpty()}">
+                    <td colspan="5">Der er ingen tilsynsrapporter endnu.</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</main>
+
+</body>
+</html>

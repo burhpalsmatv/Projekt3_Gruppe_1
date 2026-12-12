@@ -1,12 +1,9 @@
 package dk.ek.projekt3_gruppe_1.repo;
-
 import dk.ek.projekt3_gruppe_1.model.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
-
 import javax.sql.DataSource;
 import java.sql.*;
-import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -20,21 +17,28 @@ public class InvoiceRepo {
     public void saveInvoice(Invoice invoice) {
         String sql = "INSERT INTO invoice(clientId, vin, loanPeriodStart, loanPeriodEnd, mileage, sum, isPaid)"
                 + "VALUES (?, ?, ?, ?, ?, ?, ?)";
-        try(Connection con = dataSource.getConnection();
-            PreparedStatement statement = con.prepareStatement(sql)) {
-
-            statement.setInt(1, invoice.getClientId());
-            statement.setInt(2, invoice.getVin());
-            statement.setDate(3, Date.valueOf(invoice.getLoanPeriodStart()));
-            statement.setDate(4, Date.valueOf(invoice.getLoanPeriodEnd()));
-            statement.setFloat(5, invoice.getMileage());
-            statement.setFloat(6, invoice.getSum());
-            statement.setBoolean(7, invoice.isPaid());
-
-            statement.executeUpdate();
-
+        try (Connection con = dataSource.getConnection()) {
+            con.setAutoCommit(false);
+            try {
+                try (PreparedStatement statement = con.prepareStatement(sql)) {
+                    statement.setInt(1, invoice.getClientId());
+                    statement.setInt(2, invoice.getVin());
+                    statement.setDate(3, Date.valueOf(invoice.getLoanPeriodStart()));
+                    statement.setDate(4, Date.valueOf(invoice.getLoanPeriodEnd()));
+                    statement.setFloat(5, invoice.getMileage());
+                    statement.setFloat(6, invoice.getSum());
+                    statement.setBoolean(7, invoice.isPaid());
+                    statement.executeUpdate();
+                }
+                con.commit();
+            } catch (Exception e) {
+                con.rollback();
+                throw new RuntimeException(e);
+            } finally {
+                con.setAutoCommit(true);
+            }
         } catch (SQLException e) {
-            e.printStackTrace();
+            throw new RuntimeException(e);
         }
 
     }
@@ -103,13 +107,21 @@ public class InvoiceRepo {
 
     public void updateInvoicePaid (Invoice invoice) {
         String sql = "UPDATE invoice SET isPaid = ? WHERE invoiceId = ?";
-        try (Connection con = dataSource.getConnection();
-             PreparedStatement statement = con.prepareStatement(sql)) {
-
-            statement.setBoolean(1, invoice.isPaid());
-            statement.setInt(2, invoice.getInvoiceId());
-            statement.executeUpdate();
-
+        try (Connection con = dataSource.getConnection()) {
+            con.setAutoCommit(false);
+            try {
+                try (PreparedStatement statement = con.prepareStatement(sql)) {
+                    statement.setBoolean(1, invoice.isPaid());
+                    statement.setInt(2, invoice.getInvoiceId());
+                    statement.executeUpdate();
+                }
+                con.commit();
+            } catch (Exception e) {
+                con.rollback();
+                throw new RuntimeException(e);
+            } finally {
+                con.setAutoCommit(true);
+            }
         } catch (SQLException e) {
             throw new RuntimeException(e);
         }
@@ -119,13 +131,22 @@ public class InvoiceRepo {
     public void deleteInvoice(int invoiceId) {
         String sql = "DELETE FROM invoice WHERE invoiceId = ?";
 
-        try (Connection con = dataSource.getConnection();
-             PreparedStatement statement = con.prepareStatement(sql)) {
-            statement.setInt(1, invoiceId);
-            statement.executeUpdate();
-
+        try (Connection con = dataSource.getConnection()) {
+            con.setAutoCommit(false);
+            try {
+                try (PreparedStatement statement = con.prepareStatement(sql)) {
+                    statement.setInt(1, invoiceId);
+                    statement.executeUpdate();
+                }
+                con.commit();
+            } catch (Exception e) {
+                con.rollback();
+                throw new RuntimeException(e);
+            } finally {
+                con.setAutoCommit(true);
+            }
         } catch (SQLException e) {
-            e.printStackTrace();
+            throw new RuntimeException(e);
         }
 
     }

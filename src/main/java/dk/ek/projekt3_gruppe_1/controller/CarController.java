@@ -1,7 +1,6 @@
 package dk.ek.projekt3_gruppe_1.controller;
 
 import dk.ek.projekt3_gruppe_1.model.Car;
-import dk.ek.projekt3_gruppe_1.service.AgreementService;
 import dk.ek.projekt3_gruppe_1.service.CarDamageService;
 import dk.ek.projekt3_gruppe_1.service.CarService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -20,8 +19,6 @@ public class CarController {
 
     @Autowired
     CarDamageService carDamageService;
-    @Autowired
-    private AgreementService agreementService;
 
     // Create
     @PostMapping ("/createCar")
@@ -38,23 +35,6 @@ public class CarController {
         model.addAttribute("carList", carService.getCars("all"));
         model.addAttribute("module", "showAllCars");
         return "car/showAllCars";
-    }
-
-    //Lav måske en business controller
-    @GetMapping ("/business")
-    public String showAllActiveAgreements(Model model){
-        model.addAttribute("carListUnavailable", carService.getCars("unavailableAndNotDamaged"));
-        model.addAttribute("carListAll", carService.getCars(""));
-        model.addAttribute("carListAvailable", carService.getCars("available"));
-        model.addAttribute("carListUnavailable", carService.getCars("unavailable"));
-        model.addAttribute("carListDamaged", carService.getCars("damaged"));
-
-        model.addAttribute("agreementListActive", agreementService.getAgreements("active"));
-        model.addAttribute("agreementListNotActive", agreementService.getAgreements("notactive"));
-
-        return "business";
-        // Model model bruges til at sende informationer fra controller til HTML siden
-
     }
 
     @GetMapping("/showCar")

@@ -1,12 +1,7 @@
 package dk.ek.projekt3_gruppe_1.repo;
-
-import dk.ek.projekt3_gruppe_1.model.Car;
-import dk.ek.projekt3_gruppe_1.model.Client;
 import dk.ek.projekt3_gruppe_1.model.ConditionReport;
-import dk.ek.projekt3_gruppe_1.model.Invoice;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
-
 import javax.sql.DataSource;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -26,28 +21,35 @@ public class ConditionReportRepo {
         String sql = "INSERT INTO conditionRep(clientId, userId, vin, fdm)"
                 + " VALUES(?, ?, ?, ?)";
 
-        try(Connection con = dataSource.getConnection();
-            PreparedStatement statement = con.prepareStatement(sql, PreparedStatement.RETURN_GENERATED_KEYS)) {
-            statement.setInt(1, conditionReport.getClientId());
-            statement.setInt(2, conditionReport.getUserId());
-            statement.setInt(3, conditionReport.getVin());
-            statement.setBoolean(4, conditionReport.getIsFDM());
+        try (Connection con = dataSource.getConnection()) {
+            con.setAutoCommit(false);
+            try {
+                int conditionReportId;
+                try (PreparedStatement statement = con.prepareStatement(sql, PreparedStatement.RETURN_GENERATED_KEYS)) {
+                    statement.setInt(1, conditionReport.getClientId());
+                    statement.setInt(2, conditionReport.getUserId());
+                    statement.setInt(3, conditionReport.getVin());
+                    statement.setBoolean(4, conditionReport.getIsFDM());
+                    statement.executeUpdate();
 
-            statement.executeUpdate();
-
-            ResultSet keys = statement.getGeneratedKeys();
-
-            System.out.println("CONDITIONREPORT SAVED"); // test halløj. Slet senere
-
-
-            if (keys.next()) {
-                return keys.getInt(1); // Få Id på ConditionReport efter den er oprettet.
+                    try (ResultSet keys = statement.getGeneratedKeys()) {
+                        if (!keys.next()) {
+                            throw new SQLException("Could not retrieve the created condition report ID.");
+                        }
+                        conditionReportId = keys.getInt(1);
+                    }
+                }
+                con.commit();
+                return conditionReportId;
+            } catch (Exception e) {
+                con.rollback();
+                throw new RuntimeException(e);
+            } finally {
+                con.setAutoCommit(true);
             }
-
         } catch (SQLException e) {
-            e.printStackTrace();
+            throw new RuntimeException(e);
         }
-        return 0;
     }
 
     // Read
@@ -101,9 +103,4 @@ public class ConditionReportRepo {
 
         return null;
     }
-
-    // Update
-
-    // Delete
-
 }

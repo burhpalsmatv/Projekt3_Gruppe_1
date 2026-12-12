@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="da" xmlns:th="https://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Biler og returdatoer</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+
+<div th:replace="~{fragments/header :: header}"></div>
+
+<main>
+    <div class="report-container">
+        <h1>Biler</h1>
+        <div th:replace="~{fragments/businessNavigation :: navigation}"></div>
+
+        <div class="report-section">
+            <h2>Biloversigt</h2>
+            <table class="report-table">
+                <thead>
+                <tr>
+                    <th>Antal</th>
+                    <th>Tilgængelige</th>
+                    <th>Utilgængelige</th>
+                    <th>Med skader</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <td th:text="${carListAll.size()}"></td>
+                    <td th:text="${carListAvailable.size()}"></td>
+                    <td th:text="${carListUnavailable.size()}"></td>
+                    <td th:text="${carListDamaged.size()}"></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="report-section">
+            <h2>Biler der kommer retur</h2>
+            <table class="report-table">
+                <thead>
+                <tr>
+                    <th>Returdato</th>
+                    <th>Antal biler</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="returnEntry : ${returnsByDate}">
+                    <td th:text="${returnEntry.key}"></td>
+                    <td th:text="${returnEntry.value}"></td>
+                </tr>
+                <tr th:if="${returnsByDate.isEmpty()}">
+                    <td colspan="2">Der er ingen registrerede returdatoer.</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="report-section">
+            <h2>Se returer på en bestemt dato</h2>
+            <form method="get" th:action="@{/business/cars}">
+                <label for="returnDate">Vælg returdato</label>
+                <input id="returnDate" name="returnDate" type="date" th:value="${returnDate}">
+                <button type="submit" class="report-button">Vis returer</button>
+            </form>
+
+            <div th:if="${returnDate != null}">
+                <h3>
+                    <span th:text="${returnCount}"></span>
+                    biler kommer retur den
+                    <span th:text="${returnDate}"></span>
+                </h3>
+                <table class="report-table" th:if="${!agreementsOnReturnDate.isEmpty()}">
+                    <thead>
+                    <tr>
+                        <th>Lejeaftale ID</th>
+                        <th>VIN</th>
+                        <th>Kunde ID</th>
+                        <th>Returdato</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="agreement : ${agreementsOnReturnDate}">
+                        <td th:text="${agreement.agreementId}"></td>
+                        <td th:text="${agreement.vin}"></td>
+                        <td th:text="${agreement.clientId}"></td>
+                        <td th:text="${agreement.loanPeriodEnd}"></td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="report-section">
+            <h2>Alle biler</h2>
+            <table class="report-table">
+                <thead>
+                <tr>
+                    <th>VIN</th>
+                    <th>Mærke</th>
+                    <th>Model</th>
+                    <th>Farve</th>
+                    <th>Tilgængelig</th>
+                    <th>Skadet</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="car : ${carListAll}">
+                    <td th:text="${car.vin}"></td>
+                    <td th:text="${car.brand}"></td>
+                    <td th:text="${car.model}"></td>
+                    <td th:text="${car.color}"></td>
+                    <td th:text="${car.available} ? 'Ja' : 'Nej'"></td>
+                    <td th:text="${car.damaged} ? 'Ja' : 'Nej'"></td>
+                </tr>
+                <tr th:if="${carListAll.isEmpty()}">
+                    <td colspan="6">Der er ingen biler registreret.</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</main>
+
+</body>
+</html>

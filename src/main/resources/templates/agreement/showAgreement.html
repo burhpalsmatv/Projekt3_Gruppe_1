@@ -44,13 +44,15 @@
                 <label for = "loanPeriodStart"> Startdato: </label>
                 <input type = "date"
                        id = "loanPeriodStart"
-                       th:field = "*{loanPeriodStart}"
+                       name = "loanPeriodStart"
+                       th:value = "${agreement.loanPeriodStart}"
                        required>
 
                 <label for = "loanPeriodEnd"> Slutdato: </label>
                 <input type = "date"
                        id = "loanPeriodEnd"
-                       th:field = "*{loanPeriodEnd}"
+                       name = "loanPeriodEnd"
+                       th:value = "${agreement.loanPeriodEnd}"
                        required>
 
                 <label>

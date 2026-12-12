@@ -1,6 +1,7 @@
 package dk.ek.projekt3_gruppe_1;
 
 import dk.ek.projekt3_gruppe_1.controller.AgreementController;
+import dk.ek.projekt3_gruppe_1.controller.BusinessController;
 import dk.ek.projekt3_gruppe_1.controller.CarController;
 import dk.ek.projekt3_gruppe_1.model.Agreement;
 import dk.ek.projekt3_gruppe_1.model.Car;
@@ -15,6 +16,7 @@ import org.springframework.test.web.servlet.MockMvc;
 
 import java.time.LocalDate;
 import java.util.Arrays;
+import java.util.Collections;
 
 import static org.mockito.Mockito.*;
 import static org.hamcrest.Matchers.*;
@@ -25,7 +27,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.model;
 
 
-@WebMvcTest({CarController.class, AgreementController.class})
+@WebMvcTest({CarController.class, AgreementController.class, BusinessController.class})
 public class CarControllerTests {
 
     @Autowired
@@ -41,6 +43,8 @@ public class CarControllerTests {
     CarDamageService carDamageService;
     @MockitoBean
     AgreementService agreementService;
+    @MockitoBean
+    ConditionReportService conditionReportService;
 
 
     @Test
@@ -174,5 +178,24 @@ public class CarControllerTests {
 
         verify(carService, times(1)).getCars("all");
         verifyNoMoreInteractions(carService);
+    }
+
+    @Test
+    public void businessCarsShowsAgreementsReturningOnSelectedDate() throws Exception {
+        LocalDate returnDate = LocalDate.of(2026, 12, 12);
+        Agreement agreement = new Agreement(7, 3, 69, LocalDate.of(2026, 12, 1), returnDate, true);
+
+        when(agreementService.getAgreements("active")).thenReturn(Arrays.asList(agreement));
+        when(carService.getCars("all")).thenReturn(Collections.emptyList());
+        when(carService.getCars("available")).thenReturn(Collections.emptyList());
+        when(carService.getCars("unavailable")).thenReturn(Collections.emptyList());
+        when(carService.getCars("damaged")).thenReturn(Collections.emptyList());
+
+        mockMvc.perform(get("/business/cars").param("returnDate", "2026-12-12"))
+                .andExpect(status().isOk())
+                .andExpect(view().name("business/businessCar"))
+                .andExpect(model().attribute("returnDate", returnDate))
+                .andExpect(model().attribute("returnCount", 1))
+                .andExpect(model().attribute("agreementsOnReturnDate", hasSize(1)));
     }
 }

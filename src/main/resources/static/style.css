@@ -309,6 +309,27 @@ main {
     background-color: whitesmoke;
 }
 
+.business-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    justify-content: center;
+    margin: 20px 0;
+}
+
+.business-nav a {
+    padding: 10px 16px;
+    border-radius: 5px;
+    background-color: var(--color-1);
+    color: var(--color-5);
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.business-nav a:hover {
+    background-color: var(--color-4);
+}
+
 .form-section-small {
     border-radius: 5px;
     padding: 25px;
