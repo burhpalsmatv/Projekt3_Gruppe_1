@@ -3,6 +3,7 @@ package dk.ek.projekt3_gruppe_1.controller;
 import dk.ek.projekt3_gruppe_1.model.Car;
 import dk.ek.projekt3_gruppe_1.service.CarDamageService;
 import dk.ek.projekt3_gruppe_1.service.CarService;
+import jakarta.servlet.http.HttpSession;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -31,17 +32,26 @@ public class CarController {
 
     // Read
     @GetMapping ("/showAllCars")
-    public String showAllCars(Model model){
+    public String showAllCars(Model model, HttpSession session){
         model.addAttribute("carList", carService.getCars("all"));
         model.addAttribute("module", "showAllCars");
+
+        //TODO: i want to have this type of check everywhere -mateusz :D
+        if (session.getAttribute("userID") == null){
+            return "redirect:/login";
+        }
         return "car/showAllCars";
     }
 
     @GetMapping("/showCar")
     public String showCar(
             @RequestParam(required = true) int vin,
-            Model model) {
+            Model model,
+            HttpSession session) {
 
+        if (session.getAttribute("userID") == null){
+            return "redirect:/login";
+        }
         model.addAttribute("car", carService.getCarByID(vin));
         model.addAttribute("carDamageList", carDamageService.getCarDamagesByVin(vin));
         return "car/showCar";
