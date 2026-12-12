@@ -29,13 +29,13 @@ public class CarController {
     public String createCar(Model model) {
         model.addAttribute("car", new Car());
 
-        return "createCar";
+        return "car/createCar";
     }
 
     @PostMapping ("/createCar")
     public String createCar(@ModelAttribute Car car){
         carService.createCar(car);
-        return "redirect:car/showAllCars";
+        return "redirect:showAllCars";
     // @ModelAttribute Car car bruges fordi en bil indeholder flere oplysninger
     // som vi gerne vil modtage samlet i ét Car-objekt i stedet for at modtage hver oplysning separat.
     }
