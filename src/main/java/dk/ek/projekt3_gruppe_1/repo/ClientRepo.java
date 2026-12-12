@@ -64,7 +64,7 @@ public class ClientRepo {
                 client.setMail(resultSet.getString("mail"));
                 client.setFirstName(resultSet.getString("firstName"));
                 client.setLastName(resultSet.getString("lastName"));
-                client.setAddress(resultSet.getString("adress"));
+                client.setAddress(resultSet.getString("address"));
                 client.setPhoneNo(resultSet.getString("phoneNo"));
                 client.setCprNo(resultSet.getString("cprNo"));
 
@@ -115,7 +115,7 @@ public class ClientRepo {
                     client.setMail(resultSet.getString("mail"));
                     client.setFirstName(resultSet.getString("firstName"));
                     client.setLastName(resultSet.getString("lastName"));
-                    client.setAddress(resultSet.getString("adress"));
+                    client.setAddress(resultSet.getString("address"));
                     client.setPhoneNo(resultSet.getString("phoneNo"));
                     client.setCprNo(resultSet.getString("cprNo"));
 
@@ -144,7 +144,7 @@ public class ClientRepo {
                     client.setMail(resultSet.getString("mail"));
                     client.setFirstName(resultSet.getString("firstName"));
                     client.setLastName(resultSet.getString("lastName"));
-                    client.setAddress(resultSet.getString("adress"));
+                    client.setAddress(resultSet.getString("address"));
                     client.setPhoneNo(resultSet.getString("phoneNo"));
                     client.setCprNo(resultSet.getString("cprNo"));
 
