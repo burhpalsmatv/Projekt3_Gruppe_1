@@ -15,10 +15,11 @@
 <div class = "container">
     <div class="form-container">
         <div class="form-section">
-            <h1>REDIGER BIL</h1>
-            <form th:action="@{/editCar}" method="post">
+            <h1>REGISTRER BIL</h1>
+            <form th:action="@{/createCar}" method="post">
 
-                <input type="hidden" id="vin" name="vin" th:value="${vin}" required>
+                <label for="vin">Stelnummer: </label>
+                <input type="text" id="vin" name="vin" th:value="${vin}" required>
 
                 <label for="brand">Mærke: </label>
                 <input type="text" id="brand" name="brand" th:value="${brand}" required>
