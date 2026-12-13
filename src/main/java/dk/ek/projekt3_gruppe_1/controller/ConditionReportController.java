@@ -13,6 +13,7 @@ import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
+import java.time.LocalDate;
 import java.util.List;
 
 
@@ -47,6 +48,8 @@ public class ConditionReportController {
             int generatedConditionReportId = conditionReportService.createConditionReport(conditionReport, isFDM);
             carDamageService.addDamagesToConditionReport(conditionReport.getVehicleNo(), generatedConditionReportId, listOfAddedDamagesById, listOfComments);
         } else { */
+
+        conditionReport.setInspectionDate(LocalDate.now());
         int generatedConditionReportId = conditionReportService.createConditionReport(conditionReport);
         carDamageService.addDamagesToConditionReport(conditionReport.getVin(), generatedConditionReportId, listOfAddedDamagesById, listOfComments, true);
         System.out.println("it worked");
@@ -57,10 +60,16 @@ public class ConditionReportController {
     public String postCreateConditionReportFDM(@ModelAttribute ConditionReport conditionReport,
 
                                                @RequestParam(value = "listOfAddedDamagesById") List<Integer> listOfAddedDamagesById,
-                                               @RequestParam(value = "comment", required = false) String listOfComments) { // Gør til en List af String senere så man kan add flere custom skader.
+                                               @RequestParam(value = "comment", required = false) String listOfComments, // Gør til en List af String senere så man kan add flere custom skader.
+                                               @RequestParam(value = "inspectionDate") LocalDate inspectionDate) { // Useless måske?
         // Lige nu kan man kun oprette én custom skade) {
 
         conditionReport.setFDM(true); // hardcoding is bad
+        conditionReport.setInspectionDate(inspectionDate);
+
+        System.out.println("RequestParam: " + inspectionDate);
+        System.out.println("Object: " + conditionReport.getInspectionDate());
+
         int generatedConditionReportId = conditionReportService.createConditionReportFDM(conditionReport);
         carDamageService.addDamagesToConditionReport(conditionReport.getVin(), generatedConditionReportId, listOfAddedDamagesById, listOfComments, true);
         System.out.println("it worked");
@@ -102,7 +111,7 @@ public class ConditionReportController {
         model.addAttribute("customDamageComment", carDamageService.getCommentOnCarDamage(
                 conditionReportService.getConnectedCarOnConditionReport(conditionReportService.getConditionReportById(conditionReportId)).getVin(),
                         conditionReportId, // ConditionReportId
-                        6) // damageId
+                        1) // damageId
 
                 // Good luck to whoever is cleaning ts up.
 
@@ -141,10 +150,9 @@ public class ConditionReportController {
     }
 
     @GetMapping("/getCreateConditionReportFDM")
-    public String getCreateConditionReportFDM(@RequestParam("vin") int vin,
-                                              Model model) {
+    public String getCreateConditionReportFDM(Model model) {
 
-        model.addAttribute("vin", vin);
+        model.addAttribute("vehicleList", carService.getCars("all"));
         model.addAttribute("clientList", clientService.getClients("all"));
         model.addAttribute("damageList", damageService.getDamages());
 
