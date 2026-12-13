@@ -15,8 +15,8 @@ public class InvoiceRepo {
 
     // Create
     public void saveInvoice(Invoice invoice) {
-        String sql = "INSERT INTO invoice(clientId, vin, loanPeriodStart, loanPeriodEnd, mileage, sum, isPaid)"
-                + "VALUES (?, ?, ?, ?, ?, ?, ?)";
+        String sql = "INSERT INTO invoice(clientId, vin, loanPeriodStart, loanPeriodEnd, sum, isPaid)"
+                + "VALUES (?, ?, ?, ?, ?, ?)";
         try (Connection con = dataSource.getConnection()) {
             con.setAutoCommit(false);
             try {
@@ -25,9 +25,8 @@ public class InvoiceRepo {
                     statement.setInt(2, invoice.getVin());
                     statement.setDate(3, Date.valueOf(invoice.getLoanPeriodStart()));
                     statement.setDate(4, Date.valueOf(invoice.getLoanPeriodEnd()));
-                    statement.setFloat(5, invoice.getMileage());
-                    statement.setFloat(6, invoice.getSum());
-                    statement.setBoolean(7, invoice.isPaid());
+                    statement.setFloat(5, invoice.getSum());
+                    statement.setBoolean(6, invoice.isPaid());
                     statement.executeUpdate();
                 }
                 con.commit();
@@ -59,7 +58,6 @@ public class InvoiceRepo {
                 invoice.setVin(resultSet.getInt("vin"));
                 invoice.setLoanPeriodStart(resultSet.getDate("loanPeriodStart").toLocalDate());
                 invoice.setLoanPeriodEnd(resultSet.getDate("loanPeriodEnd").toLocalDate());
-                invoice.setMileage(resultSet.getFloat("mileage"));
                 invoice.setSum(resultSet.getFloat("sum"));
                 invoice.setPaid(resultSet.getBoolean("isPaid"));
 
@@ -89,7 +87,6 @@ public class InvoiceRepo {
                     invoice.setVin(resultSet.getInt("vin"));
                     invoice.setLoanPeriodStart(resultSet.getDate("loanPeriodStart").toLocalDate());
                     invoice.setLoanPeriodEnd(resultSet.getDate("loanPeriodEnd").toLocalDate());
-                    invoice.setMileage(resultSet.getFloat("mileage"));
                     invoice.setSum(resultSet.getFloat("sum"));
                     invoice.setPaid(resultSet.getBoolean("isPaid"));
 

@@ -16,8 +16,8 @@ public class ConditionReportRepo {
 
     // Create
     public int saveConditionReport(ConditionReport conditionReport) {
-        String sql = "INSERT INTO conditionRep(clientId, userId, vin, fdm, creationDate, inspectionDate, completionDate)"
-                + " VALUES(?, ?, ?, ?, ?, ?, ?)";
+        String sql = "INSERT INTO conditionRep(clientId, userId, vin, priceOfDamages, fdm, creationDate, inspectionDate, completionDate)"
+                + " VALUES(?, ?, ?, ?, ?, ?, ?, ?)";
 
         try (Connection con = dataSource.getConnection()) {
             con.setAutoCommit(false);
@@ -27,14 +27,15 @@ public class ConditionReportRepo {
                     statement.setInt(1, conditionReport.getClientId());
                     statement.setInt(2, conditionReport.getUserId());
                     statement.setInt(3, conditionReport.getVin());
-                    statement.setBoolean(4, conditionReport.getIsFDM());
-                    statement.setTimestamp(5, Timestamp.valueOf(conditionReport.getCreationDate()));
-                    statement.setDate(6, Date.valueOf(conditionReport.getInspectionDate()));
+                    statement.setFloat(4, conditionReport.getPriceOfDamages());
+                    statement.setBoolean(5, conditionReport.getIsFDM());
+                    statement.setTimestamp(6, Timestamp.valueOf(conditionReport.getCreationDate()));
+                    statement.setDate(7, Date.valueOf(conditionReport.getInspectionDate()));
 
                     if (conditionReport.getCompletionDate() != null) {
-                        statement.setDate(7, Date.valueOf(conditionReport.getCompletionDate()));
+                        statement.setDate(8, Date.valueOf(conditionReport.getCompletionDate()));
                     } else {
-                        statement.setNull(7, Types.DATE);
+                        statement.setNull(8, Types.DATE);
                     }
                     statement.executeUpdate();
 
@@ -73,6 +74,7 @@ public class ConditionReportRepo {
                 conditionReport.setClientId(resultSet.getInt("clientId"));
                 conditionReport.setUserId(resultSet.getInt("userId"));
                 conditionReport.setVin(resultSet.getInt("vin"));
+                conditionReport.setPriceOfDamages(resultSet.getFloat("priceOfDamages"));
                 conditionReport.setFDM(resultSet.getBoolean("FDM"));
                 conditionReport.setCreationDate(resultSet.getTimestamp("creationDate").toLocalDateTime());
                 conditionReport.setInspectionDate(resultSet.getDate("inspectionDate").toLocalDate());
@@ -106,6 +108,7 @@ public class ConditionReportRepo {
                     conditionReport.setClientId(resultSet.getInt("clientId"));
                     conditionReport.setUserId(resultSet.getInt("userId"));
                     conditionReport.setVin(resultSet.getInt("vin"));
+                    conditionReport.setPriceOfDamages(resultSet.getFloat("priceOfDamages"));
                     conditionReport.setFDM(resultSet.getBoolean("FDM"));
                     conditionReport.setCreationDate(resultSet.getTimestamp("creationDate").toLocalDateTime());
                     conditionReport.setInspectionDate(resultSet.getDate("inspectionDate").toLocalDate());

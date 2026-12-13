@@ -2,9 +2,7 @@ package dk.ek.projekt3_gruppe_1.controller;
 
 import dk.ek.projekt3_gruppe_1.model.Client;
 import dk.ek.projekt3_gruppe_1.model.Invoice;
-import dk.ek.projekt3_gruppe_1.service.CarService;
-import dk.ek.projekt3_gruppe_1.service.ClientService;
-import dk.ek.projekt3_gruppe_1.service.InvoiceService;
+import dk.ek.projekt3_gruppe_1.service.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -27,12 +25,19 @@ import org.springframework.web.bind.annotation.RequestParam;
     @Autowired
     private ClientService clientService;
 
+    @Autowired
+    private AgreementService agreementService;
+
+    @Autowired
+    private ConditionReportService conditionReportService;
 
     // Create
     @GetMapping ("/createInvoice")
     public String showCreateInvoice (Model model) {
         model.addAttribute("invoice", new Invoice());
         model.addAttribute("cars", carService.getCars("all"));
+        model.addAttribute("agreements", agreementService.getAllAgreements());
+        model.addAttribute("conditionReports", conditionReportService.getAllConditionReports());
         model.addAttribute("clients", clientService.getClients("all"));
 
         return "invoice&clients/createInvoice";
@@ -41,6 +46,7 @@ import org.springframework.web.bind.annotation.RequestParam;
     @PostMapping ("/createInvoice")
     public String createInvoice (@ModelAttribute Invoice invoice) {
         invoiceService.createInvoice(invoice);
+
 
         return "redirect:/agreements";
     }

@@ -6,6 +6,7 @@ public class Agreement {
     private int agreementId;
     private int clientId;
     private int vin;
+    private float sum;
     private LocalDate loanPeriodStart;
     private LocalDate loanPeriodEnd;
     private boolean isActive;
@@ -13,7 +14,7 @@ public class Agreement {
     // Constructor
     public Agreement() {}
 
-    public Agreement(int agreementId, int clientId, int vin, LocalDate loanPeriodStart, LocalDate loanPeriodEnd, boolean isActive) {
+    public Agreement(int agreementId, int clientId, int vin, float sum, LocalDate loanPeriodStart, LocalDate loanPeriodEnd, boolean isActive) {
         this.agreementId = agreementId;
         this.clientId = clientId;
         this.vin = vin;
@@ -39,6 +40,13 @@ public class Agreement {
         this.clientId = clientId;
     }
 
+    public float getSum() {
+        return sum;
+    }
+
+    public void setSum(float sum) {
+        this.sum = sum;
+    }
 
     public int getVin() {
         return vin;

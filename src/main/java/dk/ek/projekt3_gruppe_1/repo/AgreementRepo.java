@@ -15,8 +15,8 @@ public class AgreementRepo {
     private DataSource dataSource;
 
     public void saveAgreement (Agreement agreement){
-        String sql = "INSERT INTO agreement (clientId, vin, loanPeriodStart, loanPeriodEnd, isActive) " +
-                "VALUES (?, ?, ?, ?, ?)";
+        String sql = "INSERT INTO agreement (clientId, vin, sum, loanPeriodStart, loanPeriodEnd, isActive) " +
+                "VALUES (?, ?, ?, ?, ?, ?)";
 
         try (Connection con = dataSource.getConnection()) {
             con.setAutoCommit(false);
@@ -24,9 +24,10 @@ public class AgreementRepo {
                 try (PreparedStatement ps = con.prepareStatement(sql)) {
                     ps.setInt(1, agreement.getClientId());
                     ps.setInt(2, agreement.getVin());
-                    ps.setDate(3, Date.valueOf(agreement.getLoanPeriodStart()));
-                    ps.setDate(4, Date.valueOf(agreement.getLoanPeriodEnd()));
-                    ps.setBoolean(5, agreement.isActive());
+                    ps.setFloat(3, agreement.getSum());
+                    ps.setDate(4, Date.valueOf(agreement.getLoanPeriodStart()));
+                    ps.setDate(5, Date.valueOf(agreement.getLoanPeriodEnd()));
+                    ps.setBoolean(6, agreement.isActive());
                     ps.executeUpdate();
                 }
                 con.commit();
@@ -74,6 +75,7 @@ public class AgreementRepo {
                 agreement.setAgreementId(resultSet.getInt("agreementId"));
                 agreement.setClientId(resultSet.getInt("clientId"));
                 agreement.setVin(resultSet.getInt("vin"));
+                agreement.setSum(resultSet.getFloat("sum"));
                 agreement.setLoanPeriodStart(resultSet.getDate("loanPeriodStart").toLocalDate());
                 agreement.setLoanPeriodEnd(resultSet.getDate("loanPeriodEnd").toLocalDate());
                 agreement.setActive(resultSet.getBoolean("isActive"));
@@ -106,6 +108,7 @@ public class AgreementRepo {
                     agreement.setAgreementId(resultSet.getInt("agreementId"));
                     agreement.setClientId(resultSet.getInt("clientId"));
                     agreement.setVin(resultSet.getInt("vin"));
+                    agreement.setSum(resultSet.getFloat("sum"));
                     agreement.setLoanPeriodStart(resultSet.getDate("loanPeriodStart").toLocalDate());
                     agreement.setLoanPeriodEnd(resultSet.getDate("loanPeriodEnd").toLocalDate());
                     agreement.setActive(resultSet.getBoolean("isActive"));
@@ -138,6 +141,7 @@ public class AgreementRepo {
                     agreement.setAgreementId(resultSet.getInt("agreementId"));
                     agreement.setClientId(resultSet.getInt("clientId"));
                     agreement.setVin(resultSet.getInt("vin"));
+                    agreement.setSum(resultSet.getFloat("sum"));
                     agreement.setLoanPeriodStart(resultSet.getDate("loanPeriodStart").toLocalDate());
                     agreement.setLoanPeriodEnd(resultSet.getDate("loanPeriodEnd").toLocalDate());
                     agreement.setActive(resultSet.getBoolean("isActive"));
@@ -157,7 +161,7 @@ public class AgreementRepo {
 
 
     public void updateAgreement (Agreement agreement) {
-        String sql = "UPDATE agreement SET clientId = ?, vin = ?, " +
+        String sql = "UPDATE agreement SET clientId = ?, vin = ?, sum = ?" +
                 "loanPeriodStart = ?, loanPeriodEnd = ?, isActive = ? " +
                 "WHERE agreementId = ?";
 
@@ -167,10 +171,11 @@ public class AgreementRepo {
                 try (PreparedStatement ps = con.prepareStatement(sql)) {
                     ps.setInt(1, agreement.getClientId());
                     ps.setInt(2, agreement.getVin());
-                    ps.setDate(3, Date.valueOf(agreement.getLoanPeriodStart()));
-                    ps.setDate(4, Date.valueOf(agreement.getLoanPeriodEnd()));
-                    ps.setBoolean(5, agreement.isActive());
-                    ps.setInt(6, agreement.getAgreementId());
+                    ps.setFloat(3, agreement.getSum());
+                    ps.setDate(4, Date.valueOf(agreement.getLoanPeriodStart()));
+                    ps.setDate(5, Date.valueOf(agreement.getLoanPeriodEnd()));
+                    ps.setBoolean(6, agreement.isActive());
+                    ps.setInt(7, agreement.getAgreementId());
                     ps.executeUpdate();
                 }
                 con.commit();
