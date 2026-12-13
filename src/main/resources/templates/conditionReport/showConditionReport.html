@@ -43,15 +43,13 @@
             <!-- VIS REGISTREREDE SKADER -->
             <h3> Registrerede skader på bilen </h3>
 
-      <div th:each = "damage : ${damagesOnConditionReport}">
-        <p>
-          Skade ID: <span th:text = "${damage.damageId}"> </span>
-          <br>
-          Pris: <span th:text = "${conditionReport.priceOfDamages} + ' kr.'"> </span>
-          <br>
-          Skadetype: <span th:text = "${damage.title}"> </span>
-          <br>
-        <span th:if="${damage.damageId == 1}">
+            <div th:each="damage : ${damagesOnConditionReport}">
+                <p>
+                    Skade ID: <span th:text="${damage.damageId}"> </span>
+                    <br>
+                    Skadetype: <span th:text="${damage.title}"> </span>
+                    <br>
+                    <span th:if="${damage.damageId == 1}">
             Kommentar: <span th:text="${customDamageComment}"></span>
           <br>
         </span>
@@ -77,7 +75,7 @@
                     <strong> Reparationsdato: </strong>
 
                     <span th:if="${conditionReport.completionDate == null}">
-    Skaderne er ikke repareret endnu </span>
+    Tilsynsrapport og skader er stadig aktive </span>
 
                     <span th:if="${conditionReport.completionDate != null}">
       <span th:text="${#temporals.format(conditionReport.completionDate, 'dd. MMMM yyyy')}"></span>
@@ -85,7 +83,7 @@
                 </p>
             </div>
 
-            <!-- Marker som repareret -->
+            <!-- Marker tilsynsrapport som afsluttet og skader som ikke længere aktive -->
             <div>
                 <form th:action="@{/showConditionReport}" method="post">
 
@@ -98,7 +96,7 @@
                            placeholder="yyyy-mm-dd"
                            required>
 
-                    <button type="submit">Marker som afsluttet</button>
+                    <button type="submit">Marker tilsynsrapport som afsluttet</button>
                 </form>
             </div>
 

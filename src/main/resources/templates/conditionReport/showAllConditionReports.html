@@ -161,12 +161,12 @@
                 <tbody>
                 <tr th:each="report : ${reports}">
 
-                    <td th:text="${report.conditionRepId}"></td>
+                    <td th:text="${report.conditionReportId}"></td>
                     <td th:text="${report.clientId}"></td>
                     <td th:text="${report.userId}"></td>
                     <td th:text="${report.vin}"></td>
                     <td>
-                        <a class="button" th:href="@{/showConditionReport(conditionReportId=${report.conditionRepId})}">
+                        <a class="button" th:href="@{/showConditionReport(conditionReportId=${report.conditionReportId})}">
                             Vis
                         </a>
                     </td>

@@ -49,9 +49,9 @@
                     <select id="conditionReport" name="conditionReport" onchange="updateSum()";>
                         <option value="" disabled selected>Tilsynsrapport</option>
                         <option th:each = "conditionReport : ${conditionReports}"
-                                th:value = "${conditionReport.conditionRepId}"
+                                th:value = "${conditionReport.conditionReportId}"
                                 th:data-priceOfDamages="${conditionReport.priceOfDamages}"
-                                th:text = "${conditionReport.conditionRepId}">
+                                th:text = "${conditionReport.conditionReportId}">
                         </option>
                     </select>
                 </div>
