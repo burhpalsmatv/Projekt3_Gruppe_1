@@ -90,7 +90,7 @@ public class CarDamageRepo {
     // Read
     public List<Damage> getDamagesOnConditionReport(int conditionReportId) {
         List<Damage> listOfDamages = new ArrayList<>();
-        String sql = "SELECT carDamage.damageId, damage.price, damage.title "
+        String sql = "SELECT carDamage.damageId, damage.title "
                 + "FROM carDamage "
                 + "JOIN damage ON carDamage.damageId = damage.damageId "
                 + "WHERE carDamage.conditionRepId = ?";
@@ -105,7 +105,6 @@ public class CarDamageRepo {
                 while (resultSet.next()) {
                     Damage damage = new Damage();
                     damage.setDamageId(resultSet.getInt("damageId"));
-                    damage.setPrice(resultSet.getDouble("price"));
                     damage.setTitle(resultSet.getString("title"));
 
                     listOfDamages.add(damage);

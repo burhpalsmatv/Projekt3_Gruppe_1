@@ -56,7 +56,6 @@ public class DamageRepo {
                 Damage damage = new Damage();
                 damage.setDamageId(resultSet.getInt("damageId"));
                 damage.setTitle(resultSet.getString("title"));
-                damage.setPrice(resultSet.getDouble("price"));
 
                 listOfDamages.add(damage);
             }

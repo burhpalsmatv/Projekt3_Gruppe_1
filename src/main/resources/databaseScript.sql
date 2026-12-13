@@ -68,21 +68,21 @@ CREATE TABLE conditionRep
 );
 
 CREATE TABLE agreement (
-    agreementId INT AUTO_INCREMENT PRIMARY KEY,
-    clientId INT NOT NULL,
-    vin INT NOT NULL,
-    sum FLOAT,
-    loanPeriodStart DATE NOT NULL,
-    loanPeriodEnd   DATE NOT NULL,
-    isActive        BOOLEAN DEFAULT TRUE,
+                           agreementId INT AUTO_INCREMENT PRIMARY KEY,
+                           clientId INT NOT NULL,
+                           vin INT NOT NULL,
+                           sum FLOAT,
+                           loanPeriodStart DATE NOT NULL,
+                           loanPeriodEnd   DATE NOT NULL,
+                           isActive        BOOLEAN DEFAULT TRUE,
 
-    CONSTRAINT fk_agreement_client
-        FOREIGN KEY (clientId)
-            REFERENCES client (clientId),
+                           CONSTRAINT fk_agreement_client
+                               FOREIGN KEY (clientId)
+                                   REFERENCES client (clientId),
 
-    CONSTRAINT fk_agreement_car
-        FOREIGN KEY (vin)
-            REFERENCES car(vin)
+                           CONSTRAINT fk_agreement_car
+                               FOREIGN KEY (vin)
+                                   REFERENCES car(vin)
 );
 
 
@@ -118,22 +118,22 @@ CREATE TABLE carDamage
 
 CREATE TABLE invoice AS
 SELECT    client.clientId,
-          conditionRep.conditionRepId,
-          conditionRep.priceOfDamages,
+          car.vin,
           agreement.agreementId,
-          agreement.sum,
           agreement.loanPeriodStart,
           agreement.loanPeriodEnd
 FROM
     client, car, agreement
 WHERE
     client.clientId = client.clientId AND
+    car.vin = car.vin AND
     agreement.agreementId = agreement.agreementId AND
     agreement.loanPeriodStart = agreement.loanPeriodStart AND
     agreement.loanPeriodEnd = agreement.loanPeriodEnd;
 
 ALTER TABLE invoice
     ADD invoiceId INT AUTO_INCREMENT PRIMARY KEY,
+    ADD mileage FLOAT,
     ADD sum FLOAT,
     ADD isPaid BOOL;
 
@@ -176,4 +176,4 @@ VALUES
     ('Udsyn og ruder');
 
 INSERT INTO invoice(clientId, vin, loanPeriodStart, loanPeriodEnd, mileage, sum, isPaid)
-    VALUES (1, 1, '2026-12-07', '2026-12-12', 500, 1000, FALSE);
+VALUES (1, 1, '2026-12-07', '2026-12-12', 500, 1000, FALSE);
