@@ -5,9 +5,6 @@ public class Car {
     private String brand;
     private String model;
     private String color;
-    private float steelPrice;
-    private float registryPrice;
-    private float co2Emission;
     private boolean available;
     private boolean damaged;
 
@@ -18,9 +15,6 @@ public class Car {
         this.brand = brand;
         this.model = model;
         this.color = color;
-        this.steelPrice = steelPrice;
-        this.registryPrice = registryPrice;
-        this.co2Emission = co2Emission;
         this.available = available;
         this.damaged = damaged;
     }
@@ -41,18 +35,6 @@ public class Car {
 
     public String getColor() {
         return color;
-    }
-
-    public float getSteelPrice() {
-        return steelPrice;
-    }
-
-    public float getRegistryPrice() {
-        return registryPrice;
-    }
-
-    public float getCo2Emission() {
-        return co2Emission;
     }
 
     public boolean isAvailable() {
@@ -79,18 +61,6 @@ public class Car {
 
     public void setColor(String color) {
         this.color = color;
-    }
-
-    public void setSteelPrice(float steelPrice) {
-        this.steelPrice = steelPrice;
-    }
-
-    public void setRegistryPrice(float registryPrice) {
-        this.registryPrice = registryPrice;
-    }
-
-    public void setCo2Emission(float co2Emission) {
-        this.co2Emission = co2Emission;
     }
 
     public void setAvailable(boolean available) {

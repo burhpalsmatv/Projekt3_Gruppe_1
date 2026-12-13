@@ -12,9 +12,6 @@ CREATE TABLE car
     brand       VARCHAR(50),
     model       VARCHAR(50),
     color       VARCHAR(50),
-    steelPrice  FLOAT,
-    registryFee FLOAT,
-    co2Emission FLOAT,
     available   BOOL,
     damaged     BOOL
 
@@ -140,20 +137,20 @@ ALTER TABLE invoice
     ADD sum FLOAT,
     ADD isPaid BOOL;
 
-INSERT INTO car (vin, brand, model, color, steelPrice, registryFee, co2Emission, available, damaged)
+INSERT INTO car (vin, brand, model, color, available, damaged)
 VALUES
-    (1,'Volkswagen', 'Golf 8', 'Mørkeblå', 320000, 90000, 120, TRUE, FALSE),
-    (2,'Polestar', '2', 'Gråmetal', 450000, 0, 0, TRUE, FALSE),
-    (3,'Toyota', 'Yaris', 'Rød', 210000, 55000, 99, TRUE, FALSE),
-    (4,'Kia', 'Niro Plug-in Hybrid', 'Hvid', 360000, 100000, 22, TRUE, FALSE),
-    (5,'Volvo', 'XC40', 'Sort', 480000, 180000, 139, TRUE, FALSE),
-    (6,'Peugeot', '308', 'Blå', 340000, 95000, 118, TRUE, FALSE),
-    (7,'BMW', 'i4', 'Mineralgrå', 560000, 0, 0, TRUE, FALSE),
-    (8,'Ford', 'Kuga', 'Sølv', 440000, 120000, 137, TRUE, FALSE),
-    (9,'Hyundai', 'Ioniq 5', 'Lysegrå', 510000, 0, 0, TRUE, FALSE),
-    (10,'Skoda', 'Octavia', 'Mørkegrøn', 330000, 80000, 132, TRUE, FALSE),
-    (11,'Renault', 'Zoe', 'Hvid', 250000, 0, 0, TRUE, FALSE),
-    (12,'Fiat', '500e', 'Mintgrøn', 230000, 0, 0, TRUE, FALSE);
+    (1,'Volkswagen', 'Golf 8', 'Mørkeblå', TRUE, FALSE),
+    (2,'Polestar', '2', 'Gråmetal', TRUE, FALSE),
+    (3,'Toyota', 'Yaris', 'Rød', TRUE, FALSE),
+    (4,'Kia', 'Niro Plug-in Hybrid', 'Hvid', TRUE, FALSE),
+    (5,'Volvo', 'XC40', 'Sort', TRUE, FALSE),
+    (6,'Peugeot', '308', 'Blå', TRUE, FALSE),
+    (7,'BMW', 'i4', 'Mineralgrå', TRUE, FALSE),
+    (8,'Ford', 'Kuga', 'Sølv', TRUE, FALSE),
+    (9,'Hyundai', 'Ioniq 5', 'Lysegrå', TRUE, FALSE),
+    (10,'Skoda', 'Octavia', 'Mørkegrøn', TRUE, FALSE),
+    (11,'Renault', 'Zoe', 'Hvid', TRUE, FALSE),
+    (12,'Fiat', '500e', 'Mintgrøn', TRUE, FALSE);
 
 INSERT INTO user (username, password, role)
 VALUES ('admin', 'admin', 'admin'),
@@ -165,7 +162,9 @@ VALUES ('admin', 'admin', 'admin'),
 
 INSERT INTO client (mail, firstName, lastName, address, phoneNo, cprNo)
 VALUES ('saul.emma@gmail.com', 'Emma', 'Saul', 'byen 2', '123456789', '0705922194'),
-       ('mateusz@gmail.com', 'Mateusz', 'Filipowski', 'Poulgade 2 1 tv', '112', '1502007137');
+       ('mateusz@gmail.com', 'Mateusz', 'Filipowski', 'Poulgade 2 1 tv', '112', '1502007137'),
+       ('valdmar@gmail.com', 'Valdemar', 'Duedam', 'Kebabhusvej 18', '11223344', '0205059999');
+;
 
 INSERT INTO damage (title)
 VALUES

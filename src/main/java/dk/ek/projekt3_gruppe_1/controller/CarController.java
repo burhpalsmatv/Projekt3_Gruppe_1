@@ -86,29 +86,30 @@ public class CarController {
 
     // Update
     @GetMapping("/getEditCar")
-    public String editCar(@RequestParam("vin") int vin, @RequestParam("brand") String brand, @RequestParam("model") String model,
-                          @RequestParam("color") String color, @RequestParam("steelPrice") float steelPrice,
-                          @RequestParam("registryPrice") float registryPrice, @RequestParam("co2Emission") float co2Emission,
-                          @RequestParam(value="available", required = false) boolean available, @RequestParam(value="damaged", required = false) boolean damaged, Model car) {
+    public String editCar(@RequestParam("vin") int vin, // Brug ModelAttribute for Car?
+                          @RequestParam("brand") String brand,
+                          @RequestParam("model") String model,
+                          @RequestParam("color") String color,
+                          @RequestParam(value="available", required = false) boolean available,
+                          @RequestParam(value="damaged", required = false) boolean damaged, Model car) {
 
         car.addAttribute("vin", vin);
         car.addAttribute("brand", brand);
         car.addAttribute("model", model);
         car.addAttribute("color", color);
-        car.addAttribute("steelPrice", steelPrice);
-        car.addAttribute("registryPrice", registryPrice);
-        car.addAttribute("co2Emission", co2Emission);
         car.addAttribute("available", available);
         car.addAttribute("damaged", damaged);
         return "car/editCar";
     }
 
     @PostMapping ("/editCar")
-    public String editCar(@RequestParam("vin") int vin, @RequestParam("brand") String brand, @RequestParam("model") String model,
-                          @RequestParam("color") String color, @RequestParam("steelPrice") float steelPrice,
-                          @RequestParam("registryPrice") float registryPrice, @RequestParam("co2Emission") float co2Emission,
-                          @RequestParam(value="available", required = false) boolean available, @RequestParam(value="damaged", required = false) boolean damaged){
-        carService.editCar(vin, brand, model, color, steelPrice, registryPrice, co2Emission, available, damaged);
+    public String editCar(@RequestParam("vin") int vin, // Brug ModelAttribute for Car?
+                          @RequestParam("brand") String brand,
+                          @RequestParam("model") String model,
+                          @RequestParam("color") String color,
+                          @RequestParam(value="available", required = false) boolean available,
+                          @RequestParam(value="damaged", required = false) boolean damaged){
+        carService.editCar(vin, brand, model, color, available, damaged);
         return "redirect:/showCar?vin=" + vin;
     }
 

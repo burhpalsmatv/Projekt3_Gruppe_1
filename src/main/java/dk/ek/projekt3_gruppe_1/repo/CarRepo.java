@@ -22,7 +22,7 @@ public class CarRepo {
     // Create
     public void saveCar(Car car) {
         String sql = "INSERT INTO car(vin, brand, model, color, steelPrice, registryFee, co2Emission, available, damaged)"
-                + "VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?)";
+                + "VALUES(?, ?, ?, ?, ?, ?)";
 
         try (Connection con = dataSource.getConnection()) {
             con.setAutoCommit(false);
@@ -32,11 +32,8 @@ public class CarRepo {
                     statement.setString(2, car.getBrand());
                     statement.setString(3, car.getModel());
                     statement.setString(4, car.getColor());
-                    statement.setFloat(5, car.getSteelPrice());
-                    statement.setFloat(6, car.getRegistryPrice());
-                    statement.setFloat(7, car.getCo2Emission());
-                    statement.setBoolean(8, car.isAvailable());
-                    statement.setBoolean(9, car.isDamaged());
+                    statement.setBoolean(5, car.isAvailable());
+                    statement.setBoolean(6, car.isDamaged());
                     statement.executeUpdate();
                 }
                 con.commit();
@@ -99,9 +96,6 @@ public class CarRepo {
                 car.setBrand(resultSet.getString("brand"));
                 car.setModel(resultSet.getString("model"));
                 car.setColor(resultSet.getString("color"));
-                car.setSteelPrice(resultSet.getFloat("steelPrice"));
-                car.setRegistryPrice(resultSet.getInt("registryFee"));
-                car.setCo2Emission(resultSet.getInt("co2Emission"));
                 car.setAvailable(resultSet.getBoolean("available"));
                 car.setDamaged(resultSet.getBoolean("damaged"));
 
@@ -153,9 +147,6 @@ public class CarRepo {
                 car.setBrand(resultSet.getString("brand"));
                 car.setModel(resultSet.getString("model"));
                 car.setColor(resultSet.getString("color"));
-                car.setSteelPrice(resultSet.getFloat("steelPrice"));
-                car.setRegistryPrice(resultSet.getInt("registryFee"));
-                car.setCo2Emission(resultSet.getInt("co2Emission"));
                 car.setAvailable(resultSet.getBoolean("available"));
 
                 Invoice invoice = new Invoice();
@@ -189,9 +180,6 @@ public class CarRepo {
                 car.setBrand(resultSet.getString("brand"));
                 car.setModel(resultSet.getString("model"));
                 car.setColor(resultSet.getString("color"));
-                car.setSteelPrice(resultSet.getFloat("steelPrice"));
-                car.setRegistryPrice(resultSet.getInt("registryFee"));
-                car.setCo2Emission(resultSet.getInt("co2Emission"));
                 car.setAvailable(resultSet.getBoolean("available"));
                 car.setDamaged(resultSet.getBoolean("damaged"));
 
@@ -207,10 +195,9 @@ public class CarRepo {
     // This is a midlertidig metode. Delete it when the real one is added
 
     // Update
-    public void updateCar(int vin, String brand, String model, String color, float steelPrice, float registryPrice,
-                          float co2Emission, boolean available, boolean damaged) {
+    public void updateCar(int vin, String brand, String model, String color, boolean available, boolean damaged) {
         String selectSql = "SELECT vin FROM car WHERE vin = ? FOR UPDATE";
-        String updateSql = "UPDATE car SET brand = ?, model = ?, color = ?, steelPrice = ?, registryFee = ?, co2Emission = ?, available = ?, damaged = ? WHERE vin = ?";
+        String updateSql = "UPDATE car SET brand = ?, model = ?, color = ?, available = ?, damaged = ? WHERE vin = ?";
 
         try (Connection con = dataSource.getConnection()) {
             con.setAutoCommit(false);
@@ -228,12 +215,9 @@ public class CarRepo {
                     updateStatement.setString(1, brand);
                     updateStatement.setString(2, model);
                     updateStatement.setString(3, color);
-                    updateStatement.setFloat(4, steelPrice);
-                    updateStatement.setFloat(5, registryPrice);
-                    updateStatement.setFloat(6, co2Emission);
-                    updateStatement.setBoolean(7, available);
-                    updateStatement.setBoolean(8, damaged);
-                    updateStatement.setInt(9, vin);
+                    updateStatement.setBoolean(4, available);
+                    updateStatement.setBoolean(5, damaged);
+                    updateStatement.setInt(6, vin);
                     if (updateStatement.executeUpdate() == 0) {
                         throw new SQLException("Failed to update car: " + vin);
                     }
