@@ -17,12 +17,19 @@ public class CarDamageService {
     @Autowired
     CarService carService;
 
+    @Autowired
+    ConditionReportService conditionReportService;
+
     // Create
     public void createCarDamage(CarDamage carDamage) {
         carDamageRepo.saveCarDamage(carDamage);
     }
 
     public void addDamagesToConditionReport(int vin, int conditionReportId, List<Integer> addedDamagesById, String comments, boolean active) {
+
+        if (addedDamagesById == null || addedDamagesById.isEmpty()) {
+            return;
+        }
 
         for (Integer damageId : addedDamagesById) {
 
@@ -47,14 +54,6 @@ public class CarDamageService {
         return carDamageRepo.getCarDamagesByVin(vin);
     }
 
-    public void deactivateCarDamage(int vin, int conditionReportId, int damageId) {
-
-        carDamageRepo.deactivateCarDamage(vin, conditionReportId, damageId);
-
-        //Set damage status on car to false depending on if car has any active cardamages
-        carService.setDamagedStatus(carDamageRepo.hasDamages(vin), vin);
-    }
-
     public List<String> getCommentsOnDamages(int damageId) {
         return carDamageRepo.getCommentsOnDamages(damageId);
     }
@@ -65,6 +64,23 @@ public class CarDamageService {
     }
 
     // Update
+    public void deactivateCarDamage(int vin, int conditionReportId, int damageId) {
+
+        carDamageRepo.deactivateCarDamage(vin, conditionReportId, damageId);
+
+        //Set damage status on car to false depending on if car has any active cardamages
+        carService.setDamagedStatus(carDamageRepo.hasDamages(vin), vin);
+    }
+
+    public void deactiveAllDamagesOnConditionReport(int conditionReportId) {
+        carDamageRepo.deactiveAllDamagesOnConditionReport(conditionReportId);
+
+        //Set damage status on car to false depending on if car has any active cardamages
+        int connectedCarVIN = conditionReportService.getConnectedCarOnConditionReport(conditionReportService.getConditionReportById(conditionReportId)).getVin();
+        carService.setDamagedStatus(carDamageRepo.hasDamages(connectedCarVIN), connectedCarVIN);
+
+
+    }
 
     // Delete
 

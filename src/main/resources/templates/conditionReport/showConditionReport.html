@@ -1,47 +1,47 @@
 <!DOCTYPE html>
 <html lang="da" xmlns:th="https://www.thymeleaf.org">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title> showConditionReport </title>
-  <link rel="stylesheet" th:href="@{/style.css}">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title> showConditionReport </title>
+    <link rel="stylesheet" th:href="@{/style.css}">
 </head>
 
 <body>
 
-<div th:replace = "~{fragments/header :: header}"></div>
+<div th:replace="~{fragments/header :: header}"></div>
 
-<div class = "report-container">
-  <h1> Tilsynsrapport </h1>
+<div class="report-container">
+    <h1> Tilsynsrapport </h1>
 
-  <div class = "report-section">
-    <h2> Rapportoplysninger </h2>
+    <div class="report-section">
+        <h2> Rapportoplysninger </h2>
 
-    <br>
+        <br>
 
-<!-- VISNING AF BILOPLYSNINGER -->
-<div th:if = "${conditionReportConnectedVehicle != null}"
-     class = "report-car-info">
+        <!-- VISNING AF BILOPLYSNINGER -->
+        <div th:if="${conditionReportConnectedVehicle != null}"
+             class="report-car-info">
 
-  <p>
-    <strong> Stelnummer: </strong>
-    <span th:text = "${conditionReportConnectedVehicle.vin}" ></span>
-  </p>
+            <p>
+                <strong> Stelnummer: </strong>
+                <span th:text="${conditionReportConnectedVehicle.vin}"></span>
+            </p>
 
-  <p>
-    <strong> Mærke: </strong>
-    <span th:text = "${conditionReportConnectedVehicle.brand}" ></span>
-  </p>
+            <p>
+                <strong> Mærke: </strong>
+                <span th:text="${conditionReportConnectedVehicle.brand}"></span>
+            </p>
 
-  <p>
-    <strong> Farve: </strong>
-    <span th:text = "${conditionReportConnectedVehicle.color}" ></span>
-  </p>
+            <p>
+                <strong> Farve: </strong>
+                <span th:text="${conditionReportConnectedVehicle.color}"></span>
+            </p>
 
-  <br>
+            <br>
 
-  <!-- VIS REGISTREREDE SKADER -->
-  <h3> Registrerede skader på bilen </h3>
+            <!-- VIS REGISTREREDE SKADER -->
+            <h3> Registrerede skader på bilen </h3>
 
       <div th:each = "damage : ${damagesOnConditionReport}">
         <p>
@@ -55,40 +55,56 @@
             Kommentar: <span th:text="${customDamageComment}"></span>
           <br>
         </span>
-        </p>
-          </div>
+                </p>
+            </div>
 
-  <!-- Datoer -->
-  <div>
+            <p class="report-no-data"
+               th:if="${damagesOnConditionReport == null or damagesOnConditionReport.isEmpty()}">
+                Der blev ikke registreret nogen skader på bilen ved dette tilsyn.
+            </p>
 
-  </div>
-  <p>
-    <strong> Oprettelsesdato: </strong>
-    <span th:text="${#temporals.format(conditionReport.creationDate, 'dd. MMMM yyyy - ''Kl:'' HH:mm')}"></span>
-  </p>
-  <p>
-    <strong> Tilsynsdato: </strong>
-    <span th:text="${#temporals.format(conditionReport.inspectionDate, 'dd. MMMM yyyy')}"></span>
-  </p>
-  <p>
-    <strong> Reparationsdato: </strong>
+            <!-- Datoer -->
+            <div>
+                <p>
+                    <strong> Oprettelsesdato: </strong>
+                    <span th:text="${#temporals.format(conditionReport.creationDate, 'dd. MMMM yyyy - ''Kl:'' HH:mm')}"></span>
+                </p>
+                <p>
+                    <strong> Tilsynsdato: </strong>
+                    <span th:text="${#temporals.format(conditionReport.inspectionDate, 'dd. MMMM yyyy')}"></span>
+                </p>
+                <p>
+                    <strong> Reparationsdato: </strong>
 
-    <span th:if="${conditionReport.completionDate == null}">
+                    <span th:if="${conditionReport.completionDate == null}">
     Skaderne er ikke repareret endnu </span>
 
-    <span th:if="${conditionReport.completionDate != null}">
+                    <span th:if="${conditionReport.completionDate != null}">
       <span th:text="${#temporals.format(conditionReport.completionDate, 'dd. MMMM yyyy')}"></span>
     </span>
-  </p>
-  </div>
+                </p>
+            </div>
 
-  <p class = "report-no-data"
-     th:if = "${damagesOnConditionReport == null or damagesOnConditionReport.isEmpty()}">
-    Der er ikke registreret nogen skader på denne bil.
-  </p>
+            <!-- Marker som repareret -->
+            <div>
+                <form th:action="@{/showConditionReport}" method="post">
 
-</div>
+                    <input type="hidden" name="conditionReportId" th:value="${conditionReport.getConditionReportId()}">
 
+                    <label for="completionDate">Slutdato: </label>
+                    <input type="date"
+                           id="completionDate"
+                           name="completionDate"
+                           placeholder="yyyy-mm-dd"
+                           required>
+
+                    <button type="submit">Marker som afsluttet</button>
+                </form>
+            </div>
+
+        </div>
+
+    </div>
 </div>
 
 </body>

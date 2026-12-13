@@ -9,7 +9,7 @@
 
 <body>
 
-<div th:replace = "~{fragments/header :: header}"></div>
+<div th:replace="~{fragments/header :: header}"></div>
 
 <main>
 
@@ -27,9 +27,9 @@
 
                     <option value="" disabled selected>Vælg kunde</option>
 
-                    <option th:each = "client : ${clientList}"
-                            th:value = "${client.clientId}"
-                            th:text = "|${client.clientId} - ${client.firstName} ${client.lastName}|">
+                    <option th:each="client : ${clientList}"
+                            th:value="${client.clientId}"
+                            th:text="|${client.clientId} - ${client.firstName} ${client.lastName}|">
                     </option>
 
                 </select>
@@ -76,9 +76,10 @@
                            name="listOfAddedDamagesById"
                            th:value="${damage.damageId}">
 
-                    <div th:if = "${damage.damageId == 1 and damage.title == 'Ukategoriseret skade'}">
+                    <div th:if="${damage.damageId == 1 and damage.title == 'Ukategoriseret skade'}">
                         <label>Kommentar:</label>
-                        <textarea id="comment" name="comment" rows="5" maxlength="1000" placeholder="Beskrivelse af skade"></textarea>
+                        <textarea id="comment" name="comment" rows="5" maxlength="1000"
+                                  placeholder="Beskrivelse af skade"></textarea>
 
                     </div>
                 </div>
@@ -90,9 +91,9 @@
                 <br>
                 <br>
 
-                    <button class="button" type="submit">
-                        Opret tilsynsrapport
-                    </button>
+                <button class="button" type="submit">
+                    Opret tilsynsrapport
+                </button>
 
             </form>
         </div>

@@ -9,18 +9,13 @@
 
 <body>
 
-<div th:replace = "~{fragments/header :: header}"></div>
+<div th:replace="~{fragments/header :: header}"></div>
 
 <main>
 
     <div class="report-container">
 
         <h1>Opret Tilsynsrapport</h1>
-
-        <div>
-            <input type="checkbox" id="FDM-rapport" name="FDM-rapport" th:onclick="|location.href='@{/getCreateConditionReportFDM(vin=${vin})}'|" />
-            <label for="FDM-rapport">FDM Rapport?</label>
-        </div>
 
         <div class="report-section">
             <h2>Opret en ny tilsynsrapport</h2>
@@ -32,51 +27,52 @@
 
                     <option value="" disabled selected>Vælg kunde</option>
 
-                    <option th:each = "client : ${clientList}"
-                            th:value = "${client.clientId}"
-                            th:text = "|${client.clientId} - ${client.firstName} ${client.lastName}|">
+                    <option th:each="client : ${clientList}"
+                            th:value="${client.clientId}"
+                            th:text="|${client.clientId} - ${client.firstName} ${client.lastName}|">
                     </option>
 
                 </select>
-            
+
                 <input type="hidden"
                        id="userId"
                        name="userId"
                        th:value="${session.userID}"
                        required>
-            <br>
-            <br>
+                <br>
+                <br>
                 <input type="hidden" id="vin" name="vin" th:value="${param.vin}">
 
-            <!-- Tilføj skader -->
-            <!-- Midlertidig CSS -->
-            <div class="square" th:each="damage : ${damageList}"
-                 style="border: 1px solid black; padding: 10px; margin: 10px; width: 200px;">
+                <!-- Tilføj skader -->
+                <!-- Midlertidig CSS -->
+                <div class="square" th:each="damage : ${damageList}"
+                     style="border: 1px solid black; padding: 10px; margin: 10px; width: 200px;">
 
-                <h4 th:text="${damage.title}"></h4>
+                    <h4 th:text="${damage.title}"></h4>
 
-                <label>Registrer skade:</label>
-                <input type="checkbox"
-                       name="listOfAddedDamagesById"
-                       th:value="${damage.damageId}">
+                    <label>Registrer skade:</label>
+                    <input type="checkbox"
+                           name="listOfAddedDamagesById"
+                           th:value="${damage.damageId}">
 
-                <div th:if = "${damage.damageId == 1 and damage.title == 'Ukategoriseret skade'}">
-            <label>Kommentar:</label>
-                <textarea id="comment" name="comment" rows="5" maxlength="1000" placeholder="Beskrivelse af skade"></textarea>
+                    <div th:if="${damage.damageId == 1 and damage.title == 'Ukategoriseret skade'}">
+                        <label>Kommentar:</label>
+                        <textarea id="comment" name="comment" rows="5" maxlength="1000"
+                                  placeholder="Beskrivelse af skade"></textarea>
 
-            </div>
-            </div>
+                    </div>
+                </div>
 
                 <label for="priceOfDamages">Samlet pris for skader: </label>
                 <input type="number" id="priceOfDamages" name="priceOfDamages" th:value="${priceOfDamages}" required>
 
                 <br>
 
-                    <button class="button" type="submit">
-                        Opret tilsynsrapport
-                    </button>
+                <button class="button" type="submit">
+                    Opret tilsynsrapport
+                </button>
 
-           </form>
+            </form>
         </div>
     </div>
 </main>

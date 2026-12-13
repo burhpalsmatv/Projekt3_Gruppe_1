@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="da" xmlns:th="https://www.thymeleaf.org">
 <head>
@@ -10,49 +9,49 @@
 
 <body>
 
-<div th:replace = "~{fragments/header :: header}"></div>
+<div th:replace="~{fragments/header :: header}"></div>
 
 <main>
 
-    <div class = "agreement-container">
+    <div class="agreement-container">
 
         <h1> Lejeaftale </h1>
 
         <!-- VIS OG REDIGER LEJEAFTALE -->
-        <div class = "agreement-section">
+        <div class="agreement-section">
 
             <h2> Aftaleoplysninger </h2>
 
-            <form th:action = "@{/postUpdateAgreement}"
-                  th:object = "${agreement}"
-                  method = "post">
+            <form th:action="@{/postUpdateAgreement}"
+                  th:object="${agreement}"
+                  method="post">
 
-                <input type = "hidden" th:field = "*{agreementId}">
+                <input type="hidden" th:field="*{agreementId}">
 
-                <label for = "clientId"> Kunde ID: </label>
-                <input type = "number"
-                       id = "clientId"
-                       th:field = "*{clientId}"
+                <label for="clientId"> Kunde ID: </label>
+                <input type="number"
+                       id="clientId"
+                       th:field="*{clientId}"
                        required>
 
-                <label for = "vin"> Stelnummer: </label>
-                <input type = "number"
-                       id = "vin"
-                       th:field = "*{vin}"
+                <label for="vin"> Stelnummer: </label>
+                <input type="number"
+                       id="vin"
+                       th:field="*{vin}"
                        required>
 
-                <label for = "loanPeriodStart"> Startdato: </label>
-                <input type = "date"
-                       id = "loanPeriodStart"
-                       name = "loanPeriodStart"
-                       th:value = "${agreement.loanPeriodStart}"
+                <label for="loanPeriodStart"> Startdato: </label>
+                <input type="date"
+                       id="loanPeriodStart"
+                       name="loanPeriodStart"
+                       th:value="${agreement.loanPeriodStart}"
                        required>
 
-                <label for = "loanPeriodEnd"> Slutdato: </label>
-                <input type = "date"
-                       id = "loanPeriodEnd"
-                       name = "loanPeriodEnd"
-                       th:value = "${agreement.loanPeriodEnd}"
+                <label for="loanPeriodEnd"> Slutdato: </label>
+                <input type="date"
+                       id="loanPeriodEnd"
+                       name="loanPeriodEnd"
+                       th:value="${agreement.loanPeriodEnd}"
                        required>
 
                 <label for = "sum"> Samlet pris for aftale: </label>
@@ -62,11 +61,11 @@
                        required>
 
                 <label>
-                    <input type = "checkbox" th:field = "*{active}">
+                    <input type="checkbox" th:field="*{active}">
                     Aktiv lejeaftale
                 </label>
 
-                <button type = "submit" class = "agreement-button">
+                <button type="submit" class="agreement-button">
                     Gem ændringer
                 </button>
 
@@ -75,14 +74,14 @@
         </div>
 
         <!-- SLET LEJEAFTALE -->
-        <div class = "agreement-section">
+        <div class="agreement-section">
 
             <h2> Slet lejeaftale </h2>
 
-            <form th:action = "@{/deleteAgreement/{agreementId}(agreementId=${agreement.agreementId})}"
-                  method = "post">
+            <form th:action="@{/deleteAgreement/{agreementId}(agreementId=${agreement.agreementId})}"
+                  method="post">
 
-                <button type = "submit" class = "cancelbutton">
+                <button type="submit" class="cancelbutton">
                     Slet lejeaftale
                 </button>
 
@@ -90,7 +89,7 @@
 
         </div>
 
-        <a th:href = "@{/agreements}"> Tilbage til alle lejeaftaler </a>
+        <a th:href="@{/agreements}"> Tilbage til alle lejeaftaler </a>
 
     </div>
 

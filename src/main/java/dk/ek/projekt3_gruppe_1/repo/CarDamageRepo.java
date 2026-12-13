@@ -53,30 +53,6 @@ public class CarDamageRepo {
         return listOfCarDamages;
     }
 
-    public void deactivateCarDamage(int vin, int conditionReportId, int damageId) {
-        String sql = "UPDATE carDamage SET active = false WHERE vin = ? AND conditionRepId = ? AND damageId = ? AND active = true";
-
-        try (Connection con = dataSource.getConnection()) {
-            con.setAutoCommit(false);
-            try {
-                try (PreparedStatement statement = con.prepareStatement(sql)) {
-                    statement.setInt(1, vin);
-                    statement.setInt(2, conditionReportId);
-                    statement.setInt(3, damageId);
-                    statement.executeUpdate();
-                }
-                con.commit();
-            } catch (Exception e) {
-                con.rollback();
-                throw new RuntimeException(e);
-            } finally {
-                con.setAutoCommit(true);
-            }
-        } catch (SQLException e) {
-            throw new RuntimeException(e);
-        }
-    }
-
     // Create
     public void saveCarDamage(CarDamage carDamage) {
 
@@ -205,4 +181,52 @@ public class CarDamageRepo {
         }
 
     }
+
+    // Update
+    public void deactivateCarDamage(int vin, int conditionReportId, int damageId) {
+        String sql = "UPDATE carDamage SET active = false WHERE vin = ? AND conditionRepId = ? AND damageId = ? AND active = true";
+
+        try (Connection con = dataSource.getConnection()) {
+            con.setAutoCommit(false);
+            try {
+                try (PreparedStatement statement = con.prepareStatement(sql)) {
+                    statement.setInt(1, vin);
+                    statement.setInt(2, conditionReportId);
+                    statement.setInt(3, damageId);
+                    statement.executeUpdate();
+                }
+                con.commit();
+            } catch (Exception e) {
+                con.rollback();
+                throw new RuntimeException(e);
+            } finally {
+                con.setAutoCommit(true);
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    public void deactiveAllDamagesOnConditionReport(int conditionReportId) {
+        String sql = "UPDATE carDamage SET active = false WHERE conditionRepId = ? AND active = true";
+        try (Connection con = dataSource.getConnection()) {
+            con.setAutoCommit(false);
+            try {
+                try (PreparedStatement statement = con.prepareStatement(sql)) {
+                    statement.setInt(1, conditionReportId);
+                    statement.executeUpdate();
+                }
+                con.commit();
+            } catch (Exception e) {
+                con.rollback();
+                throw new RuntimeException(e);
+            } finally {
+                con.setAutoCommit(true);
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    // Delete
 }
