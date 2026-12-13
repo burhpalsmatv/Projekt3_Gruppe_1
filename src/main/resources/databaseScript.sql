@@ -51,6 +51,9 @@ CREATE TABLE conditionRep
     userId    INT NOT NULL,
     vin       INT NOT NULL,
     FDM boolean,
+    creationDate DATETIME NOT NULL,
+    inspectionDate DATE NOT NULL,
+    completionDate DATE,
 
     CONSTRAINT fk_clientId
         FOREIGN KEY (clientId)

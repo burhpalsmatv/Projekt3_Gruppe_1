@@ -3,10 +3,8 @@ import dk.ek.projekt3_gruppe_1.model.ConditionReport;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import javax.sql.DataSource;
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.SQLException;
+import java.sql.*;
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -18,8 +16,8 @@ public class ConditionReportRepo {
 
     // Create
     public int saveConditionReport(ConditionReport conditionReport) {
-        String sql = "INSERT INTO conditionRep(clientId, userId, vin, fdm)"
-                + " VALUES(?, ?, ?, ?)";
+        String sql = "INSERT INTO conditionRep(clientId, userId, vin, fdm, creationDate, inspectionDate, completionDate)"
+                + " VALUES(?, ?, ?, ?, ?, ?, ?)";
 
         try (Connection con = dataSource.getConnection()) {
             con.setAutoCommit(false);
@@ -30,6 +28,14 @@ public class ConditionReportRepo {
                     statement.setInt(2, conditionReport.getUserId());
                     statement.setInt(3, conditionReport.getVin());
                     statement.setBoolean(4, conditionReport.getIsFDM());
+                    statement.setTimestamp(5, Timestamp.valueOf(conditionReport.getCreationDate()));
+                    statement.setDate(6, Date.valueOf(conditionReport.getInspectionDate()));
+
+                    if (conditionReport.getCompletionDate() != null) {
+                        statement.setDate(7, Date.valueOf(conditionReport.getCompletionDate()));
+                    } else {
+                        statement.setNull(7, Types.DATE);
+                    }
                     statement.executeUpdate();
 
                     try (ResultSet keys = statement.getGeneratedKeys()) {
@@ -67,6 +73,15 @@ public class ConditionReportRepo {
                 conditionReport.setClientId(resultSet.getInt("clientId"));
                 conditionReport.setUserId(resultSet.getInt("userId"));
                 conditionReport.setVin(resultSet.getInt("vin"));
+                conditionReport.setFDM(resultSet.getBoolean("FDM"));
+                conditionReport.setCreationDate(resultSet.getTimestamp("creationDate").toLocalDateTime());
+                conditionReport.setInspectionDate(resultSet.getDate("inspectionDate").toLocalDate());
+
+                // Tjek om completionDate er null, for ellers failer "toLocalDate()"
+                Date completionDate = resultSet.getDate("completionDate");
+                if (completionDate != null) {
+                    conditionReport.setCompletionDate(resultSet.getDate("completionDate").toLocalDate());
+                }
 
                 listOfConditionReports.add(conditionReport);
             }
@@ -87,11 +102,19 @@ public class ConditionReportRepo {
             try (ResultSet resultSet = ps.executeQuery()) {
                 if (resultSet.next()) {
                     ConditionReport conditionReport = new ConditionReport();
-
                     conditionReport.setConditionRepId(resultSet.getInt("conditionRepId"));
                     conditionReport.setClientId(resultSet.getInt("clientId"));
                     conditionReport.setUserId(resultSet.getInt("userId"));
                     conditionReport.setVin(resultSet.getInt("vin"));
+                    conditionReport.setFDM(resultSet.getBoolean("FDM"));
+                    conditionReport.setCreationDate(resultSet.getTimestamp("creationDate").toLocalDateTime());
+                    conditionReport.setInspectionDate(resultSet.getDate("inspectionDate").toLocalDate());
+
+                    // Tjek om completionDate er null, for ellers failer "toLocalDate()"
+                    Date completionDate = resultSet.getDate("completionDate");
+                    if (completionDate != null) {
+                        conditionReport.setCompletionDate(resultSet.getDate("completionDate").toLocalDate());
+                    }
 
                     return conditionReport;
                 }

@@ -20,6 +20,10 @@
         <div class = "report-section">
             <h2> Opret ny tilsynsrapport </h2>
 
+            <div>
+                <a th:href="getCreateConditionReportFDM">Opret FDM Rapport</a>
+            </div>
+
             <!-- Vælg bil -->
             <form method = "get" th:action = "@{/getCreateConditionReport}">
 
@@ -128,6 +132,13 @@
                class = "report-no-data">
                 Vælg en bil, for at oprette en tilsynsrapport.
             </p>
+
+        </div>
+
+        <!-- Oprettelse af FDM tilsynsrapport -->
+
+        <div class = "report-section">
+
 
         </div>
 

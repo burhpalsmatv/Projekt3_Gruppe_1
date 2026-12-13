@@ -58,11 +58,35 @@
         </p>
           </div>
 
+  <!-- Datoer -->
+  <div>
+
   </div>
+  <p>
+    <strong> Oprettelsesdato: </strong>
+    <span th:text="${#temporals.format(conditionReport.creationDate, 'dd. MMMM yyyy - ''Kl:'' HH:mm')}"></span>
+  </p>
+  <p>
+    <strong> Tilsynsdato: </strong>
+    <span th:text="${#temporals.format(conditionReport.inspectionDate, 'dd. MMMM yyyy')}"></span>
+  </p>
+  <p>
+    <strong> Reparationsdato: </strong>
+
+    <span th:if="${conditionReport.completionDate == null}">
+    Skaderne er ikke repareret endnu </span>
+
+    <span th:if="${conditionReport.completionDate != null}">
+      <span th:text="${#temporals.format(conditionReport.completionDate, 'dd. MMMM yyyy')}"></span>
+    </span>
+  </p>
+  </div>
+
   <p class = "report-no-data"
      th:if = "${damagesOnConditionReport == null or damagesOnConditionReport.isEmpty()}">
     Der er ikke registreret nogen skader på denne bil.
   </p>
+
 </div>
 
 </div>

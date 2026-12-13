@@ -28,7 +28,7 @@ public class CarDamageService {
 
             String comment = "";
 
-            if (damageId == 6) {
+            if (damageId == 1) {
                 comment = comments;
             }
 

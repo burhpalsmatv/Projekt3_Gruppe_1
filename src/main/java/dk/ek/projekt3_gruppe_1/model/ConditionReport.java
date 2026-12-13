@@ -1,26 +1,57 @@
 package dk.ek.projekt3_gruppe_1.model;
 
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+
 public class ConditionReport {
     private int conditionRepId;
     private int clientId;
     private int userId;
     private int vin;
     private boolean fdm;
+    private LocalDateTime creationDate; // Dato for indtastelse i systemet
+    private LocalDate inspectionDate; // Dato for udførelse af tilsyn på bil
+    private LocalDate completionDate; // Dato for completion aka alle skader repareret
 
-    public ConditionReport(){}
-
-    public ConditionReport(int clientId, int userId, int vin) {
-        this.clientId = clientId;
-        this.userId = userId;
-        this.vin = vin;
-        this.fdm = false;
+    // Constoctur til oprettelse af nye ConditionReport's via Spring Boot
+    public ConditionReport() {
+        this.creationDate = LocalDateTime.now();
     }
 
-    public ConditionReport(int clientId, int userId, int vin, boolean fdm) {
+    // Constructor til oprettelse af nye ConditionReport's via Java kode
+    public ConditionReport(int clientId,
+                           int userId,
+                           int vin,
+                           boolean fdm,
+                           LocalDate inspectionDate) {
         this.clientId = clientId;
         this.userId = userId;
         this.vin = vin;
         this.fdm = fdm;
+        this.creationDate = LocalDateTime.now();
+        this.inspectionDate = inspectionDate;
+        this.completionDate = null;
+    }
+
+    // Constructor til genoprettelse af eksisterende ConditionReport's fra databasen
+    public ConditionReport(
+            int conditionRepId,
+            int clientId,
+            int userId,
+            int vin,
+            boolean fdm,
+            LocalDateTime creationDate,
+            LocalDate inspectionDate,
+            LocalDate completionDate) {
+
+        this.conditionRepId = conditionRepId;
+        this.clientId = clientId;
+        this.userId = userId;
+        this.vin = vin;
+        this.fdm = fdm;
+        this.creationDate = creationDate;
+        this.inspectionDate = inspectionDate;
+        this.completionDate = completionDate;
     }
 
     // Getters
@@ -44,6 +75,18 @@ public class ConditionReport {
         return this.fdm;
     }
 
+    public LocalDateTime getCreationDate() {
+        return this.creationDate;
+    }
+
+    public LocalDate getInspectionDate() {
+        return this.inspectionDate;
+    }
+
+    public LocalDate getCompletionDate() {
+        return this.completionDate;
+    }
+
     // Setters
     public void setConditionRepId(int conditionRepId) {
         this.conditionRepId = conditionRepId;
@@ -63,5 +106,17 @@ public class ConditionReport {
 
     public void setFDM(boolean fdm) {
         this.fdm = fdm;
+    }
+
+    public void setCreationDate(LocalDateTime creationDate) {
+        this.creationDate = creationDate;
+    }
+
+    public void setInspectionDate(LocalDate inspectionDate) {
+        this.inspectionDate = inspectionDate;
+    }
+
+    public void setCompletionDate(LocalDate completionDate) {
+        this.completionDate = completionDate;
     }
 }
