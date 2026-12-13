@@ -43,15 +43,15 @@
             <!-- VIS REGISTREREDE SKADER -->
             <h3> Registrerede skader på bilen </h3>
 
-            <div th:each="damage : ${damagesOnConditionReport}">
-                <p>
-                    Skade ID: <span th:text="${damage.damageId}"> </span>
-                    <br>
-                    Pris: <span th:text="${damage.price} + ' kr.'"> </span>
-                    <br>
-                    Skadetype: <span th:text="${damage.title}"> </span>
-                    <br>
-                    <span th:if="${damage.damageId == 1}">
+      <div th:each = "damage : ${damagesOnConditionReport}">
+        <p>
+          Skade ID: <span th:text = "${damage.damageId}"> </span>
+          <br>
+          Pris: <span th:text = "${conditionReport.priceOfDamages} + ' kr.'"> </span>
+          <br>
+          Skadetype: <span th:text = "${damage.title}"> </span>
+          <br>
+        <span th:if="${damage.damageId == 1}">
             Kommentar: <span th:text="${customDamageComment}"></span>
           <br>
         </span>

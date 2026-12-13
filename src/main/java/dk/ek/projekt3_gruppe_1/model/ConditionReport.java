@@ -8,6 +8,7 @@ public class ConditionReport {
     private int clientId;
     private int userId;
     private int vin;
+    private float priceOfDamages;
     private boolean fdm;
     private LocalDateTime creationDate; // Dato for indtastelse i systemet
     private LocalDate inspectionDate; // Dato for udførelse af tilsyn på bil
@@ -22,11 +23,13 @@ public class ConditionReport {
     public ConditionReport(int clientId,
                            int userId,
                            int vin,
+                           float priceOfDamages,
                            boolean fdm,
                            LocalDate inspectionDate) {
         this.clientId = clientId;
         this.userId = userId;
         this.vin = vin;
+        this.priceOfDamages = priceOfDamages;
         this.fdm = fdm;
         this.creationDate = LocalDateTime.now();
         this.inspectionDate = inspectionDate;
@@ -39,6 +42,7 @@ public class ConditionReport {
             int clientId,
             int userId,
             int vin,
+            float priceOfDamages,
             boolean fdm,
             LocalDateTime creationDate,
             LocalDate inspectionDate,
@@ -48,6 +52,7 @@ public class ConditionReport {
         this.clientId = clientId;
         this.userId = userId;
         this.vin = vin;
+        this.priceOfDamages = priceOfDamages;
         this.fdm = fdm;
         this.creationDate = creationDate;
         this.inspectionDate = inspectionDate;
@@ -69,6 +74,10 @@ public class ConditionReport {
 
     public int getVin() {
         return this.vin;
+    }
+
+    public float getPriceOfDamages() {
+        return priceOfDamages;
     }
 
     public boolean getIsFDM() {
@@ -102,6 +111,10 @@ public class ConditionReport {
 
     public void setVin(int vin) {
         this.vin = vin;
+    }
+
+    public void setPriceOfDamages(float priceOfDamages) {
+        this.priceOfDamages = priceOfDamages;
     }
 
     public void setFDM(boolean fdm) {

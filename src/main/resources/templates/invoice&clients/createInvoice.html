@@ -22,7 +22,7 @@
 
             <form th:action="@{/createInvoice}" method="post">
                 <div>
-                <select id="clientId" name="clientId" required>
+                <select id="clientId" name="clientId">
                     <option value="" disabled selected>Vælg kunde</option>
                     <option th:each = "client : ${clients}"
                             th:value = "${client.clientId}"
@@ -32,27 +32,33 @@
                 </div>
 <br>
                 <div>
-                <select id="vin" name="vin" required onchange = "setVin(this)"> <!-- "onchange = ..." en del af JavaScript, se videre i Script -->
-                    <option value="" disabled selected>Vælg bil</option>
-                    <option th:each = "car : ${cars}"
-                            th:value = "${car.vin}"
-                            th:attr="data-vin=${car.vin}"
-                            th:text = "|${car.vin} - ${car.brand}|">
-                    </option>
-                </select>
+                    <select id="agreement" name="agreement" onchange="updateSum()">
+                        <option value="" disabled selected>Lejeaftale</option>
+                        <option th:each = "agreement : ${agreements}"
+                                th:value = "${agreement.agreementId}"
+                                th:data-sum="${agreement.sum}"
+                                th:data-start-date="${agreement.loanPeriodStart}"
+                                th:data-end-date="${agreement.loanPeriodEnd}"
+                                th:text = "${agreement.agreementId}">
+                        </option>
+                    </select>
                 </div>
 
-                <input type="hidden" id="vin" name="vin">
 
-                <div class="form-field">
-                    <label for="loanPeriodStart">Start på låneperiode: </label>
-                    <input id="loanPeriodStart" name="loanPeriodStart" type="date" required>
+                <div>
+                    <select id="conditionReport" name="conditionReport" onchange="updateSum()";>
+                        <option value="" disabled selected>Tilsynsrapport</option>
+                        <option th:each = "conditionReport : ${conditionReports}"
+                                th:value = "${conditionReport.conditionRepId}"
+                                th:data-priceOfDamages="${conditionReport.priceOfDamages}"
+                                th:text = "${conditionReport.conditionRepId}">
+                        </option>
+                    </select>
                 </div>
 
-                <div class="form-field">
-                    <label for="loanPeriodEnd">Slut på låneperiode: </label>
-                    <input id="loanPeriodEnd" name="loanPeriodEnd" type="date" required>
-                </div>
+                <input type="hidden" id="sum" name="sum" value="0"/>
+                <input type="hidden" id="loanPeriodStart" name="loanPeriodStart" value="" />
+                <input type="hidden" id="loanPeriodEnd" name="loanPeriodEnd" value="" />
 
                 <button class="button" type="submit">
                     Gem faktura
@@ -63,13 +69,26 @@
     </div>
 </main>
 
-<!-- This code fills in the appropriate vin for the forms selected car -->
+<!-- Javascript to calculate correct sum for the invoice plus hidden values (dates) -->
 <script>
-    function setVin(selectElement) {
-        let selectedOption = selectElement.options[selectElement.selectedIndex];
-        let vin = selectedOption.getAttribute('data-vin');
-        selectElement.form.querySelector('input[name=vin]').value = vin || '';
-    }
+function updateSum() {
+    const agreementSelect = document.getElementById("agreement");
+    const reportSelect = document.getElementById("conditionReport")
+
+    const selectedAgreement = agreementSelect.options[agreementSelect.selectedIndex];
+    const agreementSum = parseFloat(selectedAgreement?.getAttribute("data-sum") || 0)
+    const loanPeriodStart = selectedAgreement?.getAttribute("data-start-date") || "";
+    const loanPeriodEnd = selectedAgreement?.getAttribute("data-end-date") || "";
+
+    const selectedReport = reportSelect.options[reportSelect.selectedIndex];
+    const reportSum = parseFloat(selectedReport?.getAttribute("data-priceOfDamages") || 0)
+
+    const invoiceSum = agreementSum + reportSum;
+    document.getElementById("sum").value = invoiceSum.toFixed(2);
+    document.getElementById("loanPeriodStart").value = loanPeriodStart;
+    document.getElementById("loanPeriodEnd").value = loanPeriodEnd;
+
+}
 </script>
 
 </body>

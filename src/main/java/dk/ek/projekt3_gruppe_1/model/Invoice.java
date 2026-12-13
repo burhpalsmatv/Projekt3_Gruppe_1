@@ -1,5 +1,7 @@
 package dk.ek.projekt3_gruppe_1.model;
 
+import org.springframework.format.annotation.DateTimeFormat;
+
 import java.sql.Date;
 import java.time.LocalDate;
 import java.time.Period;
@@ -8,21 +10,21 @@ public class Invoice {
     private int invoiceId;
     private int clientId;
     private int vin;
+    @DateTimeFormat(pattern = "yyyy-MM-dd")
     private LocalDate loanPeriodStart;
+    @DateTimeFormat(pattern = "yyyy-MM-dd")
     private LocalDate loanPeriodEnd;
-    private float mileage;
     private float sum;
     private boolean isPaid;
 
     public Invoice(){}
 
-    public Invoice(int invoiceId, int clientId, int vin, LocalDate loanPeriodStart, LocalDate loanPeriodEnd, float mileage, float sum, boolean isPaid) {
+    public Invoice(int invoiceId, int clientId, int vin, LocalDate loanPeriodStart, LocalDate loanPeriodEnd, float sum, boolean isPaid) {
         this.invoiceId = invoiceId;
         this.clientId = clientId;
         this.vin = vin;
         this.loanPeriodStart = loanPeriodStart;
         this.loanPeriodEnd = loanPeriodEnd;
-        this.mileage = mileage;
         this.sum = sum;
         this.isPaid = isPaid;
     }
@@ -42,10 +44,6 @@ public class Invoice {
 
     public LocalDate getLoanPeriodStart() {
         return loanPeriodStart;
-    }
-
-    public float getMileage() {
-        return mileage;
     }
 
     public float getSum() {
@@ -80,10 +78,6 @@ public class Invoice {
 
     public void setLoanPeriodStart(LocalDate loanPeriodStart) {
         this.loanPeriodStart = loanPeriodStart;
-    }
-
-    public void setMileage(float mileage) {
-        this.mileage = mileage;
     }
 
     public void setSum(float sum) {

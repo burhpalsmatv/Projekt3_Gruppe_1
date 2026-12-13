@@ -9,5 +9,3 @@ public enum ClientFilter {
     byPhoneNo,
     byCprNo
 }
-
-

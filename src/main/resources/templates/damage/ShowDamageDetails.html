@@ -28,9 +28,6 @@
 
                 <label for="title">Titel:</label>
                 <input type="text" id="title" name="title" th:value="${damage.title}" required>
-
-                <label for="price">Pris:</label>
-                <input min="0" type="number" id="price" name="price" th:value="${damage.price}" required>
                 <br>
                 <button class="cancelbutton" th:href="@{/index}">Annuller</button>
                 <button class="button" type="submit">Gem</button>

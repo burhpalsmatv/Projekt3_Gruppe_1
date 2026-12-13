@@ -47,6 +47,7 @@ CREATE TABLE conditionRep
     clientId  INT NOT NULL,
     userId    INT NOT NULL,
     vin       INT NOT NULL,
+    priceOfDamages FLOAT,
     FDM boolean,
     creationDate DATETIME NOT NULL,
     inspectionDate DATE NOT NULL,
@@ -70,6 +71,7 @@ CREATE TABLE agreement (
     agreementId INT AUTO_INCREMENT PRIMARY KEY,
     clientId INT NOT NULL,
     vin INT NOT NULL,
+    sum FLOAT,
     loanPeriodStart DATE NOT NULL,
     loanPeriodEnd   DATE NOT NULL,
     isActive        BOOLEAN DEFAULT TRUE,
@@ -88,9 +90,7 @@ CREATE TABLE damage
 (
 
     damageId INT AUTO_INCREMENT PRIMARY KEY,
-    title    VARCHAR(100),
-    price    FLOAT
-
+    title    VARCHAR(100)
 );
 
 CREATE TABLE carDamage
@@ -118,22 +118,22 @@ CREATE TABLE carDamage
 
 CREATE TABLE invoice AS
 SELECT    client.clientId,
-          car.vin,
+          conditionRep.conditionRepId,
+          conditionRep.priceOfDamages,
           agreement.agreementId,
+          agreement.sum,
           agreement.loanPeriodStart,
           agreement.loanPeriodEnd
 FROM
     client, car, agreement
 WHERE
     client.clientId = client.clientId AND
-    car.vin = car.vin AND
     agreement.agreementId = agreement.agreementId AND
     agreement.loanPeriodStart = agreement.loanPeriodStart AND
     agreement.loanPeriodEnd = agreement.loanPeriodEnd;
 
 ALTER TABLE invoice
     ADD invoiceId INT AUTO_INCREMENT PRIMARY KEY,
-    ADD mileage FLOAT,
     ADD sum FLOAT,
     ADD isPaid BOOL;
 
