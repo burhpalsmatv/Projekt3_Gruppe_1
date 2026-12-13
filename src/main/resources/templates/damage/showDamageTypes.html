@@ -21,8 +21,8 @@
 
                 <li th:each="damage : ${listOfDamages}">
                     <a th:href="@{/showDamageDetails(damageId=${damage.damageId})}"
-                       th:text="|${damage.damageId} - ${damage.title} - ${damage.price} DKK|">
-                        ID - Damage — 00.00
+                       th:text="|${damage.damageId} - ${damage.title}|">
+                        ID - Damage
                     </a>
                 </li>
             </ul>
