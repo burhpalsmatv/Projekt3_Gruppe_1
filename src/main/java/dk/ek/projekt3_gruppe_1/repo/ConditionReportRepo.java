@@ -126,4 +126,23 @@ public class ConditionReportRepo {
 
         return null;
     }
+
+    // Update
+    public void updateCompletionDate(int conditionReportId, LocalDate completionDate) {
+        String sql = "UPDATE conditionRep SET completionDate = ? WHERE conditionRepId = ?";
+
+        try (Connection con = dataSource.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+
+            ps.setDate(1, Date.valueOf(completionDate));
+            ps.setInt(2, conditionReportId);
+
+            ps.executeUpdate();
+
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    // Delete
 }

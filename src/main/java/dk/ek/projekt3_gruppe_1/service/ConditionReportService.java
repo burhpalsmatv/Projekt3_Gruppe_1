@@ -5,6 +5,7 @@ import dk.ek.projekt3_gruppe_1.repo.ConditionReportRepo;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @Service
@@ -22,15 +23,8 @@ public class ConditionReportService {
     @Autowired
     UserService userService;
 
-    @Autowired
-    CarDamageService carDamageService;
-
     // Create
     public int createConditionReport (ConditionReport conditionReport) {
-        return conditionReportRepo.saveConditionReport(conditionReport);
-    }
-
-    public int createConditionReportFDM(ConditionReport conditionReport) {
         return conditionReportRepo.saveConditionReport(conditionReport);
     }
 
@@ -48,6 +42,11 @@ public class ConditionReportService {
         return carService.getCarByID(conditionReport.getVin());
     }
 
+    public Car getConnectedCarByConditionReportId(int conditionReportId) {
+        int connectedCarVin = getConnectedCarOnConditionReport(getConditionReportById(conditionReportId)).getVin();
+        return carService.getCarByID(connectedCarVin);
+    }
+
     public Client getConnectedClientOnConditionReport(ConditionReport conditionReport) {
         return clientService.getClientById(conditionReport.getClientId());
     }
@@ -58,9 +57,11 @@ public class ConditionReportService {
     // Slå de her metoder sammen senere?
 
     // Update
-    public void editConditionReport() {}
+
+    public void updateCompletionDate(int conditionReportId, LocalDate completionDate) {
+        conditionReportRepo.updateCompletionDate(conditionReportId, completionDate);
+    }
 
     // Delete
-    public void deleteConditionReport() {}
 
 }

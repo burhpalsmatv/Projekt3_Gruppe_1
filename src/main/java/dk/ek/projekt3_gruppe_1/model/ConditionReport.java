@@ -55,7 +55,7 @@ public class ConditionReport {
     }
 
     // Getters
-    public int getConditionRepId() {
+    public int getConditionReportId() {
         return this.conditionRepId;
     }
 

@@ -9,15 +9,15 @@
 
 <body>
 
-<div th:replace = "~{fragments/header :: header}"></div>
+<div th:replace="~{fragments/header :: header}"></div>
 
 <main>
 
-    <div class = "form-container">
+    <div class="form-container">
         <h1> Kundens lejehistorik</h1>
 
         <!-- KUNDEOPLYSNINGER-->
-        <div class = "form-section">
+        <div class="form-section">
             <h2>Kundeoplysninger</h2>
 
             <p>Kunde ID: <span th:text="${client.clientId}"></span></p>
@@ -29,7 +29,7 @@
         </div>
 
         <!-- LEJEHISTORIK-->
-        <div class = "form-section">
+        <div class="form-section">
             <h2>Lejehistorik</h2>
             <table class="agreement-table">
 
@@ -64,7 +64,7 @@
                 <strong> Samlet antal lejede biler: </strong>
                 <span th:text="${totalAgreements}"></span>
             </p>
-    </div>
+        </div>
         <a th:href="@{/showAllClients}">Tilbage til alle kunder</a>
     </div>
 

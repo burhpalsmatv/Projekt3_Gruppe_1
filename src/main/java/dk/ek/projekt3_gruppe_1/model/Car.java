@@ -10,7 +10,7 @@ public class Car {
 
     public Car(){}
 
-    public Car(int vin, String brand, String model, String color, float steelPrice, float registryPrice, float co2Emission, boolean available, boolean damaged) {
+    public Car(int vin, String brand, String model, String color, boolean available, boolean damaged) {
         this.vin = vin;
         this.brand = brand;
         this.model = model;
