@@ -26,7 +26,7 @@ public class AgreementController {
     private CarService carService;
 
     @Autowired
-    InvoiceService invoiceService;
+    private InvoiceService invoiceService;
 
     @GetMapping ("/agreements")
     public String showAgreements (Model model) {

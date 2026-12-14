@@ -14,7 +14,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 public class LoginController {
 
     @Autowired
-    UserRepo userRepo;
+    private UserRepo userRepo;
 
     @GetMapping({"/", "/login"})
     public String login(Model model,
