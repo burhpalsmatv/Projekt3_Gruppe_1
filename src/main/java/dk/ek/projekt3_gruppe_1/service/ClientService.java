@@ -11,7 +11,7 @@ import java.util.List;
 public class ClientService {
 
     @Autowired
-    ClientRepo clientRepo;
+    private ClientRepo clientRepo;
 
 
     // Create

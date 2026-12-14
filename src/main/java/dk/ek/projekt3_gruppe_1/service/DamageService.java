@@ -11,7 +11,7 @@ import java.util.List;
 public class DamageService {
 
     @Autowired
-    DamageRepo damageRepo;
+    private DamageRepo damageRepo;
 
     // Create
     public boolean createDamage(Damage damage) {
