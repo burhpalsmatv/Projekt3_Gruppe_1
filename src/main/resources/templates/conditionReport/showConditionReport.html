@@ -84,7 +84,7 @@
             </div>
 
             <!-- Marker tilsynsrapport som afsluttet og skader som ikke længere aktive -->
-            <div>
+            <div th:if = "${conditionReport.completionDate == null}">
                 <form th:action="@{/showConditionReport}" method="post">
 
                     <input type="hidden" name="conditionReportId" th:value="${conditionReport.getConditionReportId()}">
@@ -99,6 +99,18 @@
                     <button type="submit">Marker tilsynsrapport som afsluttet</button>
                 </form>
             </div>
+            <br>
+            <br>
+
+
+            <!-- KNAP TIL REDIGERING -->
+                <form th:action="@{/editConditionReport}" method="get">
+                    <input type="hidden"
+                           name="conditionReportId"
+                           th:value="${conditionReport.getConditionReportId()}">
+
+                    <button type="submit">Rediger tilsynsrapport</button>
+                </form>
 
         </div>
 

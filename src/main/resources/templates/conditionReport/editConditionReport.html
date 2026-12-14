@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="da" xmlns:th="https://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Rediger tilsynsrapport</title>
+  <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+
+<body>
+
+<div th:replace="~{fragments/header :: header}"></div>
+
+<div class="report-container">
+
+  <h1>Rediger tilsynsrapport</h1>
+
+  <div class="report-section">
+
+    <h2>Rediger datoer</h2>
+
+    <form th:action="@{/postUpdateConditionReport}" method="post">
+
+      <input type="hidden"
+             name="conditionReportId"
+             th:value="${conditionReport.getConditionReportId()}">
+
+      <label for="inspectionDate">Tilsynsdato:</label>
+      <input type="date"
+             id="inspectionDate"
+             name="inspectionDate"
+             th:value="${#temporals.format(conditionReport.inspectionDate, 'yyyy-MM-dd')}"
+             required>
+
+      <br><br>
+
+      <label for="completionDate">Reparationsdato:</label>
+      <input type="date"
+             id="completionDate"
+             name="completionDate"
+             th:value="${conditionReport.completionDate != null ? #temporals.format(conditionReport.completionDate, 'yyyy-MM-dd') : ''}">
+
+      <br><br>
+
+      <button type="submit">Gem ændringer</button>
+
+      <a th:href="@{/showConditionReport(conditionReportId=${conditionReport.getConditionReportId()})}">
+        <button type="button">Annuller</button>
+      </a>
+
+    </form>
+
+  </div>
+
+</div>
+
+</body>
+</html>
