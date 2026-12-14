@@ -18,9 +18,8 @@
         <h1>Bil</h1>
         <div class="form-section">
             <form th:action="@{/showAllCars}" method="get">
-                <button class="button" type="submit">
-                    <a th:action="@{/showAllCars}">GÅ TIL ALLE BILER</a>
-                </button>
+                <a class="button" th:href="javascript:window.history.back();">GÅ TILBAGE</a>
+
                 <div>
                     <label>VIN:</label>
                     <span th:text="${car.vin}">VIN</span>
