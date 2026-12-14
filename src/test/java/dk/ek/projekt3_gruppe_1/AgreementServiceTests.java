@@ -33,9 +33,8 @@ public class AgreementServiceTests {
     public void saveAgreementUpdatesCarAvailableStatus() {
         Client cl1 = new Client(2, "pulleyboy@yopmail.com", "Pulley", "Boy", "trækkerdrengenshjørne 69, 9990 skagen", "06942067", "0604206767");
         Car c1 = new Car(69, "Morgan Motors",
-                "Supersport 400", "Galaxy Blue",
-                4206967.0F, 69000.0F, 500.0F, true, false);
-        Agreement a = new Agreement(2, cl1.getClientId(), c1.getVin(), LocalDate.of(2002, 12, 12), LocalDate.of(2030, 12, 12), true);
+                "Supersport 400", "Galaxy Blue", true, false);
+        Agreement a = new Agreement(2, cl1.getClientId(), c1.getVin(), 1000, LocalDate.of(2002, 12, 12), LocalDate.of(2030, 12, 12), true);
 
         when(agreementRepo.isActive(a.getVin())).thenReturn(true);
 
