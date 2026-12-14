@@ -58,7 +58,6 @@ public class CarDamageService {
         return carDamageRepo.getCommentsOnDamages(damageId);
     }
 
-    // Lav til en liste return senere istedet for enkelt String
     public String getCommentOnCarDamage(int vin, int conditionReportId, int damageId) {
         return carDamageRepo.getCommentOnCarDamage(vin, conditionReportId, damageId);
     }

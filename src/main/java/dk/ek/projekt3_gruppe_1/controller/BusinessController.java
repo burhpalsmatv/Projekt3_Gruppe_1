@@ -1,10 +1,7 @@
 package dk.ek.projekt3_gruppe_1.controller;
 
 import dk.ek.projekt3_gruppe_1.model.Agreement;
-import dk.ek.projekt3_gruppe_1.service.AgreementService;
-import dk.ek.projekt3_gruppe_1.service.CarService;
-import dk.ek.projekt3_gruppe_1.service.ConditionReportService;
-import dk.ek.projekt3_gruppe_1.service.InvoiceService;
+import dk.ek.projekt3_gruppe_1.service.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.stereotype.Controller;
@@ -33,6 +30,12 @@ public class BusinessController {
     @Autowired
     private ConditionReportService conditionReportService;
 
+    @Autowired
+    private DamageService damageService;
+
+    @Autowired
+    private CarDamageService carDamageService;
+
     @GetMapping("/business")
     public String showBusiness(Model model) {
         model.addAttribute("carListAll", carService.getCars(""));
@@ -58,8 +61,6 @@ public class BusinessController {
             @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate returnDate,
             Model model) {
 
-
-    
         List<Agreement> activeAgreements = agreementService.getAgreements("active");
         Map<LocalDate, Integer> returnsByDate = new TreeMap<>();
         List<Agreement> agreementsOnReturnDate = new ArrayList<>();
@@ -102,5 +103,13 @@ public class BusinessController {
         model.addAttribute("agreementListActive", agreementService.getAgreements("active"));
         model.addAttribute("agreementListNotActive", agreementService.getAgreements("notactive"));
         return "business/businessAgreement";
+    }
+
+    @GetMapping("/business/damages")
+    public String showBusinessDamages(Model model) {
+        model.addAttribute("damages", damageService.getDamages());
+        model.addAttribute("customDamageTitle", damageService.getDamageById(1).getTitle());
+        model.addAttribute("commentsOnDamages", carDamageService.getCommentsOnDamages(1));
+        return "business/businessDamage";
     }
 }

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="da" xmlns:th="https://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Skader</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+
+<div th:replace="~{fragments/header :: header}"></div>
+
+<main>
+    <div class="report-container">
+        <h1>Skader</h1>
+        <div th:replace="~{fragments/businessNavigation :: navigation}"></div>
+
+        <div class="report-section">
+            <table class="report-table">
+                <thead>
+                <tr>
+                    <th>Skade ID</th>
+                    <th>Titel</th>
+                    <th>Vis</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="damage : ${damages}">
+                    <td th:text="${damage.damageId}"></td>
+                    <td th:text="${damage.title}"></td>
+                    <td>
+                        <a th:href="@{/showDamageDetails(damageId=${damage.damageId})}">Vis skade</a>
+                    </td>
+                </tr>
+                <tr th:if="${damages == null or damages.isEmpty()}">
+                    <td colspan="5">Der er ingen skadestyper endnu.</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="report-section">
+            <table class="report-table">
+                <thead>
+                <tr>
+                    <th>Skade titel</th>
+                    <th>Kommentar</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="customDamageComment : ${commentsOnDamages}">
+                    <td th:text="${customDamageTitle}"></td>
+                    <td th:text="${customDamageComment}"></td>
+                </tr>
+                <tr th:if="${damages == null or damages.isEmpty()}">
+                    <td colspan="5">Der er ingen skadestyper endnu.</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</main>
+
+</body>
+</html>
