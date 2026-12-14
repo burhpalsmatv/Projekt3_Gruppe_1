@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="da" xmlns:th="https://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title> Lejeaftale </title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+
+<body>
+
+<div th:replace="~{fragments/header :: header}"></div>
+
+<main>
+
+    <div class="form-container">
+
+        <a class="button" href="javascript:window.history.back();">GÅ TILBAGE</a>
+        <h1> Lejeaftale </h1>
+
+        <!-- REDIGER LEJEAFTALE -->
+        <div class="report-section">
+
+            <h2>Rediger lejeaftale !!!!</h2>
+            <form th:action="@{/postUpdateAgreement}"
+                  th:object="${agreement}"
+                  method="post">
+
+                <input type="hidden" th:field="*{agreementId}">
+
+                <label for="clientId"> Kunde ID: </label>
+                <input type="number"
+                       id="clientId"
+                       th:field="*{clientId}"
+                       required>
+
+                <label for="vin"> Stelnummer: </label>
+                <input type="number"
+                       id="vin"
+                       th:field="*{vin}"
+                       required>
+
+                <label for="loanPeriodStart"> Startdato: </label>
+                <input type="date"
+                       id="loanPeriodStart"
+                       name="loanPeriodStart"
+                       th:value="${agreement.loanPeriodStart}"
+                       required>
+
+                <label for="loanPeriodEnd"> Slutdato: </label>
+                <input type="date"
+                       id="loanPeriodEnd"
+                       name="loanPeriodEnd"
+                       th:value="${agreement.loanPeriodEnd}"
+                       required>
+
+                <label for = "sum"> Samlet pris for aftale: </label>
+                <input type = "number"
+                       id = "sum"
+                       th:field = "*{sum}"
+                       required>
+
+                <label>
+                    <input type="checkbox" th:field="*{active}">
+                    Aktiv lejeaftale
+                </label>
+
+                <button type="submit" class="agreement-button">
+                    Gem ændringer
+                </button>
+                <form th:action="@{/deleteAgreement/{agreementId}(agreementId=${agreement.agreementId})}"
+                  method="post">
+
+                <button type="submit" class="cancelbutton">
+                    Slet lejeaftale
+                </button>
+
+                </form>
+            </form>
+
+        </div>
+    </div>
+
+</main>
+
+</body>
+</html>

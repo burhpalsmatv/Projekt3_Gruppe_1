@@ -18,41 +18,43 @@
         <a class="button" href="javascript:window.history.back();">GÅ TILBAGE</a>
         <h1> Lejeaftale </h1>
 
-        <!-- REDIGER TILSYNSRAPPORT -->
+        <!-- VIS LEJEAFTALE -->
         <div class="report-section">
+            <h2> Aftaleoplysninger </h2>
+            <div>
+                <label>Lejeaftale ID:</label>
+                <span th:text="${agreement.agreementId}">AgreementID</span>
+            </div>
+            <div>
+                <label>Kunde ID:</label>
+                <span th:text="${agreement.clientId}">Kunde</span>
+            </div>
+            <div>
+                <label>Stelnummer for bil:</label>
+                <span th:text="${agreement.vin}">Stelnummer</span>
+            </div>
+            
+            <div>
+                <label>Startdato:</label>
+                <span th:text="${agreement.loanPeriodStart}">Startdato</span>
+            </div>
+            <div>
+                <label>Slutdato:</label>
+                <span th:text="${agreement.loanPeriodEnd}">Slutdato</span>
+            </div>
+            <div>
+                <label>Samlet pris for aftale:</label>
+                <span th:text="${agreement.sum}">Pris</span>
+            </div>
+            
 
-            <h2>Rediger tilsynsrapport</h2>
+            <form th:action="@{/editAgreement/{agreementId}(agreementId=${agreement.agreementId})}" method="get">
+                    <input type="hidden"
+                           name="agreementId"
+                           th:value="${agreement.agreementId}">
 
-            <form th:action="@{/postUpdateConditionReport}"
-                  th:object="${agreement}"
-                  method="post">
-
-                <input type="hidden" th:field="*{conditionReportId}">
-
-                <label for="inspectionDate">Tilsynsdato:</label>
-                <input type="date"
-                       id="inspectionDate"
-                       th:field="*{inspectionDate}"
-                       required>
-
-                <label for="completionDateEdit">Reparationsdato:</label>
-                <input type="date"
-                       id="completionDateEdit"
-                       th:field="*{completionDate}">
-
-                <button type="submit">
-                    Gem ændringer
-                </button>
-
+                    <button class="button" type="submit">Rediger lejeaftale</button>
             </form>
-
-        </div>
-
-        <!-- SLET LEJEAFTALE -->
-        <div class="agreement-section">
-
-            <h2> Slet lejeaftale </h2>
-
             <form th:action="@{/deleteAgreement/{agreementId}(agreementId=${agreement.agreementId})}"
                   method="post">
 
@@ -63,8 +65,6 @@
             </form>
 
         </div>
-
-        <a th:href="@{/agreements}"> Tilbage til alle lejeaftaler </a>
 
     </div>
 
