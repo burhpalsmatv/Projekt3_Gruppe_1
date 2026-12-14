@@ -49,7 +49,7 @@
 
             <p>
                 <strong> total sum: </strong>
-                <span th:text = "${invoice.sum + ' DKK'}" ></span>
+                <span th:text = "${#numbers.formatDecimal(invoice.sum, 1, 2) + ' DKK'}" ></span>
             </p>
 
             <p>

@@ -21,7 +21,7 @@ public class CarRepo {
 
     // Create
     public void saveCar(Car car) {
-        String sql = "INSERT INTO car(vin, brand, model, color, steelPrice, registryFee, co2Emission, available, damaged)"
+        String sql = "INSERT INTO car(vin, brand, model, color, available, damaged)"
                 + "VALUES(?, ?, ?, ?, ?, ?)";
 
         try (Connection con = dataSource.getConnection()) {
@@ -136,7 +136,7 @@ public class CarRepo {
                 sorterResult = " ORDER BY loanPeriodEnd DESC";
         }
 
-        String sql = "SELECT car.vin, brand, model, color, steelPrice, registryFee, co2Emission, available, invoice.loanPeriodStart, invoice.loanPeriodEnd FROM car INNER JOIN invoice ON invoice.vin = car.vin"
+        String sql = "SELECT car.vin, brand, model, color, available, invoice.loanPeriodStart, invoice.loanPeriodEnd FROM car INNER JOIN invoice ON invoice.vin = car.vin"
                 + sorterResult;
 
         try (Connection con = dataSource.getConnection(); PreparedStatement statement = con.prepareStatement(sql); ResultSet resultSet = statement.executeQuery()) {
