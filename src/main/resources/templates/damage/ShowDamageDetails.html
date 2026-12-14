@@ -29,13 +29,21 @@
                 <label for="title">Titel:</label>
                 <input type="text" id="title" name="title" th:value="${damage.title}" required>
                 <br>
-                <button class="cancelbutton" th:href="@{/showDamageTypes}">Annuller</button>
+                <br>
                 <button class="button" type="submit">Gem</button>
+                <button class="cancelbutton" th:href="@{/showDamageTypes}">Annuller</button>
             </form>
 
-            <form th:action="@{/showDamageTypes}" method="get">
-                <button class="cancelbutton" th:href="@{/index}">Annuller</button>
+            <form th:action="@{/deleteDamage}" method="post"
+                  onsubmit="return confirm('Er du sikker på, at du vil slette denne skadetype?');">
+
+                <input type="hidden" name="damageId" th:value="${damage.damageId}">
+
+                <button class="button delete-button" type="submit">
+                    Slet skadetype
+                </button>
             </form>
+
         </div>
     </div>
 </main>

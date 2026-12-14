@@ -15,13 +15,8 @@ public class DamageService {
 
     // Create
     public boolean createDamage(Damage damage) {
-        if (0 < damage.getPrice() && damage.getPrice() < 999999) {
-            damageRepo.saveDamage(damage);
-            return true;
-
-        } else {
-            return false;
-        }
+        damageRepo.saveDamage(damage);
+        return true;
     }
 
     // Read
