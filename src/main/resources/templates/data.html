@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="da" xmlns:th="https://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Forretningsoversigt</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+
+<div th:replace="~{fragments/header :: header}"></div>
+
+<main>
+    <div class="report-container">
+        <h1>Data registrering</h1>
+        <div th:replace="~{fragments/dataNavigation :: navigation}"></div>
+    </div>
+
+</main>
+
+</body>
+</html>

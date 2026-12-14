@@ -10,17 +10,13 @@
 <header class="header">
     <div th:replace="~{fragments/header :: header}">Header</div>
 </header>
-<div class="container">
-
-
-    <div class="flex">
-        <main>
-            <p th:if="${session.userID != null} and ${session.role != null}">
-                TEMP: Logged in as id: <span th:text="${session.userID}"></span> role: <span
-                    th:text="${session.role}"></span>
-            </p>
-        </main>
-    </div>
+<div class="homepage">
+    <nav class="homepage-nav" >
+        <a th:if="${session.role == 'admin' or session.role == 'data'}" class="button" th:href="@{/data}">Data registrering</a>
+        <a th:if="${session.role == 'admin' or session.role == 'damage'}" class="button" th:href="@{/damageAndRepair}">Skade og Udbedring</a>
+        <a th:if="${session.role == 'admin' or session.role == 'business'}" class="button" th:href="@{/business}">Forretningsudvikling</a>
+    </nav>
 </div>
+
 </body>
 </html>

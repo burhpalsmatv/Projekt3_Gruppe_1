@@ -52,6 +52,16 @@ import org.springframework.web.bind.annotation.RequestParam;
     }
 
     // Read
+    //TODO: CLEAN
+    @GetMapping ("/showAllInvoices")
+    public String showInvoices (Model model) {
+        model.addAttribute("clients", clientService.getClients("all"));
+        model.addAttribute("cars", carService.getCars("all"));
+        model.addAttribute("module", "showInvoices");
+        model.addAttribute("invoices", invoiceService.getAllInvoices());
+        return "invoice&clients/showAllInvoices";
+    }
+
     @GetMapping ("/showInvoice")
     public String showInvoice(
             @RequestParam int invoiceId,
@@ -68,14 +78,14 @@ import org.springframework.web.bind.annotation.RequestParam;
     @PostMapping ("/updateInvoicePaid")
     public String updateInvoice (@ModelAttribute Invoice invoice) {
         invoiceService.updateInvoicePaid(invoice);
-        return "redirect:/agreements";
+        return "redirect:/showAllInvoices";
     }
 
     // Delete
     @PostMapping ("/deleteInvoice")
     public String deleteInvoice(@RequestParam int invoiceId) {
         invoiceService.deleteInvoice(invoiceId);
-        return "redirect:/agreements";
+        return "redirect:/showAllInvoices";
     }
 
 }
