@@ -3,27 +3,65 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-    <title>Opret lejeaftale</title>
+    <title>Opret skadetype</title>
     <link rel="stylesheet" th:href="@{/style.css}">
 </head>
 
 <body>
 
-<p>Indtast her</p>
-<br>
+<div th:replace="~{fragments/header :: header}"></div>
 
-<form th:action="@{/postCreateDamageType}" method="post">
-  <div>
-    <label for="title">Titel:</label>
-    <input type="text" id="title" name="title" placeholder="Indtast title" required>
-  </div>
+<div class="report-container">
 
-  <button class="button" type="submit">
-    Opret skadetype
-  </button>
+    <h1>Opret skadetype</h1>
 
-</form>
+    <div class="report-section">
+
+        <h2>Oplysninger om skadetype</h2>
+
+        <form th:action="@{/postCreateDamageType}" method="post">
+
+            <div>
+                <label for="title">Navn på skadetype:</label>
+                <input type="text"
+                       id="title"
+                       name="title"
+                       placeholder="Indtast skadetype"
+                       required>
+            </div>
+
+            <br>
+
+            <div>
+                <label for="price">Pris på skadetype (i DKK):</label>
+                <input type="number"
+                       id="price"
+                       name="price"
+                       placeholder="Indtast pris"
+                       min="0.01"
+                       step="0.01"
+                       required>
+            </div>
+
+            <div>
+                <a th:href="@{/showDamageTypes}">
+                    <button class="button" type="button">
+                        Opret skadetype
+                    </button>
+                </a>
+
+                <a th:href="@{/showDamageTypes}">
+                    <button class="button" type="button">
+                        Annuller
+                    </button>
+                </a>
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
 
 </body>
-
 </html>

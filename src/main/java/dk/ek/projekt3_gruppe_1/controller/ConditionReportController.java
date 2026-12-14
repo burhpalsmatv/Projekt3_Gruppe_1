@@ -171,6 +171,36 @@ public class ConditionReportController {
         return "redirect:/showConditionReport?conditionReportId=" + conditionReportId;
     }
 
+    @PostMapping("/postUpdateConditionReport")
+    public String postUpdateConditionReport(
+            @RequestParam int conditionReportId,
+            @RequestParam LocalDate inspectionDate,
+            @RequestParam(required = false) LocalDate completionDate) {
+
+        ConditionReport conditionReport =
+                conditionReportService.getConditionReportById(conditionReportId);
+
+        conditionReport.setInspectionDate(inspectionDate);
+        conditionReport.setCompletionDate(completionDate);
+
+        conditionReportService.updateConditionReport(conditionReport);
+
+        return "redirect:/showConditionReport?conditionReportId=" + conditionReportId;
+    }
+
+    @GetMapping("/editConditionReport")
+    public String editConditionReport(
+            @RequestParam int conditionReportId,
+            Model model) {
+
+        ConditionReport conditionReport =
+                conditionReportService.getConditionReportById(conditionReportId);
+
+        model.addAttribute("conditionReport", conditionReport);
+
+        return "conditionReport/editConditionReport";
+    }
+
     // Delete
 
 }

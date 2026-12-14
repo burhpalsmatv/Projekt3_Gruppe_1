@@ -62,6 +62,10 @@ public class ConditionReportService {
         conditionReportRepo.updateCompletionDate(conditionReportId, completionDate);
     }
 
+    public void updateConditionReport(ConditionReport conditionReport) {
+        conditionReportRepo.updateConditionReport(conditionReport);
+    }
+
     // Delete
 
 }

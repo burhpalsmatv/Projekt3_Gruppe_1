@@ -147,5 +147,29 @@ public class ConditionReportRepo {
         }
     }
 
+    public void updateConditionReport(ConditionReport conditionReport) {
+        String sql = "UPDATE conditionRep SET inspectionDate = ?, completionDate = ? " +
+                "WHERE conditionRepId = ?";
+
+        try (Connection con = dataSource.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+
+            ps.setDate(1, Date.valueOf(conditionReport.getInspectionDate()));
+
+            if (conditionReport.getCompletionDate() != null) {
+                ps.setDate(2, Date.valueOf(conditionReport.getCompletionDate()));
+            } else {
+                ps.setNull(2, Types.DATE);
+            }
+
+            ps.setInt(3, conditionReport.getConditionReportId());
+
+            ps.executeUpdate();
+
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
     // Delete
 }
