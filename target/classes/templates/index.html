@@ -12,9 +12,9 @@
 </header>
 <div class="homepage">
     <nav class="homepage-nav" >
-        <a class="button" th:href="@{/}">Data registrering</a>
-        <a class="button" th:href="@{/}">Skade og Udbedring</a>
-        <a class="button" th:href="@{/}">Forretningsudvikling</a>
+        <a th:if="${session.role == 'admin' or session.role == 'data'}" class="button" th:href="@{/data}">Data registrering</a>
+        <a th:if="${session.role == 'admin' or session.role == 'damage'}" class="button" th:href="@{/damageAndRepair}">Skade og Udbedring</a>
+        <a th:if="${session.role == 'admin' or session.role == 'business'}" class="button" th:href="@{/business}">Forretningsudvikling</a>
     </nav>
 </div>
 

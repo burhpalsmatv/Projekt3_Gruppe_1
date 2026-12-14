@@ -333,22 +333,27 @@ main {
     background-color: var(--color-4);
 }
 
+.homepage {
+    min-height: calc(100vh - 80px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
 .homepage nav {
-    width: 640px; /* Can be in percentage also. */
+    width: max-content;
     height: auto;
     margin: 0 auto;
     padding: 10px;
-    position: absolute;
 }
 
 .homepage-nav {
     display: flex;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     gap: 20px;
     justify-content: center;
     align-items: center;
     margin: 20px 0;
-    background-color: crimson;
 }
 
 .homepage-nav a {

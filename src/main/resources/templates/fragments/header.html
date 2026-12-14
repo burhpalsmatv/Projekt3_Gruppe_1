@@ -19,43 +19,25 @@
 
                 <!-- Official header start-->
                 <li th:classappend="${module == 'data' ? 'active' : ''}">
-                    <a th:href="@{/data}">Data registrering</a>
+                    <a th:if="${session.role == 'admin' or session.role == 'data'}" th:href="@{/data}">Data registrering</a>
                 </li>
 
                 <li th:classappend="${module == 'damageAndRepair' ? 'active' : ''}">
-                    <a th:href="@{/damageAndRepair}">Skade og Udbedring</a>
+                    <a th:if="${session.role == 'admin' or session.role == 'damage'}" th:href="@{/damageAndRepair}">Skade og Udbedring</a>
                 </li>
 
                 <li th:classappend="${module == 'business' ? 'active' : ''}">
-                    <a th:href="@{/business}">Forretningsudvikling</a>
+                    <a th:if="${session.role == 'admin' or session.role == 'business'}" th:href="@{/business}">Forretningsudvikling</a>
                 </li>
-                <!-- Official header end-->
-                <!--
-                <li th:classappend="${module == 'showAllCars' ? 'active' : ''}">
-                    <a th:href="@{/showAllCars}">Biler</a>
+                
+                <li th:classappend="${module == 'Login' ? 'active' : ''}">
+                    <a th:if="${session.userID == null}" th:href="@{/}">log ind</a>
                 </li>
-
-                <li th:classappend="${module == 'showAllClients' ? 'active' : ''}">
-                    <a th:href="@{/showAllClients}">Kunder</a>
-                </li>
-
-                <li th:classappend="${module == 'showAllConditionReports' ? 'active' : ''}">
-                    <a th:href="@{/showAllConditionReports}">Tilsynsrapporter</a>
-                </li>
-
-                <li th:classappend="${module == 'showAllAgreements' ? 'active' : ''}">
-                    <a th:href="@{/agreements}">Lejeaftaler</a>
-                </li>
-
-                <li th:classappend="${module == 'showDamageTypes' ? 'active' : ''}">
-                    <a th:if="${session.userID != null} and ${session.role == 'admin'}" th:href="@{/showDamageTypes}">Skadetyper</a>
-                </li>
-
                 <li th:classappend="${module == 'Logout' ? 'active' : ''}">
                     <a th:if="${session.userID != null}" th:href="@{/logout}">Log ud</a>
                 </li>
 
-                -->
+                
             </ul>
         </nav>
     </div>
