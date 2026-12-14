@@ -78,14 +78,14 @@ import org.springframework.web.bind.annotation.RequestParam;
     @PostMapping ("/updateInvoicePaid")
     public String updateInvoice (@ModelAttribute Invoice invoice) {
         invoiceService.updateInvoicePaid(invoice);
-        return "redirect:/agreements";
+        return "redirect:/showAllInvoices";
     }
 
     // Delete
     @PostMapping ("/deleteInvoice")
     public String deleteInvoice(@RequestParam int invoiceId) {
         invoiceService.deleteInvoice(invoiceId);
-        return "redirect:/agreements";
+        return "redirect:/showAllInvoices";
     }
 
 }

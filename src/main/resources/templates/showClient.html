@@ -18,6 +18,7 @@
 
         <!-- KUNDEOPLYSNINGER-->
         <div class="form-section">
+            <a class="button" th:href="@{/showAllClients}">GÅ TILBAGE</a>
             <h2>Kundeoplysninger</h2>
 
             <p>Kunde ID: <span th:text="${client.clientId}"></span></p>
@@ -65,7 +66,6 @@
                 <span th:text="${totalAgreements}"></span>
             </p>
         </div>
-        <a th:href="@{/showAllClients}">Tilbage til alle kunder</a>
     </div>
 
 </main>

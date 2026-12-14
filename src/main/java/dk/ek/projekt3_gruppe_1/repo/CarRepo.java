@@ -18,7 +18,6 @@ public class CarRepo {
     @Autowired
     private DataSource dataSource;
 
-
     // Create
     public void saveCar(Car car) {
         String sql = "INSERT INTO car(vin, brand, model, color, steelPrice, registryFee, co2Emission, available, damaged)"
@@ -162,7 +161,6 @@ public class CarRepo {
         return listOfCars;
     }
 
-    // This is a midlertidig metode. Delete it when the real one is added
     public Car getCarByID(int vin) {
 
         String sql = "SELECT * FROM car WHERE vin = ?";
@@ -192,7 +190,6 @@ public class CarRepo {
 
         return null;
     }
-    // This is a midlertidig metode. Delete it when the real one is added
 
     // Update
     public void updateCar(int vin, String brand, String model, String color, boolean available, boolean damaged) {
