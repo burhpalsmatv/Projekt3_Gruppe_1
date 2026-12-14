@@ -25,4 +25,9 @@ public class HomeController {
         return "index";
     }
 
+    @GetMapping("/data")
+    public String showDataPage() {
+        return "data";
+    }
+
 }

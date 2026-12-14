@@ -13,17 +13,8 @@ public class DamageAndRepairController {
 private CarService carService;
 
     @GetMapping("/damageAndRepair")
-    public String showDamageAndRepairPage(
-            @RequestParam(required = false) String filter,
-            Model model) {
+    public String showDamageAndRepairPage() {
 
-        if (filter == null) {
-            filter = "all";
-        }
-
-        model.addAttribute("carList", carService.getCars(filter));
-        model.addAttribute("filter", filter); // Så den husker hvilket filter den stod på i HTML siden.
-        model.addAttribute("module", "damageAndRepair");
         return "damage/damageAndRepair";
     }
 }

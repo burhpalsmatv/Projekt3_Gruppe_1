@@ -34,7 +34,7 @@ public class AgreementController {
         model.addAttribute("clients", clientService.getClients("all"));
         model.addAttribute("cars", carService.getCars("all"));
         model.addAttribute("module", "showAllAgreements");
-        model.addAttribute("invoices", invoiceService.getAllInvoices());
+
         return "agreement/showAllAgreements";
     }
 

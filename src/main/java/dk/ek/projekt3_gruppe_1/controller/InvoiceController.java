@@ -52,6 +52,16 @@ import org.springframework.web.bind.annotation.RequestParam;
     }
 
     // Read
+    //TODO: CLEAN
+    @GetMapping ("/showAllInvoices")
+    public String showInvoices (Model model) {
+        model.addAttribute("clients", clientService.getClients("all"));
+        model.addAttribute("cars", carService.getCars("all"));
+        model.addAttribute("module", "showInvoices");
+        model.addAttribute("invoices", invoiceService.getAllInvoices());
+        return "invoice&clients/showAllInvoices";
+    }
+
     @GetMapping ("/showInvoice")
     public String showInvoice(
             @RequestParam int invoiceId,

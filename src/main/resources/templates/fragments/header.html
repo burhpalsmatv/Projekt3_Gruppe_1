@@ -17,16 +17,9 @@
                     </a>
                 </li>
 
-                <li th:classappend="${module == 'index' ? 'active' : ''}">
-                    <a th:href="@{/index}">Home</a>
-                </li>
-
-                <li th:classappend="${module == 'showAllCars' ? 'active' : ''}">
-                    <a th:href="@{/showAllCars}">Biler</a>
-                </li>
-
-                <li th:classappend="${module == 'showAllClients' ? 'active' : ''}">
-                    <a th:href="@{/showAllClients}">Kunder</a>
+                <!-- Official header start-->
+                <li th:classappend="${module == 'data' ? 'active' : ''}">
+                    <a th:href="@{/data}">Data registrering</a>
                 </li>
 
                 <li th:classappend="${module == 'damageAndRepair' ? 'active' : ''}">
@@ -34,7 +27,16 @@
                 </li>
 
                 <li th:classappend="${module == 'business' ? 'active' : ''}">
-                    <a th:href="@{/business}">Forretning</a>
+                    <a th:href="@{/business}">Forretningsudvikling</a>
+                </li>
+                <!-- Official header end-->
+                <!--
+                <li th:classappend="${module == 'showAllCars' ? 'active' : ''}">
+                    <a th:href="@{/showAllCars}">Biler</a>
+                </li>
+
+                <li th:classappend="${module == 'showAllClients' ? 'active' : ''}">
+                    <a th:href="@{/showAllClients}">Kunder</a>
                 </li>
 
                 <li th:classappend="${module == 'showAllConditionReports' ? 'active' : ''}">
@@ -52,6 +54,8 @@
                 <li th:classappend="${module == 'Logout' ? 'active' : ''}">
                     <a th:if="${session.userID != null}" th:href="@{/logout}">Log ud</a>
                 </li>
+
+                -->
             </ul>
         </nav>
     </div>

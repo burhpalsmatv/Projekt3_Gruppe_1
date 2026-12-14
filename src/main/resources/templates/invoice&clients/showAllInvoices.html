@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="da" xmlns:th="https://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Fakturaer</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments/header :: header}"></div>
+
+<main>
+    <div class="report-container">
+        <h1>Data registrering</h1>
+        <div th:replace="~{fragments/dataNavigation :: navigation}"></div>
+    </div>
+    <!-- TABLE OF EXISTING INVOICES -->
+    <div class="invoice-container">
+
+
+        <div class="invoice-section">
+            <h2> Fakturaer </h2>
+            <a href="/createInvoice">Opret faktura</a>
+
+            <table class="report-table">
+
+                <thead>
+                <tr>
+                    <th> Faktura ID</th>
+                    <th> Kunde ID</th>
+                    <th> Stelnummer</th>
+                    <th> Lejeperiode i dage</th>
+                    <th> Betalingsstatus</th>
+                    <th> Handling</th>
+                </tr>
+                </thead>
+
+                <tbody>
+                <tr th:each="invoice : ${invoices}">
+                    <td th:text="${invoice.invoiceId}"></td>
+                    <td th:text="${invoice.clientId}"></td>
+                    <td th:text="${invoice.vin}"></td>
+                    <td th:text="${invoice.loanPeriodInDays}"></td>
+                    <td th:text="${invoice.isPaid} ? 'Betalt' : 'Ikke betalt'"></td>
+                    <td>
+                        <a th:href="@{/showInvoice(invoiceId=${invoice.invoiceId})}">
+                            Åbn faktura
+                        </a>
+                    </td>
+                </tr>
+
+                </tbody>
+
+            </table>
+
+            <p th:if="${invoices == null or invoices.isEmpty()}"
+               class="report-no-data">
+                Ingen registrerede fakturaer.
+            </p>
+        </div>
+    </div>
+
+</main>
+</body>
+</html>
