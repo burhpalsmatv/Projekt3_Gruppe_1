@@ -40,26 +40,19 @@ public class CarController {
 
     // Read
     @GetMapping ("/showAllCars")
-    public String showAllCars(Model model, HttpSession session){
+    public String showAllCars(Model model){
         model.addAttribute("carList", carService.getCars("all"));
         model.addAttribute("module", "showAllCars");
 
-        //TODO: i want to have this type of check everywhere -mateusz :D
-        if (session.getAttribute("userID") == null){
-            return "redirect:/login";
-        }
         return "car/showAllCars";
     }
 
     @GetMapping("/showCar")
     public String showCar(
             @RequestParam(required = true) int vin,
-            Model model,
-            HttpSession session) {
+            Model model) {
 
-        if (session.getAttribute("userID") == null){
-            return "redirect:/login";
-        }
+
         model.addAttribute("car", carService.getCarByID(vin));
         model.addAttribute("carDamageList", carDamageService.getCarDamagesByVin(vin));
         return "car/showCar";

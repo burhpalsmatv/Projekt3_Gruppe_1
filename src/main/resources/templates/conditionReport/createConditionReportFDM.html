@@ -14,89 +14,92 @@
 <main>
 
     <div class="report-container">
+        <h1>Opret tilsynsrapport - FDM</h1>
 
-        <h1>Opret Tilsynsrapport - FDM</h1>
+        <form th:action="@{/postCreateConditionReportFDM}" method="post">
+            <div class="report-section">
+                <h2>Opret en ny tilsynsrapport</h2>
 
-        <div class="report-section">
-            <h2>Opret en ny tilsynsrapport - FDM</h2>
-
-            <form th:action="@{/postCreateConditionReportFDM}" method="post">
-                <label for="clientId"> Kunde ID: </label>
-
-                <select id="clientId" name="clientId" required>
-
-                    <option value="" disabled selected>Vælg kunde</option>
-
-                    <option th:each="client : ${clientList}"
-                            th:value="${client.clientId}"
-                            th:text="|${client.clientId} - ${client.firstName} ${client.lastName}|">
-                    </option>
-
-                </select>
+                <div class="form-field">
+                    <label for="clientId">Kunde</label>
+                    <select id="clientId" name="clientId" required>
+                        <option value="" disabled selected>Vælg kunde</option>
+                        <option th:each="client : ${clientList}"
+                                th:value="${client.clientId}"
+                                th:text="|${client.clientId} - ${client.firstName} ${client.lastName}|">
+                        </option>
+                    </select>
+                </div>
 
                 <input type="hidden"
                        id="userId"
                        name="userId"
                        th:value="${session.userID}"
                        required>
-                <!-- automatisk -->
 
-                <label for="vin">Stelnummer: </label>
-                <input type="text"
-                       id="vin"
-                       name="vin"
-                       placeholder="Indtast stelnummer"
-                       required>
+                <div class="form-field">
+                    <label for="vin">Stelnummer</label>
+                    <input type="text"
+                           id="vin"
+                           name="vin"
+                           placeholder="Indtast stelnummer"
+                           required>
+                </div>
 
-                <label for="inspectionDate">Dato for tilsyn: </label>
-                <input type="date"
-                       id="inspectionDate"
-                       name="inspectionDate"
-                       placeholder="yyyy-mm-dd"
-                       required>
+                <div class="form-field">
+                    <label for="inspectionDate">Dato for tilsyn</label>
+                    <input type="date"
+                           id="inspectionDate"
+                           name="inspectionDate"
+                           required>
+                </div>
 
                 <input type="hidden"
                        id="fdm"
                        name="fdm"
                        th:value="${true}">
-                <!-- automatisk -->
-
                 <br>
-                <br>
-
                 <!-- Tilføj skader -->
-                <!-- Midlertidig CSS -->
-                <div class="square" th:each="damage : ${damageList}"
-                     style="border: 1px solid black; padding: 10px; margin: 10px; width: 200px;">
+                <div class="report-section">
+                    <div class="form-container">
+                        <h3>Registrer skader</h3>
+                        <table class="report-table">
+                            <thead>
+                            <tr>
+                                <th>Skade</th>
+                                <th>Registrer skade</th>
+                                <th>Kommentar</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <tr th:each="damage : ${damageList}">
+                                <td th:text="${damage.title}"></td>
+                                <td>
+                                    <input type="checkbox" name="listOfAddedDamagesById" th:value="${damage.damageId}">
+                                </td>
+                                <td>
+                                    <div th:if="${damage.damageId == 1 and damage.title == 'Ukategoriseret skade'}">
+                                        <label for="comment">Kommentar</label>
+                                        <textarea id="comment" name="comment" rows="5" maxlength="1000" placeholder="Beskrivelse af skade"></textarea>
+                                    </div>
+                                </td>
+                            </tr>
+                            </tbody>
+                        </table>
 
-                    <h4 th:text="${damage.title}"></h4>
+                        <div class="form-field">
+                            <label for="priceOfDamages">Samlet pris for skader</label>
+                            <input type="number" id="priceOfDamages" name="priceOfDamages" th:value="${priceOfDamages}" required>
+                        </div>
 
-                    <label>Registrer skade:</label>
-                    <input type="checkbox"
-                           name="listOfAddedDamagesById"
-                           th:value="${damage.damageId}">
-
-                    <div th:if="${damage.damageId == 1 and damage.title == 'Ukategoriseret skade'}">
-                        <label>Kommentar:</label>
-                        <textarea id="comment" name="comment" rows="5" maxlength="1000"
-                                  placeholder="Beskrivelse af skade"></textarea>
-
+                        <button class="button" type="submit">
+                            Opret tilsynsrapport
+                        </button>
                     </div>
                 </div>
+            </div>
+        </form>
 
-                <label for="priceOfDamages">Samlet pris for skader: </label>
-                <input type="number" id="priceOfDamages" name="priceOfDamages" th:value="${priceOfDamages}" required>
-
-                <br>
-                <br>
-                <br>
-
-                <button class="button" type="submit">
-                    Opret tilsynsrapport
-                </button>
-
-            </form>
-        </div>
     </div>
 </main>
 </body>

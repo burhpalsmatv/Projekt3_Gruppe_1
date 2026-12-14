@@ -23,7 +23,7 @@ public class DamageService {
             return false;
         }
     }
-    
+
     // Read
     public List<Damage> getDamages() {
         return damageRepo.getDamages();
@@ -34,16 +34,10 @@ public class DamageService {
     }
 
     // Update
-    public boolean editDamage(int damageId, String title, double price) {
+    public void editDamage(int damageId, String title) {
 
-        // Valigering af pris. Kan ikke være minus eller et super højt tal (999999)
-        // Håndterer pris forskel før den laver edit. Returnerer boolean, så booleanen kan bruges som svar på om validering er rigtig.
-        if (0 < price && price < 999999) {
-            damageRepo.updateDamageType(damageId, title, price);
-            return true;
-        }
+        damageRepo.updateDamageType(damageId, title);
 
-        return false;
     }
 
     // Delete

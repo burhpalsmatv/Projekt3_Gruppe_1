@@ -82,7 +82,6 @@ public class DamageRepo {
 
                 damage.setDamageId(resultSet.getInt("damageId"));
                 damage.setTitle(resultSet.getString("title"));
-                damage.setPrice(resultSet.getDouble("price"));
 
                 return damage;
             }
@@ -95,10 +94,10 @@ public class DamageRepo {
     }
 
     // Update
-    public void updateDamageType(int damageId, String title, double price) {
+    public void updateDamageType(int damageId, String title) {
 
         String selectSql = "SELECT damageId FROM damage WHERE damageId = ? FOR UPDATE";
-        String updateSql = "UPDATE damage SET title = ?, price = ? WHERE damageId = ?";
+        String updateSql = "UPDATE damage SET title = ? WHERE damageId = ?";
 
         try (Connection con = dataSource.getConnection()) {
             con.setAutoCommit(false);
@@ -114,8 +113,7 @@ public class DamageRepo {
 
                 try (PreparedStatement updateStatement = con.prepareStatement(updateSql)) {
                     updateStatement.setString(1, title);
-                    updateStatement.setDouble(2, price);
-                    updateStatement.setInt(3, damageId);
+                    updateStatement.setInt(2, damageId);
                     if (updateStatement.executeUpdate() == 0) {
                         throw new SQLException("Failed to update damage type: " + damageId);
                     }
