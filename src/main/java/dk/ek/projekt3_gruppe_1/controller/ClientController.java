@@ -13,10 +13,10 @@ import org.springframework.web.bind.annotation.RequestParam;
 public class ClientController {
 
     @Autowired
-    ClientService clientService;
+    private ClientService clientService;
 
     @Autowired
-    AgreementService agreementService;
+    private AgreementService agreementService;
 
     @GetMapping("/showAllClients")
     public String showClientList(Model model,

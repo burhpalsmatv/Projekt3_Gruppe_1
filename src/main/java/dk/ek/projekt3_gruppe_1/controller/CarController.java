@@ -19,7 +19,7 @@ public class CarController {
     private CarService carService;
 
     @Autowired
-    CarDamageService carDamageService;
+    private CarDamageService carDamageService;
 
     // Create
 
