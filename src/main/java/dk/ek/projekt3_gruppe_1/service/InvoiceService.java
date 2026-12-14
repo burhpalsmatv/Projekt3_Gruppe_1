@@ -15,13 +15,13 @@ import java.util.List;
 public class InvoiceService {
 
     @Autowired
-    InvoiceRepo invoiceRepo;
+    private InvoiceRepo invoiceRepo;
 
     @Autowired
-    CarService carService;
+    private CarService carService;
 
     @Autowired
-    ClientService clientService;
+    private ClientService clientService;
 
     // Hvad er forskel på Invoice og Agreement??? <- invoice&clients er en faktura, agreement er lejekontrakt
 

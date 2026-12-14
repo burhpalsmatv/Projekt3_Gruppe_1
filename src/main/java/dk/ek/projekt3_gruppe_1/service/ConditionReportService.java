@@ -12,16 +12,16 @@ import java.util.List;
 public class ConditionReportService {
 
     @Autowired
-    ConditionReportRepo conditionReportRepo;
+    private ConditionReportRepo conditionReportRepo;
 
     @Autowired
-    CarService carService;
+    private CarService carService;
 
     @Autowired
-    ClientService clientService;
+    private ClientService clientService;
 
     @Autowired
-    UserService userService;
+    private UserService userService;
 
     // Create
     public int createConditionReport (ConditionReport conditionReport) {

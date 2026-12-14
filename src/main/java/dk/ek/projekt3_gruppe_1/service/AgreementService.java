@@ -14,7 +14,7 @@ public class AgreementService {
     private AgreementRepo agreementRepo;
 
     @Autowired
-    CarService carService;
+    private CarService carService;
 
     public void saveAgreement(Agreement agreement) {
         validateAgreement(agreement);
