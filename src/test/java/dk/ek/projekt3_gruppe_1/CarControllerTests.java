@@ -126,14 +126,13 @@ public class CarControllerTests {
         Car c2 = new Car(70, "Ford",
                 "Shelby Mustang", "Void Black", true, false);
 
-        User u1 = new User(1, "admin", "1234", "admin");
 
         when(carService.getCars("all"))
                 .thenReturn(Arrays.asList(c1, c2));
 
         mockMvc.perform(get("/showAllCars"))
                 .andExpect(status().isOk())
-                .andExpect(view().name("/showAllCars"))
+                .andExpect(view().name("car/showAllCars"))
                 .andExpect(model().attribute("carList", hasSize(2)))
 
                 .andExpect(model().attribute("carList", hasItem(

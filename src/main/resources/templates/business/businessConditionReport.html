@@ -28,12 +28,12 @@
                 </thead>
                 <tbody>
                 <tr th:each="report : ${reports}">
-                    <td th:text="${report.conditionRepId}"></td>
+                    <td th:text="${report.conditionReportId}"></td>
                     <td th:text="${report.clientId}"></td>
                     <td th:text="${report.userId}"></td>
                     <td th:text="${report.vin}"></td>
                     <td>
-                        <a th:href="@{/showConditionReport(conditionReportId=${report.conditionRepId})}">Åbn</a>
+                        <a th:href="@{/showConditionReport(conditionReportId=${report.conditionReportId})}">Åbn</a>
                     </td>
                 </tr>
                 <tr th:if="${reports == null or reports.isEmpty()}">

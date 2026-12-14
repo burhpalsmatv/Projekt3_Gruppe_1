@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="da" xmlns:th="https://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Rediger Bil</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+
+<body>
+<header class="header">
+    <div th:replace="~{fragments/header :: header}">Header</div>
+</header>
+
+<div class = "container">
+    <div class="form-container">
+        <div class="form-section">
+            <h1>REDIGER BIL</h1>
+            <form th:action="@{/editCar}" method="post">
+
+                <input type="hidden" id="vin" name="vin" th:value="${vin}" required>
+
+                <label for="brand">Mærke: </label>
+                <input type="text" id="brand" name="brand" th:value="${brand}" required>
+
+                <label for="model">Model: </label>
+                <input type="text" id="model" name="model" th:value="${model}" required>
+
+                <label for="color">Farve: </label>
+                <input type="text" id="color" name="color" th:value="${color}" required>
+
+                <label for="available">Markér som ledig</label>
+                <input type="checkbox" id="available" name="available" th:value="true" th:checked="${available}">
+
+                <label for="damaged">Markér som skadet</label>
+                <input type="checkbox" id="damaged" name="damaged" th:value="true" th:checked="${damaged}">
+                <br>
+                <button class="button" type="submit">Gem</button>
+            </form>
+
+            <form th:action="@{/showCar}" method="get">
+                <input type="hidden" name="vin" th:value="${vin}">
+                <button class="cancelbutton" type="submit">Annuler</button>
+            </form>
+
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
