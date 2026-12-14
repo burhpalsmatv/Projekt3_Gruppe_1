@@ -10,7 +10,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 @Controller
 public class DamageAndRepairController {
 @Autowired
-CarService carService;
+private CarService carService;
 
     @GetMapping("/damageAndRepair")
     public String showDamageAndRepairPage(

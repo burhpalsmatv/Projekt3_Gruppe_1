@@ -61,7 +61,7 @@
 
             <form th:action="@{/deleteCar}" method="post">
                 <input type="hidden" name="vin" th:value="${car.getVin()}">
-                <button class="button" type="submit">
+                <button class="cancelbutton" type="submit">
                     <a th:action="@{/deleteCar}">SLET BIL</a>
                 </button>
             </form>

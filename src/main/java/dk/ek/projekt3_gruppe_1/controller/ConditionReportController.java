@@ -18,19 +18,19 @@ import java.util.List;
 public class ConditionReportController {
 
     @Autowired
-    ConditionReportService conditionReportService;
+    private ConditionReportService conditionReportService;
 
     @Autowired
-    CarService carService;
+    private CarService carService;
 
     @Autowired
-    ClientService clientService;
+    private ClientService clientService;
 
     @Autowired
-    CarDamageService carDamageService;
+    private CarDamageService carDamageService;
 
     @Autowired
-    DamageService damageService;
+    private DamageService damageService;
 
     // Create
 

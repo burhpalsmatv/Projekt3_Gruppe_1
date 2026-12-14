@@ -6,6 +6,7 @@ import dk.ek.projekt3_gruppe_1.repo.CarDamageRepo;
 import dk.ek.projekt3_gruppe_1.repo.CarRepo;
 import dk.ek.projekt3_gruppe_1.service.CarDamageService;
 import dk.ek.projekt3_gruppe_1.service.CarService;
+import dk.ek.projekt3_gruppe_1.service.ConditionReportService;
 import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -33,6 +34,9 @@ class CarDamageControllerTests {
 
     @MockitoBean
     private CarRepo carRepo;
+
+    @MockitoBean
+    private ConditionReportService conditionReportService;
 
     @Test
     void addingDamageToCarSavesDamageAndMarksCarAsDamaged() throws Exception {

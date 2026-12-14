@@ -1,4 +1,5 @@
 package dk.ek.projekt3_gruppe_1.controller;
+
 import dk.ek.projekt3_gruppe_1.model.Damage;
 import dk.ek.projekt3_gruppe_1.service.DamageService;
 import org.springframework.stereotype.Controller;
@@ -18,9 +19,9 @@ public class DamageController {
     }
 
     // Create
-    @PostMapping ("/postCreateDamageType")
-    public String createDamageType(@ModelAttribute Damage damage){
-        if (! (damageService.createDamage(damage)) ) { // Hvis en metode står i if-statement, så bliver den stadig udført ligegyldigt om den er true eller false.
+    @PostMapping("/postCreateDamageType")
+    public String createDamageType(@ModelAttribute Damage damage) {
+        if (!(damageService.createDamage(damage))) { // Hvis en metode står i if-statement, så bliver den stadig udført ligegyldigt om den er true eller false.
             return "redirect:/showDamageDetails?error=true";
         } else {
             return "redirect:/showDamageTypes";
@@ -35,16 +36,14 @@ public class DamageController {
     }
 
     @GetMapping("/showDamageTypes")
-    public String showDamageTypes (Model model){
+    public String showDamageTypes(Model model) {
         model.addAttribute("listOfDamages", damageService.getDamages());
 
         return "damage/showDamageTypes";
     }
 
     @GetMapping("/showDamageDetails")
-    public String showDamageDetails (@RequestParam("damageId") int damageId,
-                                     Model model,
-                                     @RequestParam(name = "error", defaultValue = "false") boolean error){
+    public String showDamageDetails(@RequestParam("damageId") int damageId, Model model, @RequestParam(name = "error", defaultValue = "false") boolean error) {
         model.addAttribute("error", error);
 
         model.addAttribute("damage", damageService.getDamageById(damageId));
@@ -54,23 +53,17 @@ public class DamageController {
 
     // Update
     @PostMapping("/postEditDamage")
-    public String postEditDamage(@RequestParam("damageId") int damageId,
-                               @RequestParam("title") String title,
-                               @RequestParam("price") double price) {
+    public String postEditDamage(@RequestParam("damageId") int damageId, @RequestParam("title") String title) {
 
-        if (! (damageService.editDamage(damageId, title, price) ) ) { // Hvis en metode står i if-statement, så bliver den stadig udført ligegyldigt om den er true eller false.
-            return "redirect:/showDamageDetails?error=true&damageId=" + damageId;
-        }
-
-            return "redirect:/showDamageTypes";
+        damageService.editDamage(damageId, title);
+        
+        return "redirect:/showDamageTypes";
 
     }
 
     // Delete
     @PostMapping("/deleteDamage")
-    public String deleteDamage(
-            @RequestParam("damageId") int damageId
-    ) {
+    public String deleteDamage(@RequestParam("damageId") int damageId) {
         damageService.deleteDamage(damageId);
         return "redirect:/showDamageTypes";
     }

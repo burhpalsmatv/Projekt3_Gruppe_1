@@ -14,7 +14,7 @@ import java.util.List;
 public class CarDamageController {
 
     @Autowired
-    CarDamageService carDamageService;
+    private CarDamageService carDamageService;
 
     // Create
     @PostMapping("/addDamages")
