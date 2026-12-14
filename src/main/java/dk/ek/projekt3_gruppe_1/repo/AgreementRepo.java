@@ -161,7 +161,7 @@ public class AgreementRepo {
 
 
     public void updateAgreement (Agreement agreement) {
-        String sql = "UPDATE agreement SET clientId = ?, vin = ?, sum = ?" +
+        String sql = "UPDATE agreement SET clientId = ?, vin = ?, sum = ?, " +
                 "loanPeriodStart = ?, loanPeriodEnd = ?, isActive = ? " +
                 "WHERE agreementId = ?";
 
