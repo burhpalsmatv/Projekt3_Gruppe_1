@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 
 @Controller
 public class AgreementController {
@@ -38,8 +39,9 @@ public class AgreementController {
         return "agreement/showAllAgreements";
     }
 
-    @GetMapping ("/agreements/{agreementId}")
-    public String showAgreement (@PathVariable int agreementId, Model model) {
+    //update
+    @GetMapping ("/editAgreement/{agreementId}")
+    public String getEditAgreement (@PathVariable int agreementId, Model model) {
         Agreement agreement = agreementService.getAgreementById(agreementId);
 
         if (agreement == null){
@@ -47,6 +49,13 @@ public class AgreementController {
         }
 
         model.addAttribute("agreement", agreement);
+
+        return "agreement/editAgreement";
+    }
+
+    @GetMapping ("/agreement")
+    public String showAgreement (Model model, @RequestParam int agreementId) {
+        model.addAttribute("agreement", agreementService.getAgreementById(agreementId));
         return "agreement/showAgreement";
     }
 
