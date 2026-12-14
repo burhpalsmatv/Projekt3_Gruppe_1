@@ -18,55 +18,29 @@
         <a class="button" href="javascript:window.history.back();">GÅ TILBAGE</a>
         <h1> Lejeaftale </h1>
 
-        <!-- VIS OG REDIGER LEJEAFTALE -->
-        <div class="agreement-section">
+        <!-- REDIGER TILSYNSRAPPORT -->
+        <div class="report-section">
 
-            <h2> Aftaleoplysninger </h2>
+            <h2>Rediger tilsynsrapport</h2>
 
-            <form th:action="@{/postUpdateAgreement}"
+            <form th:action="@{/postUpdateConditionReport}"
                   th:object="${agreement}"
                   method="post">
 
-                <input type="hidden" th:field="*{agreementId}">
+                <input type="hidden" th:field="*{conditionReportId}">
 
-                <label for="clientId"> Kunde ID: </label>
-                <input type="number"
-                       id="clientId"
-                       th:field="*{clientId}"
-                       required>
-
-                <label for="vin"> Stelnummer: </label>
-                <input type="number"
-                       id="vin"
-                       th:field="*{vin}"
-                       required>
-
-                <label for="loanPeriodStart"> Startdato: </label>
+                <label for="inspectionDate">Tilsynsdato:</label>
                 <input type="date"
-                       id="loanPeriodStart"
-                       name="loanPeriodStart"
-                       th:value="${agreement.loanPeriodStart}"
+                       id="inspectionDate"
+                       th:field="*{inspectionDate}"
                        required>
 
-                <label for="loanPeriodEnd"> Slutdato: </label>
+                <label for="completionDateEdit">Reparationsdato:</label>
                 <input type="date"
-                       id="loanPeriodEnd"
-                       name="loanPeriodEnd"
-                       th:value="${agreement.loanPeriodEnd}"
-                       required>
+                       id="completionDateEdit"
+                       th:field="*{completionDate}">
 
-                <label for = "sum"> Samlet pris for aftale: </label>
-                <input type = "number"
-                       id = "sum"
-                       th:field = "*{sum}"
-                       required>
-
-                <label>
-                    <input type="checkbox" th:field="*{active}">
-                    Aktiv lejeaftale
-                </label>
-
-                <button type="submit" class="agreement-button">
+                <button type="submit">
                     Gem ændringer
                 </button>
 
