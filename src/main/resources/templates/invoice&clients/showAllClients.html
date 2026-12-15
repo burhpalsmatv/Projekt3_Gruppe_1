@@ -32,10 +32,32 @@
     <button class="button" type="submit">Søg</button>
 
   </form>
+  <br>
+
   <div class="form-section">
     <!-- "Opret ny kunde" -->
     <a class="button" th:href="@{/createClient}">Opret ny kunde</a>
-    
+
+    <br>
+    <br>
+    <div>
+      <!-- "Filter" + Det her kunne være sejt at lave som en tjekliste eller et andet sejt design. Lige nu er den bare funktional??-->
+      <form action="/showAllClients" method="get">
+        <strong> Filtrér: </strong>
+        <input type = "hidden" name = "search" th:value = "${search}">
+        <label>
+          <select name="filter" onchange="this.form.submit()">
+            <!-- "onchange="this.form.submit()" er JavaScript som gør at vi ikke behøver have en SUBMIT knap, og den gør det automatisk når man trykker på en ny. Slet senere hvis der er problemer, fordi det er ikke en del af pensum :) -->
+            <option value="all" th:selected="${filter == 'all'}">Alle kunder</option>
+            <option value="male" th:selected="${filter == 'male'}">Mænd</option>
+            <option value="female" th:selected="${filter == 'female'}">Kvinder</option>
+            <!-- "th:selected="${filter == unavailable" er så den husker hvilken filter den stod på. Dette er kommentar til dig der tester siden-->
+          </select>
+        </label>
+      </form>
+    </div>
+
+
     <table class="report-table">
       <thead>
       <tr>
@@ -66,22 +88,6 @@
       </tbody>
 
     </table>
-  </div>
-  <div>
-    <!-- "Filter" + Det her kunne være sejt at lave som en tjekliste eller et andet sejt design. Lige nu er den bare funktional??-->
-    <h3>Filtrér</h3>
-    <form action="/showAllClients" method="get">
-      <input type = "hidden" name = "search" th:value = "${search}">
-      <label>
-        <select name="filter" onchange="this.form.submit()">
-          <!-- "onchange="this.form.submit()" er JavaScript som gør at vi ikke behøver have en SUBMIT knap, og den gør det automatisk når man trykker på en ny. Slet senere hvis der er problemer, fordi det er ikke en del af pensum :) -->
-          <option value="all" th:selected="${filter == 'all'}">Alle kunder</option>
-          <option value="male" th:selected="${filter == 'male'}">Mænd</option>
-          <option value="female" th:selected="${filter == 'female'}">Kvinder</option>
-          <!-- "th:selected="${filter == unavailable" er så den husker hvilken filter den stod på. Dette er kommentar til dig der tester siden-->
-        </select>
-      </label>
-    </form>
   </div>
 </div>
 

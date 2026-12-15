@@ -33,7 +33,7 @@
                     <td th:text="${report.userId}"></td>
                     <td th:text="${report.vin}"></td>
                     <td>
-                        <a th:href="@{/showConditionReport(conditionReportId=${report.conditionReportId})}">Åbn</a>
+                        <a class="button" th:href="@{/showConditionReport(conditionReportId=${report.conditionReportId})}">Vis</a>
                     </td>
                 </tr>
                 <tr th:if="${reports == null or reports.isEmpty()}">
