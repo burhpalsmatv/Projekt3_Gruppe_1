@@ -15,12 +15,6 @@ public class CarDamage {
         this.comment = comment;
         this.active = active;
     }
-    public CarDamage(int vin, int conditionReportId, int damageId, String comment) {
-        this.vin = vin;
-        this.conditionReportId = conditionReportId;
-        this.damageId = damageId;
-        this.comment = comment;
-    }
 
     public CarDamage() {
 

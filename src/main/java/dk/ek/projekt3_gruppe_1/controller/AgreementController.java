@@ -4,7 +4,6 @@ import dk.ek.projekt3_gruppe_1.model.Agreement;
 import dk.ek.projekt3_gruppe_1.service.AgreementService;
 import dk.ek.projekt3_gruppe_1.service.CarService;
 import dk.ek.projekt3_gruppe_1.service.ClientService;
-import dk.ek.projekt3_gruppe_1.service.InvoiceService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -26,8 +25,6 @@ public class AgreementController {
     @Autowired
     private CarService carService;
 
-    @Autowired
-    private InvoiceService invoiceService;
 
     @GetMapping ("/agreements")
     public String showAgreements (Model model) {

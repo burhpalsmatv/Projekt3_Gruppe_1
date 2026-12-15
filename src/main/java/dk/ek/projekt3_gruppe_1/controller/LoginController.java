@@ -47,9 +47,6 @@ public class LoginController {
         public String logout (HttpSession session) {
         session.invalidate();
         return "redirect:/login";
-
-        // Vi bruger HttpSession session fordi vi skal have adgang til den bruger, der er logget ind,
-        // så vi kan afslutte session, når personen logger ud.
     }
 
 }

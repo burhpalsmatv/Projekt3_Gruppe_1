@@ -76,7 +76,6 @@ public class ConditionReportController {
     }
 
 
-
     // Read
     @GetMapping("/getCreateConditionReport")
     public String getCreateConditionReport(
@@ -189,7 +188,5 @@ public class ConditionReportController {
 
         return "redirect:/showConditionReport?conditionReportId=" + conditionReportId;
     }
-
-    // Delete
 
 }

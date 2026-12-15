@@ -1,6 +1,5 @@
 package dk.ek.projekt3_gruppe_1.controller;
 
-import dk.ek.projekt3_gruppe_1.model.Client;
 import dk.ek.projekt3_gruppe_1.model.Invoice;
 import dk.ek.projekt3_gruppe_1.service.*;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -10,8 +9,6 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
-
-
 
 @Controller
     public class InvoiceController {
@@ -52,7 +49,6 @@ import org.springframework.web.bind.annotation.RequestParam;
     }
 
     // Read
-    //TODO: CLEAN
     @GetMapping ("/showAllInvoices")
     public String showInvoices (Model model) {
         model.addAttribute("clients", clientService.getClients("all"));
@@ -71,7 +67,6 @@ import org.springframework.web.bind.annotation.RequestParam;
 
         return "invoice&clients/showInvoice";
     }
-
 
     // Update
 
