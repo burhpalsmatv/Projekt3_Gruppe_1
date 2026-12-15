@@ -21,9 +21,11 @@ public class CarDamageController {
     public String addDamagesToCar(@RequestParam int vin,
                                   @RequestParam int conditionReportId,
                                   @RequestParam List<Integer> listOfAddedDamagesById,
-                                  @RequestParam String listOfComments) {
+                                  @RequestParam String comment) {
+                                // TODO "String comment should be a "List<String> listOfComments" for future development
 
-        carDamageService.addDamagesToConditionReport(vin, conditionReportId, listOfAddedDamagesById, listOfComments, true);
+
+        carDamageService.addDamagesToConditionReport(vin, conditionReportId, listOfAddedDamagesById, comment, true);
         return "redirect:/conditionReport";
     }
 

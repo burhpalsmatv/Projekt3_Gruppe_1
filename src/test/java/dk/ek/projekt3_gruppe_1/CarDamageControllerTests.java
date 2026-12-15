@@ -50,7 +50,7 @@ class CarDamageControllerTests {
                         .param("vin", String.valueOf(vin))
                         .param("conditionReportId", String.valueOf(conditionReportId))
                         .param("listOfAddedDamagesById", String.valueOf(damageId))
-                        .param("listOfComments", ""))
+                        .param("comment", ""))
                 .andExpect(redirectedUrl("/conditionReport"));
 
 

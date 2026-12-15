@@ -48,7 +48,7 @@ CREATE TABLE conditionRep
     userId    INT NOT NULL,
     vin       INT NOT NULL,
     priceOfDamages FLOAT,
-    FDM boolean,
+    fdm boolean,
     creationDate DATETIME NOT NULL,
     inspectionDate DATE NOT NULL,
     completionDate DATE,

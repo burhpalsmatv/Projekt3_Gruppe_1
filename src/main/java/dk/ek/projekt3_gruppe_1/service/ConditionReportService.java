@@ -24,7 +24,7 @@ public class ConditionReportService {
     private UserService userService;
 
     // Create
-    public int createConditionReport (ConditionReport conditionReport) {
+    public int createConditionReport(ConditionReport conditionReport) {
         return conditionReportRepo.saveConditionReport(conditionReport);
     }
 
@@ -37,14 +37,8 @@ public class ConditionReportService {
         return conditionReportRepo.getConditionReportById(conditionReportId);
     }
 
-    // Slå de her metoder sammen senere?
     public Car getConnectedCarOnConditionReport(ConditionReport conditionReport) {
         return carService.getCarByID(conditionReport.getVin());
-    }
-
-    public Car getConnectedCarByConditionReportId(int conditionReportId) {
-        int connectedCarVin = getConnectedCarOnConditionReport(getConditionReportById(conditionReportId)).getVin();
-        return carService.getCarByID(connectedCarVin);
     }
 
     public Client getConnectedClientOnConditionReport(ConditionReport conditionReport) {
@@ -54,10 +48,8 @@ public class ConditionReportService {
     public User getConnectedUserOnConditionReport(ConditionReport conditionReport) {
         return userService.getUserByID(conditionReport.getUserId());
     }
-    // Slå de her metoder sammen senere?
 
     // Update
-
     public void updateCompletionDate(int conditionReportId, LocalDate completionDate) {
         conditionReportRepo.updateCompletionDate(conditionReportId, completionDate);
     }

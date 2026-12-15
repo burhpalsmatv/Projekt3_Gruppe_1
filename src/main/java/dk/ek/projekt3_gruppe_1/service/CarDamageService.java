@@ -1,6 +1,8 @@
 package dk.ek.projekt3_gruppe_1.service;
 
+import dk.ek.projekt3_gruppe_1.model.Car;
 import dk.ek.projekt3_gruppe_1.model.CarDamage;
+import dk.ek.projekt3_gruppe_1.model.ConditionReport;
 import dk.ek.projekt3_gruppe_1.model.Damage;
 import dk.ek.projekt3_gruppe_1.repo.CarDamageRepo;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -26,6 +28,7 @@ public class CarDamageService {
     }
 
     public void addDamagesToConditionReport(int vin, int conditionReportId, List<Integer> addedDamagesById, String comments, boolean active) {
+        // "String comments" should be a list "List<String>" for future development
 
         if (addedDamagesById == null || addedDamagesById.isEmpty()) {
             return;
@@ -46,8 +49,8 @@ public class CarDamageService {
     }
 
     // Read
-    public List<Damage> getDamagesOnConditionReport(int conditionReportId) {
-        return carDamageRepo.getDamagesOnConditionReport(conditionReportId);
+    public List<Damage> getDamagesOnConditionReport(ConditionReport conditionReport) {
+        return carDamageRepo.getDamagesOnConditionReport(conditionReport);
     }
 
     public List<CarDamage> getCarDamagesByVin(int vin) {
@@ -58,8 +61,8 @@ public class CarDamageService {
         return carDamageRepo.getCommentsOnDamages(damageId);
     }
 
-    public String getCommentOnCarDamage(int vin, int conditionReportId, int damageId) {
-        return carDamageRepo.getCommentOnCarDamage(vin, conditionReportId, damageId);
+    public String getCommentOnCarDamage(Car car, ConditionReport conditionReport, int damageId) {
+        return carDamageRepo.getCommentOnCarDamage(car, conditionReport, damageId);
     }
 
     // Update
@@ -71,11 +74,14 @@ public class CarDamageService {
         carService.setDamagedStatus(carDamageRepo.hasDamages(vin), vin);
     }
 
-    public void deactiveAllDamagesOnConditionReport(int conditionReportId) {
-        carDamageRepo.deactiveAllDamagesOnConditionReport(conditionReportId);
+    public void deactiveAllDamagesOnConditionReport(ConditionReport conditionReport) {
+
+        carDamageRepo.deactiveAllDamagesOnConditionReport(conditionReport);
+
+        int connectedCarVIN =
+                conditionReportService.getConnectedCarOnConditionReport(conditionReport).getVin();
 
         //Set damage status on car to false depending on if car has any active cardamages
-        int connectedCarVIN = conditionReportService.getConnectedCarOnConditionReport(conditionReportService.getConditionReportById(conditionReportId)).getVin();
         carService.setDamagedStatus(carDamageRepo.hasDamages(connectedCarVIN), connectedCarVIN);
 
 
