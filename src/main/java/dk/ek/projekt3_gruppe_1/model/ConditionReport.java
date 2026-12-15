@@ -12,9 +12,9 @@ public class ConditionReport {
     private boolean fdm;
     private LocalDateTime creationDate; // Dato for indtastelse i systemet
     private LocalDate inspectionDate; // Dato for udførelse af tilsyn på bil
-    private LocalDate completionDate; // Dato for completion aka alle skader repareret
+    private LocalDate completionDate; // Dato for completion, når tilsynsrapporten er lukket
 
-    // Constoctur til oprettelse af nye ConditionReport's via Spring Boot
+    // Constructor til oprettelse af nye ConditionReport's via Spring Boot
     public ConditionReport() {
         this.creationDate = LocalDateTime.now();
     }
@@ -80,7 +80,7 @@ public class ConditionReport {
         return priceOfDamages;
     }
 
-    public boolean getIsFDM() {
+    public boolean isFdm() {
         return this.fdm;
     }
 
@@ -117,7 +117,7 @@ public class ConditionReport {
         this.priceOfDamages = priceOfDamages;
     }
 
-    public void setFDM(boolean fdm) {
+    public void setFdm(boolean fdm) {
         this.fdm = fdm;
     }
 

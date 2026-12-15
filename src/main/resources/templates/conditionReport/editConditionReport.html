@@ -34,7 +34,7 @@
 
       <br><br>
 
-      <label for="completionDate">Reparationsdato:</label>
+      <label for="completionDate">Slutdato:</label>
       <input type="date"
              id="completionDate"
              name="completionDate"
@@ -42,10 +42,10 @@
 
       <br><br>
 
-      <button type="submit">Gem ændringer</button>
+      <button class="button" type="submit">Gem ændringer</button>
 
       <a th:href="@{/showConditionReport(conditionReportId=${conditionReport.getConditionReportId()})}">
-        <button type="button">Annuller</button>
+        <button class="button" type="button">Annuller</button>
       </a>
 
     </form>

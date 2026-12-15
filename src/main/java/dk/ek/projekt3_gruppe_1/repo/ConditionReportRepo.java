@@ -28,7 +28,7 @@ public class ConditionReportRepo {
                     statement.setInt(2, conditionReport.getUserId());
                     statement.setInt(3, conditionReport.getVin());
                     statement.setFloat(4, conditionReport.getPriceOfDamages());
-                    statement.setBoolean(5, conditionReport.getIsFDM());
+                    statement.setBoolean(5, conditionReport.isFdm());
                     statement.setTimestamp(6, Timestamp.valueOf(conditionReport.getCreationDate()));
                     statement.setDate(7, Date.valueOf(conditionReport.getInspectionDate()));
 
@@ -75,20 +75,20 @@ public class ConditionReportRepo {
                 conditionReport.setUserId(resultSet.getInt("userId"));
                 conditionReport.setVin(resultSet.getInt("vin"));
                 conditionReport.setPriceOfDamages(resultSet.getFloat("priceOfDamages"));
-                conditionReport.setFDM(resultSet.getBoolean("FDM"));
+                conditionReport.setFdm(resultSet.getBoolean("fdm"));
                 conditionReport.setCreationDate(resultSet.getTimestamp("creationDate").toLocalDateTime());
                 conditionReport.setInspectionDate(resultSet.getDate("inspectionDate").toLocalDate());
 
-                // Tjek om completionDate er null, for ellers failer "toLocalDate()"
+                // Check for null before converting to LocalDate
                 Date completionDate = resultSet.getDate("completionDate");
                 if (completionDate != null) {
-                    conditionReport.setCompletionDate(resultSet.getDate("completionDate").toLocalDate());
+                    conditionReport.setCompletionDate(completionDate.toLocalDate());
                 }
 
                 listOfConditionReports.add(conditionReport);
             }
         } catch (SQLException e) {
-            throw new RuntimeException();
+            throw new RuntimeException(e);
         }
         return listOfConditionReports;
     }
@@ -109,14 +109,14 @@ public class ConditionReportRepo {
                     conditionReport.setUserId(resultSet.getInt("userId"));
                     conditionReport.setVin(resultSet.getInt("vin"));
                     conditionReport.setPriceOfDamages(resultSet.getFloat("priceOfDamages"));
-                    conditionReport.setFDM(resultSet.getBoolean("FDM"));
+                    conditionReport.setFdm(resultSet.getBoolean("fdm"));
                     conditionReport.setCreationDate(resultSet.getTimestamp("creationDate").toLocalDateTime());
                     conditionReport.setInspectionDate(resultSet.getDate("inspectionDate").toLocalDate());
 
-                    // Tjek om completionDate er null, for ellers failer "toLocalDate()"
+                    // Check for null before converting to LocalDate
                     Date completionDate = resultSet.getDate("completionDate");
                     if (completionDate != null) {
-                        conditionReport.setCompletionDate(resultSet.getDate("completionDate").toLocalDate());
+                        conditionReport.setCompletionDate(completionDate.toLocalDate());
                     }
 
                     return conditionReport;

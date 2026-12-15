@@ -1,6 +1,8 @@
 package dk.ek.projekt3_gruppe_1.repo;
 
+import dk.ek.projekt3_gruppe_1.model.Car;
 import dk.ek.projekt3_gruppe_1.model.CarDamage;
+import dk.ek.projekt3_gruppe_1.model.ConditionReport;
 import dk.ek.projekt3_gruppe_1.model.Damage;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -88,7 +90,7 @@ public class CarDamageRepo {
     }
 
     // Read
-    public List<Damage> getDamagesOnConditionReport(int conditionReportId) {
+    public List<Damage> getDamagesOnConditionReport(ConditionReport conditionReport) {
         List<Damage> listOfDamages = new ArrayList<>();
         String sql = "SELECT carDamage.damageId, damage.title "
                 + "FROM carDamage "
@@ -98,7 +100,7 @@ public class CarDamageRepo {
         try (Connection con = dataSource.getConnection();
              PreparedStatement statement = con.prepareStatement(sql)) {
 
-            statement.setInt(1, conditionReportId);
+            statement.setInt(1, conditionReport.getConditionReportId());
 
             try (ResultSet resultSet = statement.executeQuery()) {
 
@@ -118,15 +120,15 @@ public class CarDamageRepo {
         return listOfDamages;
     }
 
-    public String getCommentOnCarDamage(int vin, int conditionReportId, int damageId) {
+    public String getCommentOnCarDamage(Car car, ConditionReport conditionReport, int damageId) {
         String comment = "";
         String sql = "SELECT comment FROM carDamage WHERE vin = ? AND conditionRepId = ? AND damageId = ?";
 
         try (Connection con = dataSource.getConnection();
              PreparedStatement statement = con.prepareStatement(sql)) {
 
-            statement.setInt(1, vin);
-            statement.setInt(2, conditionReportId);
+            statement.setInt(1, car.getVin());
+            statement.setInt(2, conditionReport.getConditionReportId());
             statement.setInt(3, damageId);
 
             try (ResultSet resultSet = statement.executeQuery()) {
@@ -206,13 +208,13 @@ public class CarDamageRepo {
         }
     }
 
-    public void deactiveAllDamagesOnConditionReport(int conditionReportId) {
+    public void deactiveAllDamagesOnConditionReport(ConditionReport conditionReport) {
         String sql = "UPDATE carDamage SET active = false WHERE conditionRepId = ? AND active = true";
         try (Connection con = dataSource.getConnection()) {
             con.setAutoCommit(false);
             try {
                 try (PreparedStatement statement = con.prepareStatement(sql)) {
-                    statement.setInt(1, conditionReportId);
+                    statement.setInt(1, conditionReport.getConditionReportId());
                     statement.executeUpdate();
                 }
                 con.commit();
