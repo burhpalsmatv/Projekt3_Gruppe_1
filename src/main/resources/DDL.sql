@@ -1,0 +1,139 @@
+DROP
+DATABASE IF EXISTS projekt3_gruppe_1_db;
+CREATE
+DATABASE projekt3_gruppe_1_db;
+use
+projekt3_gruppe_1_db;
+
+CREATE TABLE car
+(
+
+    vin       int UNIQUE PRIMARY KEY,
+    brand     VARCHAR(50),
+    model     VARCHAR(50),
+    color     VARCHAR(50),
+    available BOOL,
+    damaged   BOOL
+
+);
+
+CREATE TABLE user
+(
+
+    userId   INT AUTO_INCREMENT PRIMARY KEY,
+    username VARCHAR(100) NOT NULL UNIQUE,
+    password VARCHAR(100) NOT NULL,
+    role     VARCHAR(50)
+
+);
+
+CREATE TABLE client
+(
+
+    clientId  INT AUTO_INCREMENT PRIMARY KEY,
+    mail      VARCHAR(100) NOT NULL,
+    firstName VARCHAR(50)  NOT NULL,
+    lastName  VARCHAR(50)  NOT NULL,
+    address   VARCHAR(150) NOT NULL,
+    phoneNo   VARCHAR(50)  NOT NULL,
+    cprNo     VARCHAR(10)  NOT NULL
+
+);
+
+CREATE TABLE conditionRep
+(
+
+    conditionRepId INT AUTO_INCREMENT PRIMARY KEY,
+    clientId       INT      NOT NULL,
+    userId         INT      NOT NULL,
+    vin            INT      NOT NULL,
+    priceOfDamages FLOAT,
+    fdm            boolean,
+    creationDate   DATETIME NOT NULL,
+    inspectionDate DATE     NOT NULL,
+    completionDate DATE,
+
+    CONSTRAINT fk_clientId
+        FOREIGN KEY (clientId)
+            REFERENCES client (clientId),
+
+    CONSTRAINT fk_userId
+        FOREIGN KEY (userId)
+            REFERENCES user (userId),
+
+    CONSTRAINT fk_vin
+        FOREIGN KEY (vin)
+            REFERENCES car (vin)
+
+);
+
+CREATE TABLE agreement
+(
+    agreementId     INT AUTO_INCREMENT PRIMARY KEY,
+    clientId        INT  NOT NULL,
+    vin             INT  NOT NULL,
+    sum             FLOAT,
+    loanPeriodStart DATE NOT NULL,
+    loanPeriodEnd   DATE NOT NULL,
+    isActive        BOOLEAN DEFAULT TRUE,
+
+    CONSTRAINT fk_agreement_client
+        FOREIGN KEY (clientId)
+            REFERENCES client (clientId),
+
+    CONSTRAINT fk_agreement_car
+        FOREIGN KEY (vin)
+            REFERENCES car (vin)
+);
+
+
+CREATE TABLE damage
+(
+
+    damageId INT AUTO_INCREMENT PRIMARY KEY,
+    title    VARCHAR(100)
+);
+
+CREATE TABLE carDamage
+(
+
+    vin            INT NOT NULL,
+    conditionRepId INT NOT NULL,
+    damageId       INT NOT NULL,
+    active         BOOL,
+    comment        VARCHAR(1000),
+
+    CONSTRAINT fk_vin3
+        FOREIGN KEY (vin)
+            REFERENCES car (vin),
+
+    CONSTRAINT fk_conditionRepId
+        FOREIGN KEY (conditionRepId)
+            REFERENCES conditionRep (conditionRepId),
+
+    CONSTRAINT fk_damageId
+        FOREIGN KEY (damageId)
+            REFERENCES damage (damageId)
+
+);
+
+CREATE TABLE invoice AS
+SELECT client.clientId,
+       car.vin,
+       agreement.agreementId,
+       agreement.loanPeriodStart,
+       agreement.loanPeriodEnd
+FROM client,
+     car,
+     agreement
+WHERE client.clientId = client.clientId
+  AND car.vin = car.vin
+  AND agreement.agreementId = agreement.agreementId
+  AND agreement.loanPeriodStart = agreement.loanPeriodStart
+  AND agreement.loanPeriodEnd = agreement.loanPeriodEnd;
+
+ALTER TABLE invoice
+    ADD invoiceId INT AUTO_INCREMENT PRIMARY KEY,
+    ADD mileage   FLOAT,
+    ADD sum       FLOAT,
+    ADD isPaid    BOOL;
