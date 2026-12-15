@@ -22,9 +22,10 @@
 
         <div class="agreement-section">
 
-            <a th:href="@{/createAgreement}">
+            <a class="button" th:href="@{/createAgreement}">
                 Opret lejeaftale
             </a>
+
 
             <h2>Eksisterende lejeaftaler</h2>
 
@@ -60,7 +61,7 @@
                         </td>
 
                         <td>
-                            <a th:href="@{/agreement(agreementId=${agreement.agreementId})}">
+                            <a class="button" th:href="@{/agreement(agreementId=${agreement.agreementId})}">
                                 Vis
                             </a>
                         </td>

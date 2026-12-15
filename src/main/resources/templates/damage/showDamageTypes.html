@@ -20,6 +20,11 @@
     <div class="form-container">
         <h1>Liste af skader</h1>
         <div class="form-section">
+            <a class="button" th:href="createDamageType">
+                Opret skadetype
+            </a>
+            <br>
+
             <ul id="listOfDamageTypes" class="listOfDamageTypes">
                 <li th:if="${#lists.isEmpty(listOfDamages)}">Listen med skader er tom</li>
 
@@ -31,9 +36,7 @@
                 </li>
             </ul>
         </div>
-        <a class="button" th:href="createDamageType">
-            Opret skadetype
-        </a>
+
     </div>
 
 

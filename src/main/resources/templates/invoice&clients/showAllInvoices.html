@@ -16,11 +16,12 @@
     </div>
     <!-- TABLE OF EXISTING INVOICES -->
     <div class="invoice-container">
+        <h1> Fakturaer </h1>
 
 
         <div class="invoice-section">
-            <h2> Fakturaer </h2>
-            <a href="/createInvoice">Opret faktura</a>
+
+            <a class="button" th:href="@{/createInvoice}">Opret faktura</a>
 
             <table class="report-table">
 
@@ -31,7 +32,7 @@
                     <th> Stelnummer</th>
                     <th> Lejeperiode i dage</th>
                     <th> Betalingsstatus</th>
-                    <th> Handling</th>
+                    <th> Faktura</th>
                 </tr>
                 </thead>
 
@@ -43,8 +44,8 @@
                     <td th:text="${invoice.loanPeriodInDays}"></td>
                     <td th:text="${invoice.isPaid} ? 'Betalt' : 'Ikke betalt'"></td>
                     <td>
-                        <a th:href="@{/showInvoice(invoiceId=${invoice.invoiceId})}">
-                            Åbn faktura
+                        <a class="button" th:href="@{/showInvoice(invoiceId=${invoice.invoiceId})}">
+                            Vis
                         </a>
                     </td>
                 </tr>

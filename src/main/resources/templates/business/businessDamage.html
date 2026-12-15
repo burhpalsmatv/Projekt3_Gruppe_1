@@ -21,7 +21,7 @@
                 <tr>
                     <th>Skade ID</th>
                     <th>Titel</th>
-                    <th>Vis</th>
+                    <th>Skadetype</th>
                 </tr>
                 </thead>
                 <tbody>
@@ -29,7 +29,7 @@
                     <td th:text="${damage.damageId}"></td>
                     <td th:text="${damage.title}"></td>
                     <td>
-                        <a th:href="@{/showDamageDetails(damageId=${damage.damageId})}">Vis skade</a>
+                        <a class="button" th:href="@{/showDamageDetails(damageId=${damage.damageId})}">Vis</a>
                     </td>
                 </tr>
                 <tr th:if="${damages == null or damages.isEmpty()}">
