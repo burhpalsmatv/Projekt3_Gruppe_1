@@ -29,22 +29,22 @@
                 <tr>
                     <td>Biler</td>
                     <td th:text="${carListAll.size()}"></td>
-                    <td><a th:href="@{/business/cars}">Se detaljer</a></td>
+                    <td><a class="button" th:href="@{/business/cars}">Vis</a></td>
                 </tr>
                 <tr>
                     <td>Lejeaftaler</td>
                     <td th:text="${agreementListActive.size() + agreementListNotActive.size()}"></td>
-                    <td><a th:href="@{/business/agreements}">Se detaljer</a></td>
+                    <td><a class="button" th:href="@{/business/agreements}">Vis</a></td>
                 </tr>
                 <tr>
                     <td>Fakturaer</td>
                     <td th:text="${invoiceList.size()}"></td>
-                    <td><a th:href="@{/business/invoices}">Se detaljer</a></td>
+                    <td><a class="button" th:href="@{/business/invoices}">Vis</a></td>
                 </tr>
                 <tr>
                     <td>Tilsynsrapporter</td>
                     <td th:text="${reportList.size()}"></td>
-                    <td><a th:href="@{/business/condition-reports}">Se detaljer</a></td>
+                    <td><a class="button" th:href="@{/business/condition-reports}">Vis</a></td>
                 </tr>
                 </tbody>
             </table>

@@ -16,7 +16,7 @@
         <div th:replace="~{fragments/businessNavigation :: navigation}"></div>
 
         <div class="report-section">
-            <p><a th:href="@{/createInvoice}">Opret faktura</a></p>
+            <p><a class="button" th:href="@{/createInvoice}">Opret faktura</a></p>
             <table class="report-table">
                 <thead>
                 <tr>
@@ -39,7 +39,7 @@
                     <td th:text="${invoice.loanPeriodEnd}"></td>
                     <td th:text="${invoice.sum + ' DKK'}"></td>
                     <td th:text="${invoice.isPaid} ? 'Betalt' : 'Ikke betalt'"></td>
-                    <td><a th:href="@{/showInvoice(invoiceId=${invoice.invoiceId})}">Åbn</a></td>
+                    <td><a class="button" th:href="@{/showInvoice(invoiceId=${invoice.invoiceId})}">Vis</a></td>
                 </tr>
                 <tr th:if="${invoices == null or invoices.isEmpty()}">
                     <td colspan="8">Der er ingen fakturaer endnu.</td>
