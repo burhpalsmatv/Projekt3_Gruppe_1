@@ -23,13 +23,14 @@
   <h1>Kunder</h1>
   <form action="/showAllClients" method="get">
     <label for = "search" >Søg efter kunde:</label>
-    <input type="text"
+    <input class="search" type="text"
            id="search"
            name="search"
            placeholder="Søg på for- eller efternavn"
            th:value="${search}">
 
-    <button type="submit">Søg</button>
+    <button class="button" type="submit">Søg</button>
+
   </form>
   <br>
 
@@ -79,7 +80,7 @@
         <td th:text="${client.phoneNo}"></td>
 
         <td>
-          <a th:href="@{/showClient(clientId=${client.clientId})}">
+          <a class="button" th:href="@{/showClient(clientId=${client.clientId})}">
             vis
           </a>
         </td>

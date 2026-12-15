@@ -2,7 +2,7 @@
 <html lang="da" xmlns:th="https://www.thymeleaf.org">
 <body>
 <nav class="business-nav" th:fragment="navigation" aria-label="Forretningsoversigter">
-    <a class="button" href="javascript:window.history.back();"> << Tilbage</a>
+    <a class="button" th:href="@{/index}"> << Tilbage</a>
     <a class="button" th:href="@{/showAllConditionReports}">Tilsynsrapport</a>
     <a class="button" th:href="@{/showDamageTypes}">Skader</a>
     <a class="button" th:href="@{/showAllCars}">Biler</a>

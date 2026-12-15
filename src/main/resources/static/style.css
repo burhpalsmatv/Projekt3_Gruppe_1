@@ -409,7 +409,7 @@ main {
 .agreement-section input,
 .agreement-section select,
 .invoice-section input,
-.invoice-section select{
+.invoice-section select {
     width: 100%;
     max-width: 400px;
     padding: 10px;
@@ -427,6 +427,24 @@ main {
 .form-section a {
     /*text-decoration: none;*/
     /*color: black;*/
+}
+
+.search {
+    padding: .75rem 1.5rem;
+    background-color: var(--color-5);
+    box-shadow: 0 0 2px var(--color-1);
+    transition: filter 0.2s, box-shadow 0.2s;
+    border-radius: 12px;
+    text-transform: uppercase;
+    cursor: pointer;
+    display: inline-block;
+    border-width: 2px;
+    margin: 5px;
+    text-align: center;
+    vertical-align: middle;
+    font-family: Montserrat, sans-serif;
+    width: 250px;
+
 }
 
 .form-section a:hover {
