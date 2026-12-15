@@ -40,7 +40,7 @@ public class ClientController {
 
         model.addAttribute("module", "showClient");
 
-        return "showClient";
+        return "invoice&clients/showClient";
     }
 
     // Create
