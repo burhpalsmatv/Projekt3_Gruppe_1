@@ -42,6 +42,8 @@ public class CarControllerTests {
     AgreementService agreementService;
     @MockitoBean
     ConditionReportService conditionReportService;
+    @MockitoBean
+    DamageService damageService;
 
 
     @Test

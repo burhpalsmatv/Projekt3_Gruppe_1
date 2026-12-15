@@ -15,6 +15,8 @@ import java.time.LocalDate;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 
 @ExtendWith(MockitoExtension.class)
@@ -44,5 +46,24 @@ public class AgreementServiceTests {
 
         verify(agreementRepo, times(1)).saveAgreement(a);
         verify(carService, times(1)).setIsActiveStatus(false, a.getVin());
+    }
+
+    // Exception flow: end date before start date when creating agreement
+    @Test
+    public void saveAgreementThrowsExceptionWhenEndDateIsBeforeStartDate() {
+        // ARRANGE
+        Agreement invalidAgreement = new Agreement(3, 1, 5, 1000,
+                LocalDate.of(2026, 6, 1),   // startdato
+                LocalDate.of(2026, 1, 1),   // slutdato før startdato
+                true);
+
+        // ACT + ASSERT
+        IllegalArgumentException exception = assertThrows(IllegalArgumentException.class,
+                () -> agreementService.saveAgreement(invalidAgreement));
+
+        assertEquals("Slutdatoen må ikke være før startdatoen.", exception.getMessage());
+
+        verify(agreementRepo, never()).saveAgreement(invalidAgreement);
+        verify(carService, never()).setIsActiveStatus(false, 1);
     }
 }

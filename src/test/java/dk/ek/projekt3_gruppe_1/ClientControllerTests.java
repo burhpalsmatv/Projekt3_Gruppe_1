@@ -59,7 +59,7 @@ public class ClientControllerTests {
 
         mockMvc.perform(get("/showClient").param("clientId", "2"))
         .andExpect(status().isOk())
-                .andExpect(view().name("showClient"))
+                .andExpect(view().name("invoice&clients/showClient"))
                 .andExpect(model().attributeExists("client"))
                 .andExpect(model().attribute("agreementList",
                         org.hamcrest.Matchers.hasSize(2)))
