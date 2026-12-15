@@ -18,15 +18,14 @@ public class DamageRepo {
 
     // Create
     public void saveDamage(Damage damage) {
-        String sql = "INSERT INTO damage(title, price)"
-                + "VALUES(?, ?)";
+        String sql = "INSERT INTO damage(title)"
+                + "VALUES(?)";
 
         try (Connection con = dataSource.getConnection()) {
             con.setAutoCommit(false);
             try {
                 try (PreparedStatement statement = con.prepareStatement(sql)) {
                     statement.setString(1, damage.getTitle());
-                    statement.setDouble(2, damage.getPrice());
                     statement.executeUpdate();
                 }
                 con.commit();

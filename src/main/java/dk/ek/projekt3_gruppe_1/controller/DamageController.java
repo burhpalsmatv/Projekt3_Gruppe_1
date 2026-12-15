@@ -21,11 +21,10 @@ public class DamageController {
     // Create
     @PostMapping("/postCreateDamageType")
     public String createDamageType(@ModelAttribute Damage damage) {
-        if (!(damageService.createDamage(damage))) { // Hvis en metode står i if-statement, så bliver den stadig udført ligegyldigt om den er true eller false.
-            return "redirect:/showDamageDetails?error=true";
-        } else {
-            return "redirect:/showDamageTypes";
-        }
+        damageService.createDamage(damage);
+
+        return "redirect:/showDamageTypes";
+        
 
     }
 
@@ -56,7 +55,7 @@ public class DamageController {
     public String postEditDamage(@RequestParam("damageId") int damageId, @RequestParam("title") String title) {
 
         damageService.editDamage(damageId, title);
-        
+
         return "redirect:/showDamageTypes";
 
     }
