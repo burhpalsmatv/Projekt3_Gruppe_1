@@ -84,7 +84,7 @@
                     <td th:text="${report.clientId}"></td>
                     <td th:text="${report.userId}"></td>
                     <td th:text="${report.vin}"></td>
-                    <td th:text="${report.fdm}"></td>
+                    <td th:text="${report.fdm} ? 'Ja' : 'Nej'"></td>
                     <td th:text="${report.completionDate}"></td>
 
                     <td>

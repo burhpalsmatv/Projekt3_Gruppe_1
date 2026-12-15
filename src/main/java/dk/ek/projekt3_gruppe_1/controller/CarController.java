@@ -3,7 +3,6 @@ package dk.ek.projekt3_gruppe_1.controller;
 import dk.ek.projekt3_gruppe_1.model.Car;
 import dk.ek.projekt3_gruppe_1.service.CarDamageService;
 import dk.ek.projekt3_gruppe_1.service.CarService;
-import jakarta.servlet.http.HttpSession;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -33,9 +32,8 @@ public class CarController {
     @PostMapping ("/createCar")
     public String createCar(@ModelAttribute Car car){
         carService.createCar(car);
+
         return "redirect:showAllCars";
-    // @ModelAttribute Car car bruges fordi en bil indeholder flere oplysninger
-    // som vi gerne vil modtage samlet i ét Car-objekt i stedet for at modtage hver oplysning separat.
     }
 
     // Read
