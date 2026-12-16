@@ -28,6 +28,8 @@ public class ConditionReportService {
         return conditionReportRepo.saveConditionReport(conditionReport);
     }
 
+
+
     // Read
     public List<ConditionReport> getAllConditionReports() {
         return conditionReportRepo.getAllConditionReports();
@@ -49,6 +51,8 @@ public class ConditionReportService {
         return userService.getUserByID(conditionReport.getUserId());
     }
 
+
+
     // Update
     public void updateCompletionDate(int conditionReportId, LocalDate completionDate) {
         conditionReportRepo.updateCompletionDate(conditionReportId, completionDate);
@@ -57,7 +61,5 @@ public class ConditionReportService {
     public void updateConditionReport(ConditionReport conditionReport) {
         conditionReportRepo.updateConditionReport(conditionReport);
     }
-
-    // Delete
 
 }

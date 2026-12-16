@@ -48,6 +48,8 @@ import org.springframework.web.bind.annotation.RequestParam;
         return "redirect:/agreements";
     }
 
+
+
     // Read
     @GetMapping ("/showAllInvoices")
     public String showInvoices (Model model) {
@@ -68,13 +70,16 @@ import org.springframework.web.bind.annotation.RequestParam;
         return "invoice&clients/showInvoice";
     }
 
-    // Update
 
+
+    // Update
     @PostMapping ("/updateInvoicePaid")
     public String updateInvoice (@ModelAttribute Invoice invoice) {
         invoiceService.updateInvoicePaid(invoice);
         return "redirect:/showAllInvoices";
     }
+
+
 
     // Delete
     @PostMapping ("/deleteInvoice")

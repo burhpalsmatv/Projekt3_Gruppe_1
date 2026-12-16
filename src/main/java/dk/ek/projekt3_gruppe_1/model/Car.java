@@ -20,7 +20,6 @@ public class Car {
     }
 
     // Getters
-
     public int getVin() {
         return vin;
     }
@@ -45,8 +44,8 @@ public class Car {
         return damaged;
     }
 
-    // Setters
 
+    // Setters
     public void setVin(int vin) {
         this.vin = vin;
     }

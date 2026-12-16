@@ -13,12 +13,13 @@ public class ClientService {
     @Autowired
     private ClientRepo clientRepo;
 
-
     // Create
     public void createClient(String mail, String firstName, String lastName, String address, String phoneNo, String cprNo) {
         Client client = new Client(mail, firstName, lastName, address, phoneNo, cprNo);
         clientRepo.saveClient(client);
     }
+
+
 
     // Read
     public List<Client> getClients(String filter) {
@@ -26,13 +27,10 @@ public class ClientService {
         return clientRepo.getClients(filter);
     }
 
-
     public List<Client> getAllClients(String filter, String search) {
 
         return clientRepo.getClients(filter, search);
     }
-
-
 
     public Client getClientById(int clientId) {
         return clientRepo.getClientById(clientId);

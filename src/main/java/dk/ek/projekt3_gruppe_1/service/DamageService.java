@@ -31,7 +31,6 @@ public class DamageService {
     public void editDamage(int damageId, String title) {
 
         damageRepo.updateDamageType(damageId, title);
-
     }
 
     // Delete

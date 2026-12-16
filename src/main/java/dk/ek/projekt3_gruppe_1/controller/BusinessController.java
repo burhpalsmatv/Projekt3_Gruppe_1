@@ -36,9 +36,14 @@ public class BusinessController {
     @Autowired
     private CarDamageService carDamageService;
 
+
+    // Create
+
+
+    // Read
     @GetMapping("/business")
     public String showBusiness(Model model) {
-        model.addAttribute("carListAll", carService.getCars(""));
+        model.addAttribute("carListAll", carService.getCars("all"));
         model.addAttribute("carListAvailable", carService.getCars("available"));
         model.addAttribute("carListUnavailable", carService.getCars("unavailable"));
         model.addAttribute("carListDamaged", carService.getCars("damaged"));
@@ -112,4 +117,9 @@ public class BusinessController {
         model.addAttribute("commentsOnDamages", carDamageService.getCommentsOnDamages(1));
         return "business/businessDamage";
     }
+
+    // Update
+
+
+    // Delete
 }

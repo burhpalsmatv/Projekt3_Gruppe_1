@@ -48,6 +48,8 @@ public class CarDamageService {
         carService.setDamagedStatus(carDamageRepo.hasDamages(vin), vin);
     }
 
+
+
     // Read
     public List<Damage> getDamagesOnConditionReport(ConditionReport conditionReport) {
         return carDamageRepo.getDamagesOnConditionReport(conditionReport);
@@ -65,12 +67,13 @@ public class CarDamageService {
         return carDamageRepo.getCommentOnCarDamage(car, conditionReport, damageId);
     }
 
+
+
     // Update
     public void deactivateCarDamage(int vin, int conditionReportId, int damageId) {
 
         carDamageRepo.deactivateCarDamage(vin, conditionReportId, damageId);
 
-        //Set damage status on car to false depending on if car has any active cardamages
         carService.setDamagedStatus(carDamageRepo.hasDamages(vin), vin);
     }
 
@@ -81,12 +84,7 @@ public class CarDamageService {
         int connectedCarVIN =
                 conditionReportService.getConnectedCarOnConditionReport(conditionReport).getVin();
 
-        //Set damage status on car to false depending on if car has any active cardamages
         carService.setDamagedStatus(carDamageRepo.hasDamages(connectedCarVIN), connectedCarVIN);
-
-
     }
-
-    // Delete
 
 }

@@ -18,6 +18,27 @@ public class ClientController {
     @Autowired
     private AgreementService agreementService;
 
+    // Create
+    @GetMapping("/createClient")
+    public String createClient(Model model) {
+
+        model.addAttribute("module", "createClient");
+        return "invoice&clients/createClient";
+    }
+
+    @PostMapping("/createClient")
+    public String createClient(@RequestParam String mail,
+                               @RequestParam String firstName,
+                               @RequestParam String lastName,
+                               @RequestParam String address,
+                               @RequestParam String phoneNo,
+                               @RequestParam String cprNo) {
+        clientService.createClient(mail, firstName, lastName, address, phoneNo, cprNo);
+        return "redirect:/showAllClients";
+    }
+
+
+    // Read
     @GetMapping("/showAllClients")
     public String showClientList(Model model,
                                  @RequestParam(required = false) String filter,
@@ -41,25 +62,6 @@ public class ClientController {
         model.addAttribute("module", "showClient");
 
         return "invoice&clients/showClient";
-    }
-
-    // Create
-    @GetMapping("/createClient")
-    public String createClient(Model model) {
-
-        model.addAttribute("module", "createClient");
-        return "invoice&clients/createClient";
-    }
-
-    @PostMapping("/createClient")
-    public String createClient(@RequestParam String mail,
-                               @RequestParam String firstName,
-                               @RequestParam String lastName,
-                               @RequestParam String address,
-                               @RequestParam String phoneNo,
-                               @RequestParam String cprNo) {
-        clientService.createClient(mail, firstName, lastName, address, phoneNo, cprNo);
-        return "redirect:/showAllClients";
     }
 
 }

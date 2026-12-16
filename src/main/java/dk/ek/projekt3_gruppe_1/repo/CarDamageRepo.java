@@ -21,40 +21,6 @@ public class CarDamageRepo {
     @Autowired
     DataSource dataSource;
 
-    public List<CarDamage> getCarDamagesByVin(int vin) {
-        List<CarDamage> listOfCarDamages = new ArrayList<>();
-
-        String sql = "SELECT carDamage.*, damage.title AS damageTitle FROM carDamage "
-                + "JOIN damage ON carDamage.damageId = damage.damageId "
-                + "WHERE carDamage.vin = ? AND carDamage.active = true";
-
-        try (Connection con = dataSource.getConnection();
-             PreparedStatement statement = con.prepareStatement(sql)) {
-
-            statement.setInt(1, vin);
-
-            try (ResultSet resultSet = statement.executeQuery()) {
-                while (resultSet.next()) {
-                    CarDamage carDamage = new CarDamage();
-                    carDamage.setVin(resultSet.getInt("vin"));
-                    carDamage.setConditionReportId(resultSet.getInt("conditionRepId"));
-                    carDamage.setDamageId(resultSet.getInt("damageId"));
-                    carDamage.setDamageTitle(resultSet.getString("damageTitle"));
-                    carDamage.setComment(resultSet.getString("comment"));
-                    carDamage.setActive(resultSet.getBoolean("active"));
-
-
-                    listOfCarDamages.add(carDamage);
-                }
-            }
-
-        } catch (SQLException e) {
-            throw new RuntimeException(e);
-        }
-
-        return listOfCarDamages;
-    }
-
     // Create
     public void saveCarDamage(CarDamage carDamage) {
 
@@ -89,6 +55,8 @@ public class CarDamageRepo {
 
     }
 
+
+
     // Read
     public List<Damage> getDamagesOnConditionReport(ConditionReport conditionReport) {
         List<Damage> listOfDamages = new ArrayList<>();
@@ -118,6 +86,40 @@ public class CarDamageRepo {
         }
 
         return listOfDamages;
+    }
+
+    public List<CarDamage> getCarDamagesByVin(int vin) {
+        List<CarDamage> listOfCarDamages = new ArrayList<>();
+
+        String sql = "SELECT carDamage.*, damage.title AS damageTitle FROM carDamage "
+                + "JOIN damage ON carDamage.damageId = damage.damageId "
+                + "WHERE carDamage.vin = ? AND carDamage.active = true";
+
+        try (Connection con = dataSource.getConnection();
+             PreparedStatement statement = con.prepareStatement(sql)) {
+
+            statement.setInt(1, vin);
+
+            try (ResultSet resultSet = statement.executeQuery()) {
+                while (resultSet.next()) {
+                    CarDamage carDamage = new CarDamage();
+                    carDamage.setVin(resultSet.getInt("vin"));
+                    carDamage.setConditionReportId(resultSet.getInt("conditionRepId"));
+                    carDamage.setDamageId(resultSet.getInt("damageId"));
+                    carDamage.setDamageTitle(resultSet.getString("damageTitle"));
+                    carDamage.setComment(resultSet.getString("comment"));
+                    carDamage.setActive(resultSet.getBoolean("active"));
+
+
+                    listOfCarDamages.add(carDamage);
+                }
+            }
+
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+
+        return listOfCarDamages;
     }
 
     public String getCommentOnCarDamage(Car car, ConditionReport conditionReport, int damageId) {
@@ -182,6 +184,8 @@ public class CarDamageRepo {
         }
 
     }
+
+
 
     // Update
     public void deactivateCarDamage(int vin, int conditionReportId, int damageId) {

@@ -18,6 +18,8 @@ public class CarService{
         carRepo.saveCar(car);
     }
 
+
+
     // Read
     public List<Car> getCars(String filter) {
 
@@ -39,14 +41,11 @@ public class CarService{
         return carRepo.getCarByID(vin);
     }
 
+
+
     // Update
     public void editCar(int vin, String brand, String model, String color, boolean available, boolean damaged){
         carRepo.updateCar(vin, brand, model, color, available, damaged);
-    }
-
-    // Delete
-    public void deleteCar(int vin) {
-        carRepo.deleteCar(vin);
     }
 
     public void setDamagedStatus(boolean b, int vin) {
@@ -55,5 +54,12 @@ public class CarService{
 
     public void setIsActiveStatus(boolean b, int vin) {
         carRepo.setActiveStatus(b, vin);
+    }
+
+
+
+    // Delete
+    public void deleteCar(int vin) {
+        carRepo.deleteCar(vin);
     }
 }

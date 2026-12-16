@@ -1,7 +1,9 @@
 package dk.ek.projekt3_gruppe_1.repo;
+
 import dk.ek.projekt3_gruppe_1.model.User;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
+
 import javax.sql.DataSource;
 import java.sql.Connection;
 import java.sql.PreparedStatement;

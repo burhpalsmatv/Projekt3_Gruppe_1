@@ -8,16 +8,14 @@ public class CarDamage {
     private String comment;
     private boolean active;
 
+    public CarDamage() {}
+
     public CarDamage(int vin, int conditionReportId, int damageId, String comment, boolean active) {
         this.vin = vin;
         this.conditionReportId = conditionReportId;
         this.damageId = damageId;
         this.comment = comment;
         this.active = active;
-    }
-
-    public CarDamage() {
-
     }
 
     // Getters
@@ -44,6 +42,7 @@ public class CarDamage {
     public boolean getActive() {
         return this.active;
     }
+
 
     // Setters
     public void setVin(int vin) {

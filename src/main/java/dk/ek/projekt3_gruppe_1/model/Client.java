@@ -11,8 +11,7 @@ public class Client {
 
     public Client() {}
 
-    public Client(int clientId, String mail, String firstName, String lastName, String address, String phoneNo, String cprNo) {
-        this.clientId = clientId;
+    public Client(String mail, String firstName, String lastName, String address, String phoneNo, String cprNo) {
         this.mail = mail;
         this.firstName = firstName;
         this.lastName = lastName;
@@ -21,7 +20,8 @@ public class Client {
         this.cprNo = cprNo;
     }
 
-    public Client(String mail, String firstName, String lastName, String address, String phoneNo, String cprNo) {
+    public Client(int clientId, String mail, String firstName, String lastName, String address, String phoneNo, String cprNo) {
+        this.clientId = clientId;
         this.mail = mail;
         this.firstName = firstName;
         this.lastName = lastName;
@@ -58,6 +58,7 @@ public class Client {
     public String getCprNo() {
         return cprNo;
     }
+
 
     // Setters
     public void setClientId(int clientId) {
