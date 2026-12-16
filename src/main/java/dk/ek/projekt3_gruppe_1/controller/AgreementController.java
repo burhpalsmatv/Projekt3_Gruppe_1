@@ -26,36 +26,7 @@ public class AgreementController {
     private CarService carService;
 
 
-    @GetMapping ("/agreements")
-    public String showAgreements (Model model) {
-        model.addAttribute("agreements", agreementService.getAllAgreements());
-        model.addAttribute("clients", clientService.getClients("all"));
-        model.addAttribute("cars", carService.getCars("all"));
-        model.addAttribute("module", "showAllAgreements");
-
-        return "agreement/showAllAgreements";
-    }
-
-    //update
-    @GetMapping ("/editAgreement/{agreementId}")
-    public String getEditAgreement (@PathVariable int agreementId, Model model) {
-        Agreement agreement = agreementService.getAgreementById(agreementId);
-
-        if (agreement == null){
-            return "redirect:/agreements";
-        }
-
-        model.addAttribute("agreement", agreement);
-
-        return "agreement/editAgreement";
-    }
-
-    @GetMapping ("/agreement")
-    public String showAgreement (Model model, @RequestParam int agreementId) {
-        model.addAttribute("agreement", agreementService.getAgreementById(agreementId));
-        return "agreement/showAgreement";
-    }
-
+    // Create
     @GetMapping("/createAgreement")
     public String createAgreement(Model model) {
 
@@ -71,17 +42,54 @@ public class AgreementController {
         return "redirect:/agreements";
     }
 
-    @PostMapping ("/postUpdateAgreement")
-    public String postUpdateAgreement (@ModelAttribute Agreement agreement) {
+
+
+    // Read
+    @GetMapping("/agreements")
+    public String showAgreements(Model model) {
+        model.addAttribute("agreements", agreementService.getAllAgreements());
+        model.addAttribute("clients", clientService.getClients("all"));
+        model.addAttribute("cars", carService.getCars("all"));
+        model.addAttribute("module", "showAllAgreements");
+
+        return "agreement/showAllAgreements";
+    }
+
+    @GetMapping("/agreement")
+    public String showAgreement(Model model, @RequestParam int agreementId) {
+        model.addAttribute("agreement", agreementService.getAgreementById(agreementId));
+        return "agreement/showAgreement";
+    }
+
+
+
+    // Update
+    @GetMapping("/editAgreement/{agreementId}")
+    public String getEditAgreement(@PathVariable int agreementId, Model model) {
+        Agreement agreement = agreementService.getAgreementById(agreementId);
+
+        if (agreement == null){
+            return "redirect:/agreements";
+        }
+
+        model.addAttribute("agreement", agreement);
+
+        return "agreement/editAgreement";
+    }
+
+    @PostMapping("/postUpdateAgreement")
+    public String postUpdateAgreement(@ModelAttribute Agreement agreement) {
         agreementService.updateAgreement(agreement);
         return "redirect:/agreements";
     }
 
-    @PostMapping ("/deleteAgreement/{agreementId}")
-    public String deleteAgreement (@PathVariable int agreementId) {
+
+
+    // Delete
+    @PostMapping("/deleteAgreement/{agreementId}")
+    public String deleteAgreement(@PathVariable int agreementId) {
         agreementService.deleteAgreement(agreementId);
         return "redirect:/agreements";
     }
-
 
 }

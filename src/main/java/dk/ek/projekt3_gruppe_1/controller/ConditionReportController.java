@@ -33,12 +33,23 @@ public class ConditionReportController {
     private DamageService damageService;
 
     // Create
+    @GetMapping("/getCreateConditionReport")
+    public String getCreateConditionReport(
+            @RequestParam("vin") int vin,
+            Model model) {
+
+        model.addAttribute("vin", vin);
+        model.addAttribute("clientList", clientService.getClients("all"));
+        model.addAttribute("damageList", damageService.getDamages());
+
+        return "conditionReport/createConditionReport";
+    }
+
     @PostMapping("/postCreateConditionReport")
     public String postCreateConditionReport(@ModelAttribute ConditionReport conditionReport,
 
                                             @RequestParam(value = "listOfAddedDamagesById", required = false) List<Integer> listOfAddedDamagesById,
                                             @RequestParam(value = "comment", required = false) String comment) {
-                                            // TODO "String comment should be a "List<String> listOfComments" for future development
 
         conditionReport.setInspectionDate(LocalDate.now());
 
@@ -55,12 +66,20 @@ public class ConditionReportController {
         return "redirect:/showAllConditionReports";
     }
 
+    @GetMapping("/getCreateConditionReportFDM")
+    public String getCreateConditionReportFDM(Model model) {
+
+        model.addAttribute("clientList", clientService.getClients("all"));
+        model.addAttribute("damageList", damageService.getDamages());
+
+        return "conditionReport/createConditionReportFDM";
+    }
+
     @PostMapping("/postCreateConditionReportFDM")
     public String postCreateConditionReportFDM(@ModelAttribute ConditionReport conditionReport,
 
                                                @RequestParam(value = "listOfAddedDamagesById", required = false) List<Integer> listOfAddedDamagesById,
                                                @RequestParam(value = "comment", required = false) String comment) {
-                                                // TODO "String comment should be a "List<String> listOfComments" for future development
 
         if (listOfAddedDamagesById == null || listOfAddedDamagesById.isEmpty()) {
             conditionReport.setCompletionDate(LocalDate.now());
@@ -76,28 +95,8 @@ public class ConditionReportController {
     }
 
 
+
     // Read
-    @GetMapping("/getCreateConditionReport")
-    public String getCreateConditionReport(
-            @RequestParam("vin") int vin,
-            Model model) {
-
-        model.addAttribute("vin", vin);
-        model.addAttribute("clientList", clientService.getClients("all"));
-        model.addAttribute("damageList", damageService.getDamages());
-
-        return "conditionReport/createConditionReport";
-    }
-
-    @GetMapping("/getCreateConditionReportFDM")
-    public String getCreateConditionReportFDM(Model model) {
-
-        model.addAttribute("clientList", clientService.getClients("all"));
-        model.addAttribute("damageList", damageService.getDamages());
-
-        return "conditionReport/createConditionReportFDM";
-    }
-
     @GetMapping("/showAllConditionReports")
     public String showAllConditionReports(Model model) {
 
@@ -106,7 +105,6 @@ public class ConditionReportController {
         model.addAttribute("module", "showAllConditionReports");
         return "conditionReport/showAllConditionReports";
     }
-
 
     @GetMapping("/showConditionReport")
     public String showConditionReport(
@@ -145,6 +143,19 @@ public class ConditionReportController {
 
 
     // Update
+    @GetMapping("/editConditionReport")
+    public String editConditionReport(
+            @RequestParam int conditionReportId,
+            Model model) {
+
+        ConditionReport conditionReport =
+                conditionReportService.getConditionReportById(conditionReportId);
+
+        model.addAttribute("conditionReport", conditionReport);
+
+        return "conditionReport/editConditionReport";
+    }
+
     @PostMapping("/showConditionReport")
     public String postShowConditionReport(
             @RequestParam int conditionReportId,
@@ -157,19 +168,6 @@ public class ConditionReportController {
         conditionReportService.updateCompletionDate(conditionReportId, completionDate);
 
         return "redirect:/showConditionReport?conditionReportId=" + conditionReportId;
-    }
-
-    @GetMapping("/editConditionReport")
-    public String editConditionReport(
-            @RequestParam int conditionReportId,
-            Model model) {
-
-        ConditionReport conditionReport =
-                conditionReportService.getConditionReportById(conditionReportId);
-
-        model.addAttribute("conditionReport", conditionReport);
-
-        return "conditionReport/editConditionReport";
     }
 
     @PostMapping("/postUpdateConditionReport")

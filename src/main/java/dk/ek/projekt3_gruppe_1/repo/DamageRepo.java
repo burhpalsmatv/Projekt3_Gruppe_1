@@ -41,6 +41,8 @@ public class DamageRepo {
 
     }
 
+
+
     // Read
     public List<Damage> getDamages() {
         List<Damage> listOfDamages = new ArrayList<>();
@@ -92,6 +94,8 @@ public class DamageRepo {
         return null;
     }
 
+
+
     // Update
     public void updateDamageType(int damageId, String title) {
 
@@ -128,6 +132,8 @@ public class DamageRepo {
             throw new RuntimeException(e);
         }
     }
+
+
 
     // Delete
     public void deleteDamage(int damageId) {

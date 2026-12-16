@@ -19,21 +19,21 @@ public class DamageController {
     }
 
     // Create
-    @PostMapping("/postCreateDamageType")
-    public String createDamageType(@ModelAttribute Damage damage) {
-        damageService.createDamage(damage);
-
-        return "redirect:/showDamageTypes";
-        
-
-    }
-
-    // Read
     @GetMapping("/createDamageType")
     public String createDamageType(Model model) {
         return "damage/createDamageType";
     }
 
+    @PostMapping("/postCreateDamageType")
+    public String createDamageType(@ModelAttribute Damage damage) {
+        damageService.createDamage(damage);
+
+        return "redirect:/showDamageTypes";
+    }
+
+
+
+    // Read
     @GetMapping("/showDamageTypes")
     public String showDamageTypes(Model model) {
         model.addAttribute("listOfDamages", damageService.getDamages());
@@ -50,6 +50,8 @@ public class DamageController {
         return "damage/ShowDamageDetails";
     }
 
+
+
     // Update
     @PostMapping("/postEditDamage")
     public String postEditDamage(@RequestParam("damageId") int damageId, @RequestParam("title") String title) {
@@ -57,8 +59,8 @@ public class DamageController {
         damageService.editDamage(damageId, title);
 
         return "redirect:/showDamageTypes";
-
     }
+
 
     // Delete
     @PostMapping("/deleteDamage")

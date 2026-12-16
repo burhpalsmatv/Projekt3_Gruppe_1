@@ -23,57 +23,59 @@ public class Agreement {
         this.isActive = isActive;
     }
 
-    // Getters and setters
+    // Getters
     public int getAgreementId() {
         return agreementId;
-    }
-
-    public void setAgreementId(int agreementId) {
-        this.agreementId = agreementId;
     }
 
     public int getClientId() {
         return clientId;
     }
 
-    public void setClientId(int clientId) {
-        this.clientId = clientId;
-    }
-
     public float getSum() {
         return sum;
-    }
-
-    public void setSum(float sum) {
-        this.sum = sum;
     }
 
     public int getVin() {
         return vin;
     }
 
-    public void setVin(int vin) {
-        this.vin = vin;
-    }
-
     public LocalDate getLoanPeriodStart() {
         return loanPeriodStart;
-    }
-
-    public void setLoanPeriodStart(LocalDate loanPeriodStart) {
-        this.loanPeriodStart = loanPeriodStart;
     }
 
     public LocalDate getLoanPeriodEnd() {
         return loanPeriodEnd;
     }
 
-    public void setLoanPeriodEnd(LocalDate loanPeriodEnd) {
-        this.loanPeriodEnd = loanPeriodEnd;
-    }
-
     public boolean isActive() {
         return isActive;
+    }
+
+
+    // Setters
+    public void setAgreementId(int agreementId) {
+        this.agreementId = agreementId;
+    }
+
+    public void setClientId(int clientId) {
+        this.clientId = clientId;
+    }
+
+    public void setSum(float sum) {
+        this.sum = sum;
+    }
+
+    public void setVin(int vin) {
+        this.vin = vin;
+    }
+
+    public void setLoanPeriodStart(LocalDate loanPeriodStart) {
+        this.loanPeriodStart = loanPeriodStart;
+    }
+
+    public void setLoanPeriodEnd(LocalDate loanPeriodEnd) {
+        this.loanPeriodEnd = loanPeriodEnd;
     }
 
     public void setActive(boolean active) {

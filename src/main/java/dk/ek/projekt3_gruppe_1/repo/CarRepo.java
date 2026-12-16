@@ -48,19 +48,18 @@ public class CarRepo {
 
     }
 
+
     // Read
     public List<Car> getCars(String filter) {
 
         List<Car> listOfCars = new ArrayList<>();
-        String filterResult = "";
+        String filterResult;
 
-        if (filter == null) { // Tjek for null før switch case
+        if (filter == null) {
             filter = "all";
         }
 
         switch (filter) {
-            // Switch case er til at undgå SQL injection, og så vi ikke blir hacket.
-            // Man kan kun vælge mellem 3 muligheder lige nu, og det er i en dropdown (Se damageAndRepair.html og CarController ("/damageAndRepair") ) )
             case "all":
                 filterResult = "";
                 break;
@@ -80,7 +79,7 @@ public class CarRepo {
                 filterResult = " WHERE damaged IS TRUE";
                 break;
 
-            default: // Ved ikke hvad gør, intelliJ foreslog. lol
+            default:
                 filterResult = "";
                 break;
         }
@@ -191,6 +190,7 @@ public class CarRepo {
         return null;
     }
 
+
     // Update
     public void updateCar(int vin, String brand, String model, String color, boolean available, boolean damaged) {
         String selectSql = "SELECT vin FROM car WHERE vin = ? FOR UPDATE";
@@ -231,30 +231,6 @@ public class CarRepo {
         }
     }
 
-    // Delete
-    public void deleteCar(int vin) {
-        String sql = "DELETE FROM car WHERE vin = ?";
-
-        try (Connection con = dataSource.getConnection()) {
-            con.setAutoCommit(false);
-            try {
-                try (PreparedStatement statement = con.prepareStatement(sql)) {
-                    statement.setInt(1, vin);
-                    statement.executeUpdate();
-                }
-                con.commit();
-            } catch (Exception e) {
-                con.rollback();
-                throw new RuntimeException(e);
-            } finally {
-                con.setAutoCommit(true);
-            }
-        } catch (SQLException e) {
-            throw new RuntimeException(e);
-        }
-
-    }
-
     public void setActiveStatus(boolean b, int vin) {
         String selectSql = "SELECT vin FROM car WHERE vin = ? FOR UPDATE";
         String updateSql = "UPDATE car SET available = ? WHERE vin = ?";
@@ -285,12 +261,11 @@ public class CarRepo {
             } finally {
                 con.setAutoCommit(true);
             }
-        } catch(SQLException e) {
+        } catch (SQLException e) {
             throw new RuntimeException(e);
         }
     }
 
-    //TODO check autocommit
     public void setDamaged(boolean b, int vin) {
         String selectSql = "SELECT vin FROM car WHERE vin = ? FOR UPDATE";
         String updateSql = "UPDATE car SET damaged = ? WHERE vin = ?";
@@ -324,5 +299,30 @@ public class CarRepo {
         } catch (SQLException e) {
             throw new RuntimeException(e);
         }
+    }
+
+
+    // Delete
+    public void deleteCar(int vin) {
+        String sql = "DELETE FROM car WHERE vin = ?";
+
+        try (Connection con = dataSource.getConnection()) {
+            con.setAutoCommit(false);
+            try {
+                try (PreparedStatement statement = con.prepareStatement(sql)) {
+                    statement.setInt(1, vin);
+                    statement.executeUpdate();
+                }
+                con.commit();
+            } catch (Exception e) {
+                con.rollback();
+                throw new RuntimeException(e);
+            } finally {
+                con.setAutoCommit(true);
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+
     }
 }

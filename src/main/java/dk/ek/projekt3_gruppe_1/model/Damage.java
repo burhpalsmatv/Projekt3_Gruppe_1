@@ -20,6 +20,7 @@ public class Damage {
         return this.damageId;
     }
 
+
     // Setters
     public void setTitle(String title) {
         this.title = title;

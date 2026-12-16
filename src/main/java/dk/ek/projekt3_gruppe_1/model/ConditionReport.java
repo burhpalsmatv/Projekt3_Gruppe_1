@@ -96,6 +96,7 @@ public class ConditionReport {
         return this.completionDate;
     }
 
+
     // Setters
     public void setConditionRepId(int conditionRepId) {
         this.conditionRepId = conditionRepId;

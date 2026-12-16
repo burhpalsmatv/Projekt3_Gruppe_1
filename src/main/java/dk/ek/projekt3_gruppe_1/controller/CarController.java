@@ -21,24 +21,25 @@ public class CarController {
     private CarDamageService carDamageService;
 
     // Create
-
-    @GetMapping ("/createCar")
+    @GetMapping("/createCar")
     public String createCar(Model model) {
         model.addAttribute("car", new Car());
 
         return "car/createCar";
     }
 
-    @PostMapping ("/createCar")
-    public String createCar(@ModelAttribute Car car){
+    @PostMapping("/createCar")
+    public String createCar(@ModelAttribute Car car) {
         carService.createCar(car);
 
         return "redirect:showAllCars";
     }
 
+
+
     // Read
-    @GetMapping ("/showAllCars")
-    public String showAllCars(Model model){
+    @GetMapping("/showAllCars")
+    public String showAllCars(Model model) {
         model.addAttribute("carList", carService.getCars("all"));
         model.addAttribute("module", "showAllCars");
 
@@ -56,17 +57,9 @@ public class CarController {
         return "car/showCar";
     }
 
-    @PostMapping("/deactivateCarDamage")
-    public String deactivateCarDamage(@RequestParam int vin,
-                                      @RequestParam int conditionReportId,
-                                      @RequestParam int damageId) {
-        carDamageService.deactivateCarDamage(vin, conditionReportId, damageId);
-        return "redirect:/showCar?vin=" + vin;
-    }
-
     @GetMapping("/sortCars")
     public String sortCars(@RequestParam(required = false) String sorter, Model model) {
-        if(sorter == null) {
+        if (sorter == null) {
             sorter = "default";
         }
 
@@ -75,9 +68,11 @@ public class CarController {
         return "car/showAllCars";
     }
 
+
+
     // Update
     @GetMapping("/getEditCar")
-    public String editCar(@RequestParam("vin") int vin, // Brug ModelAttribute for Car?
+    public String editCar(@RequestParam("vin") int vin,
                           @RequestParam("brand") String brand,
                           @RequestParam("model") String model,
                           @RequestParam("color") String color,
@@ -93,8 +88,8 @@ public class CarController {
         return "car/editCar";
     }
 
-    @PostMapping ("/editCar")
-    public String editCar(@RequestParam("vin") int vin, // Brug ModelAttribute for Car?
+    @PostMapping("/editCar")
+    public String editCar(@RequestParam("vin") int vin,
                           @RequestParam("brand") String brand,
                           @RequestParam("model") String model,
                           @RequestParam("color") String color,
@@ -104,8 +99,18 @@ public class CarController {
         return "redirect:/showCar?vin=" + vin;
     }
 
+    @PostMapping("/deactivateCarDamage")
+    public String deactivateCarDamage(@RequestParam int vin,
+                                      @RequestParam int conditionReportId,
+                                      @RequestParam int damageId) {
+        carDamageService.deactivateCarDamage(vin, conditionReportId, damageId);
+        return "redirect:/showCar?vin=" + vin;
+    }
+
+
+
     // Delete
-    @PostMapping ("/deleteCar")
+    @PostMapping("/deleteCar")
     public String deleteCar(@RequestParam int vin) {
         carService.deleteCar(vin);
         return "redirect:/showAllCars";

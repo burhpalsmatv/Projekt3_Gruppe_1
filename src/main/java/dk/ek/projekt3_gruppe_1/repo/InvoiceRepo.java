@@ -42,6 +42,8 @@ public class InvoiceRepo {
 
     }
 
+
+
     // Read
     public List<Invoice> getAllInvoices() {
         List<Invoice> listOfInvoices = new ArrayList<>();
@@ -68,7 +70,6 @@ public class InvoiceRepo {
             }
         return listOfInvoices;
     }
-
 
     public Invoice getInvoiceById(int invoiceId) {
         String sql = "SELECT * FROM invoice WHERE invoiceId = ?";
@@ -100,8 +101,9 @@ public class InvoiceRepo {
         return null;
     }
 
-    // Update
 
+
+    // Update
     public void updateInvoicePaid (Invoice invoice) {
         String sql = "UPDATE invoice SET isPaid = ? WHERE invoiceId = ?";
         try (Connection con = dataSource.getConnection()) {
@@ -123,6 +125,8 @@ public class InvoiceRepo {
             throw new RuntimeException(e);
         }
     }
+
+
 
     // Delete
     public void deleteInvoice(int invoiceId) {

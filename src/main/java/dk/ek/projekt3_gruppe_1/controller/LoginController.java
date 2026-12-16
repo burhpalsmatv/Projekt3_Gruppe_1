@@ -24,7 +24,6 @@ public class LoginController {
         return "login";
     }
 
-
     @PostMapping("/login")
     public String login(Model model,
                         @RequestParam String username,

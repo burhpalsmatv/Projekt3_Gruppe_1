@@ -1,7 +1,9 @@
 package dk.ek.projekt3_gruppe_1.repo;
+
 import dk.ek.projekt3_gruppe_1.model.ConditionReport;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
+
 import javax.sql.DataSource;
 import java.sql.*;
 import java.time.LocalDate;
@@ -37,6 +39,7 @@ public class ConditionReportRepo {
                     } else {
                         statement.setNull(8, Types.DATE);
                     }
+
                     statement.executeUpdate();
 
                     try (ResultSet keys = statement.getGeneratedKeys()) {
@@ -59,6 +62,8 @@ public class ConditionReportRepo {
         }
     }
 
+
+
     // Read
     public List<ConditionReport> getAllConditionReports() {
         List<ConditionReport> listOfConditionReports = new ArrayList<>();
@@ -68,7 +73,7 @@ public class ConditionReportRepo {
              PreparedStatement statement = con.prepareStatement(sql);
              ResultSet resultSet = statement.executeQuery()) {
 
-            while(resultSet.next()) {
+            while (resultSet.next()) {
                 ConditionReport conditionReport = new ConditionReport();
                 conditionReport.setConditionRepId(resultSet.getInt("conditionRepId"));
                 conditionReport.setClientId(resultSet.getInt("clientId"));
@@ -79,7 +84,7 @@ public class ConditionReportRepo {
                 conditionReport.setCreationDate(resultSet.getTimestamp("creationDate").toLocalDateTime());
                 conditionReport.setInspectionDate(resultSet.getDate("inspectionDate").toLocalDate());
 
-                // Check for null before converting to LocalDate
+
                 Date completionDate = resultSet.getDate("completionDate");
                 if (completionDate != null) {
                     conditionReport.setCompletionDate(completionDate.toLocalDate());
@@ -113,7 +118,6 @@ public class ConditionReportRepo {
                     conditionReport.setCreationDate(resultSet.getTimestamp("creationDate").toLocalDateTime());
                     conditionReport.setInspectionDate(resultSet.getDate("inspectionDate").toLocalDate());
 
-                    // Check for null before converting to LocalDate
                     Date completionDate = resultSet.getDate("completionDate");
                     if (completionDate != null) {
                         conditionReport.setCompletionDate(completionDate.toLocalDate());
@@ -129,6 +133,8 @@ public class ConditionReportRepo {
 
         return null;
     }
+
+
 
     // Update
     public void updateCompletionDate(int conditionReportId, LocalDate completionDate) {

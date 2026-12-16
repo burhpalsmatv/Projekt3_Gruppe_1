@@ -63,6 +63,7 @@ public class Invoice {
         return result.getDays();
     }
 
+
     // Setters
     public void setInvoiceId(int invoiceId) {
         this.invoiceId = invoiceId;

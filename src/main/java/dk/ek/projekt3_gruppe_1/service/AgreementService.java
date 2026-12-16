@@ -16,6 +16,7 @@ public class AgreementService {
     @Autowired
     private CarService carService;
 
+    // Create
     public void saveAgreement(Agreement agreement) {
         validateAgreement(agreement);
         agreement.setActive(true);
@@ -23,6 +24,8 @@ public class AgreementService {
         carService.setIsActiveStatus(!agreementRepo.isActive(agreement.getVin()), agreement.getVin());
     }
 
+
+    // Read
     public List<Agreement> getAllAgreements() {
         return agreementRepo.getAgreements("");
     }
@@ -45,16 +48,21 @@ public class AgreementService {
     }
 
 
+
+    // Update
     public void updateAgreement(Agreement agreement) {
         validateAgreement(agreement);
         agreementRepo.updateAgreement(agreement);
     }
 
+
+    // Delete
     public void deleteAgreement(int agreementId) {
         agreementRepo.deleteAgreement(agreementId);
     }
 
 
+    // Extra
     private void validateAgreement(Agreement agreement) {
 
         if (agreement.getClientId() <= 0) {

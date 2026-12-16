@@ -16,12 +16,10 @@ import java.util.List;
 @Repository
 public class ClientRepo {
 
-
     @Autowired
     private DataSource dataSource;
 
     // Create
-
     public void saveClient(Client client) {
         String sql = "INSERT INTO client(mail, firstName, lastName, address, phoneNo, cprNo)"
                 + " VALUES(?, ?, ?, ?, ?, ?)";
@@ -50,14 +48,15 @@ public class ClientRepo {
         }
     }
 
-    // Read
 
+
+    // Read
     public List<Client> getClients(String filter) {
 
         List<Client> listOfClients = new ArrayList<>();
-        String filterResult = "";
+        String filterResult;
 
-        if (filter == null) { // Tjek for null før switch case
+        if (filter == null) {
             filter = "all";
         }
 
@@ -106,10 +105,10 @@ public class ClientRepo {
         return listOfClients;
     }
 
-    public List<Client> getClients(String filter, String search){
+    public List<Client> getClients(String filter, String search) {
         List<Client> listOfClients = new ArrayList<>();
 
-        if(filter == null){
+        if (filter == null) {
             filter = "all";
         }
 

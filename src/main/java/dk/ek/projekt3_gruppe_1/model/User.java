@@ -32,6 +32,7 @@ public class User {
         return role;
     }
 
+
     // Setters
     public void setUserId(int userId) {
         this.userId = userId;

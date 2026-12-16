@@ -23,7 +23,6 @@ public class InvoiceService {
     @Autowired
     private ClientService clientService;
 
-
     // Create
     public void createInvoice (Invoice invoice) {
         invoiceRepo.saveInvoice(invoice);
@@ -52,6 +51,7 @@ public class InvoiceService {
         return true;
     }
 
+
     // Read
     public List<Invoice> getAllInvoices() {
         return invoiceRepo.getAllInvoices();
@@ -65,10 +65,12 @@ public class InvoiceService {
         return clientService.getClientById(invoice.getClientId());
     }
 
+
     // Update
     public void updateInvoicePaid(Invoice invoice) {
         invoiceRepo.updateInvoicePaid(invoice);
     }
+
 
     // Delete
     public void deleteInvoice(int invoiceId) {

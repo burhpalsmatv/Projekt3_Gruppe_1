@@ -14,7 +14,8 @@ public class AgreementRepo {
     @Autowired
     private DataSource dataSource;
 
-    public void saveAgreement (Agreement agreement){
+    // Create
+    public void saveAgreement(Agreement agreement) {
         String sql = "INSERT INTO agreement (clientId, vin, sum, loanPeriodStart, loanPeriodEnd, isActive) " +
                 "VALUES (?, ?, ?, ?, ?, ?)";
 
@@ -42,6 +43,8 @@ public class AgreementRepo {
         }
     }
 
+
+    // Read
     public List<Agreement> getAgreements(String condition) {
         List<Agreement> listOfAgreements = new ArrayList<>();
         String conditionResult = "";
@@ -155,12 +158,26 @@ public class AgreementRepo {
         }
 
         return null;
+    }
 
+    public boolean isActive(int vin) {
+        String sql = "SELECT 1 FROM agreement WHERE vin = ? AND isActive = true";
+
+        try (Connection con = dataSource.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+            ps.setInt(1, vin);
+            try (ResultSet rs = ps.executeQuery()) {
+                return rs.next();
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+            throw new IllegalStateException("Could not find car with vehicleNo: " + vin + " ", e);
+        }
     }
 
 
-
-    public void updateAgreement (Agreement agreement) {
+    // Update
+    public void updateAgreement(Agreement agreement) {
         String sql = "UPDATE agreement SET clientId = ?, vin = ?, sum = ?, " +
                 "loanPeriodStart = ?, loanPeriodEnd = ?, isActive = ? " +
                 "WHERE agreementId = ?";
@@ -190,6 +207,8 @@ public class AgreementRepo {
         }
     }
 
+
+    // Delete
     public void deleteAgreement(int agreementId) {
         String sql = "DELETE FROM agreement WHERE agreementId = ?";
 
@@ -212,18 +231,4 @@ public class AgreementRepo {
         }
     }
 
-    public boolean isActive(int vin) {
-         String sql = "SELECT 1 FROM agreement WHERE vin = ? AND isActive = true";
-
-         try(Connection con = dataSource.getConnection();
-         PreparedStatement ps = con.prepareStatement(sql)) {
-             ps.setInt(1, vin);
-             try (ResultSet rs = ps.executeQuery()) {
-                 return rs.next();
-             }
-         } catch (SQLException e) {
-             e.printStackTrace();
-             throw new IllegalStateException("Could not find car with vehicleNo: " + vin + " ", e);
-         }
-    }
 }
