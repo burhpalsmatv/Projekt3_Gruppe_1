@@ -28,7 +28,6 @@ public class CarDamageService {
     }
 
     public void addDamagesToConditionReport(int vin, int conditionReportId, List<Integer> addedDamagesById, String comments, boolean active) {
-        // "String comments" should be a list "List<String>" for future development
 
         if (addedDamagesById == null || addedDamagesById.isEmpty()) {
             return;
