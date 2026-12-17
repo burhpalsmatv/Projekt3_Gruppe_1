@@ -20,7 +20,7 @@ public class DamageController {
 
     // Create
     @GetMapping("/createDamageType")
-    public String createDamageType(Model model) {
+    public String createDamageType() {
         return "damage/createDamageType";
     }
 

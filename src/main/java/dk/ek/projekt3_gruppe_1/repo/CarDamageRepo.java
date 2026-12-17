@@ -19,7 +19,7 @@ import java.util.List;
 public class CarDamageRepo {
 
     @Autowired
-    DataSource dataSource;
+    private DataSource dataSource;
 
     // Create
     public void saveCarDamage(CarDamage carDamage) {
