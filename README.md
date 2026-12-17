@@ -27,7 +27,7 @@ Projekt 3 - Internt system til BilAbonnement A/S
     7. I User feltet indtast brugernavn som kan findes i application.properties og i afsnittet "info til database"
     8. I password feltet indtast password som ligeledes findes i application.properties og i afsnittet "info til database"
     9. I database felt -> klik og vent på den loader
-    10. Vælg projekt3_gruppe1_db
+    10. Vælg projekt3_gruppe_1_db
     11. Tryk apply eller OK knap
     Databasen er nu oprettet
 
